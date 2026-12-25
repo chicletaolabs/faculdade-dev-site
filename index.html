@@ -97,6 +97,10 @@
   .callout h4{margin:0 0 6px;font-size:14px}
   .callout ul{margin:6px 0 0;padding-left:18px}
   .callout li{margin:4px 0}
+  .deepdive{border:1px solid var(--border);border-left:3px solid var(--accent);background:linear-gradient(135deg,#151a2b,#171b24);border-radius:0 12px 12px 0;padding:16px 20px;margin:18px 0}
+  .deepdive h2{margin-top:0;font-size:18px}
+  .deepdive p{margin:0 0 10px}
+  .deepdive pre{margin:10px 0 0}
   .ex{border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);padding:18px 20px;margin:16px 0}
   .ex h3{margin-top:0}
   .ex .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
@@ -137,11 +141,50 @@
   .toc{font-size:13.5px}
   .toc a{display:block;padding:5px 0;color:var(--muted)}
   .toc a:hover{color:var(--accent)}
+  .user-chip{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin:14px 0 4px}
+  .user-chip-meta{flex:1;min-width:0}
+  .user-chip-meta b{display:block;font-size:14px}
+  .user-chip-meta span{font-size:12px;color:var(--muted)}
+  .user-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5b6ee8);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;flex-shrink:0}
+  .user-avatar.small{width:32px;height:32px;font-size:14px}
+  .user-card{display:flex;flex-direction:column;align-items:flex-start}
+  .login-input{width:100%;background:var(--bg-2);border:1px solid var(--border);border-radius:9px;color:var(--text);padding:10px 12px;font-size:14px;margin-top:10px}
+  .login-input:focus{outline:2px solid var(--accent-2)}
+  .sem-strip{display:block}
   @media (max-width:860px){
     .app{flex-direction:column}
-    aside{width:100%;height:auto;position:static;max-height:none}
-    main{padding:20px 16px 60px}
+    aside{width:100%;height:auto;position:static;max-height:none;padding:14px 14px 10px;border-right:none;border-bottom:1px solid var(--border)}
+    .brand{padding-bottom:12px;margin-bottom:10px}
+    .nav-item{width:auto;flex:1;justify-content:center}
+    .nav-row{display:flex;gap:8px}
+    .sem-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+    .sem-strip .sem-card{flex:0 0 250px;margin-bottom:0}
+    .side-h{margin:12px 4px 6px}
+    main{padding:20px 16px 60px;max-width:none}
     .grid-2,.grid-3{grid-template-columns:1fr}
+    h1.page{font-size:23px}
+    .hero{padding:20px}
+    .hero h1{font-size:22px}
+    .ex{padding:14px 16px}
+    pre{padding:12px}
+    pre code{font-size:12.5px}
+    .pager{flex-direction:column}
+    .pager .btn{max-width:none;width:100%}
+    .toolbar input[type=search]{min-width:0}
+    .stat b{font-size:22px}
+    .lesson-row .meta b{font-size:13.5px}
+  }
+  @media (max-width:560px){
+    body{font-size:14px}
+    main{padding:16px 12px 48px}
+    .card{padding:16px}
+    .ex{padding:12px 14px}
+    .deepdive{padding:14px 16px}
+    .btn{padding:11px 16px}
+    .btn.small{padding:8px 12px}
+    .user-chip{flex-wrap:wrap}
+    .sem-strip .sem-card{flex-basis:230px}
+    .crumb{font-size:12px}
   }
 </style>
 </head>
@@ -192,6 +235,11 @@ const CURRICULUM = [
                   { lang: "pseudocódigo", code: "ALGORITMO SomarDoisNumeros\n  ENTRADA: A, B\n  SAÍDA: resultado\n\n  1. Ler o valor de A\n  2. Ler o valor de B\n  3. Calcular resultado = A + B\n  4. Exibir resultado\nFIM" },
                   { lang: "javascript", code: "// O mesmo algoritmo, agora em JavaScript:\nconst A = 10;\nconst B = 5;\nconst resultado = A + B;\nconsole.log(resultado); // 15" }
                 ],
+                deepDive: {
+                  title: "Caso real: o algoritmo antes do código",
+                  text: "Antes de codar um carrinho de compras, um dev experiente escreve em papel: 1) receber item, 2) verificar estoque, 3) somar preço, 4) repetir. Sem esse passo, ele codifica direto e descobre no meio que esqueceu a verificação de estoque — e refaz tudo. Pensar antes de codar custa 5 minutos; refazer custa 2 horas.",
+                  code: "// Pseudocódigo do carrinho (antes de qualquer linha de JS)\n// 1. receber item\n// 2. se estoque <= 0, avisar e parar\n// 3. somar preco ao total\n// 4. repetir para o próximo item"
+                },
                 pitfalls: [
                   "Pular o planejamento e codar direto: o erro aparece no meio do código, não na ideia.",
                   "Passos vagos ('processe os dados') — um algoritmo precisa dizer exatamente o que fazer.",
@@ -239,6 +287,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "const nome = 'Ana';        // string — const: não muda\nlet idade = 25;           // number — let: pode mudar\nidade = 26;              // ok\n\nconsole.log(typeof nome);   // 'string'\nconsole.log(typeof idade);  // 'number'\nconsole.log(typeof null);   // 'object'  <-- bug histórico do JS!" }
                 ],
+                deepDive: {
+                  title: "Caso real: o bug do tipo errado",
+                  text: "Um e-commerce somava o preço como string: \"10\" + \"5\" virou \"105\" em vez de 15. O total do pedido explodiu e o cliente pagou R$ 105,00 por dois itens de R$ 10 e R$ 5. A lição: tipo errado não dá erro — dá resultado errado e silencioso. Por isso, validar o tipo na entrada é mais barato que debugar depois.",
+                  code: "const preco = Number(input); // converte antes de somar\nif (Number.isNaN(preco)) throw new Error(\"Preço inválido\");\nconst total = preco + outroPreco; // agora é soma, não concatenação"
+                },
                 pitfalls: [
                   "Usar const para algo que vai mudar (erro de sintaxe na hora de reatribuir).",
                   "Confiar em typeof null — ele retorna 'object' por um bug de 1995 que ninguém corrigiu.",
@@ -286,6 +339,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "console.log(2 + 3 * 4);      // 14  (multiplicação primeiro)\nconsole.log((2 + 3) * 4);  // 20  (parênteses mudam tudo)\nconsole.log(7 % 3);         // 1   (resto de 7 dividido por 3)\nconsole.log(2 ** 3);        // 8   (2 elevado a 3)\nconsole.log(5 === '5');     // false (tipos diferentes)\nconsole.log(5 == '5');     // true  (evite! conversão implícita)" }
                 ],
+                deepDive: {
+                  title: "Caso real: o desconto que não aplicou",
+                  text: "Uma loja calculava desconto com `preco * 10` achando que era 10%. O cliente pagou 10x mais. O operador certo era `preco * 0.10`. Erros de operador são os mais baratos de corrigir e os mais caros de achar — por isso, escrever um teste com um número conhecido antes de confiar no cálculo é hábito de quem já errou assim.",
+                  code: "const desconto = preco * 0.10; // 10% do preço\nconst total = preco - desconto;\nconsole.assert(total === preco * 0.9); // sanity check"
+                },
                 pitfalls: [
                   "Usar = (atribuição) quando queria == ou === — o código compila e mente.",
                   "Esquecer que && tem precedência maior que || — use parênteses.",
@@ -339,6 +397,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "function saudacao(hora) {\n  if (hora < 12) return 'Bom dia';\n  if (hora < 18) return 'Boa tarde';\n  return 'Boa noite';\n}\n\n// Ternário (apenas para atribuição simples):\nconst rotulo = idade >= 18 ? 'adulto' : 'menor';\n\nswitch (dia) {\n  case 0: return 'Domingo';\n  case 1: return 'Segunda';\n  default: return 'Dia inválido';\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o cliente VIP que virou comum",
+                  text: "Uma promoção só valia para clientes com mais de 100 pontos. O código usava `>= 100` e o cliente com exatamente 100 pontos entrou — mas a regra era \"mais de 100\". Um único caractere trocou o público da promoção. Condicionais de borda (100, 99, 101) precisam ser testadas explicitamente, não assumidas.",
+                  code: "if (pontos > 100) { // \"mais de 100\", não \"100 ou mais\"\n  aplicarPromocao();\n}"
+                },
                 pitfalls: [
                   "Esquecer as chaves {} e ter só a primeira linha dentro do if — o resto executa sempre.",
                   "Esquecer break no switch e cair no próximo case (fallthrough).",
@@ -386,6 +449,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// for clássico: intervalo numérico\nfor (let i = 1; i <= 5; i++) {\n  console.log(i);\n}\n\n// for...of: valores de um array\nconst frutas = ['maçã', 'banana'];\nfor (const fruta of frutas) {\n  console.log(fruta);\n}\n\n// while: condição externa\nlet tentativas = 0;\nwhile (tentativas < 3) {\n  tentativas++;\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o loop infinito do relatório",
+                  text: "Um relatório processava pedidos com `while (i < pedidos.length)` mas esquecia de incrementar `i`. O servidor travou a 100% de CPU e derrubou o site inteiro. Loops com condição dependente de variável que nunca muda são o clássico \"loop infinito\" — e a defesa é sempre perguntar: o que faz esse loop terminar?",
+                  code: "for (const pedido of pedidos) { // for...of não trava: percorre uma vez\n  processar(pedido);\n}"
+                },
                 pitfalls: [
                   "Loop infinito: esquecer de atualizar a variável de controle dentro do while.",
                   "Usar i++ quando queria i-- (ou vice-versa) e nunca sair da condição.",
@@ -433,6 +501,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Declaração de função\nfunction saudacao(nome) {\n  return 'Olá, ' + nome + '!';\n}\n\n// Arrow function (equivalente, mais curta)\nconst saudacao2 = (nome) => 'Olá, ' + nome + '!';\n\n// Escopo: x não existe fora do bloco\nif (true) {\n  const x = 10;\n}\n// console.log(x); // ReferenceError!" }
                 ],
+                deepDive: {
+                  title: "Caso real: a função que vazou estado",
+                  text: "Uma função `calcularTotal` lia uma variável global `desconto` que outro módulo tinha alterado. Em produção, o total variava conforme a ordem das requisições. Funções puras — que só dependem dos parâmetros — são previsíveis e testáveis; funções que leem o mundo ao redor são surpresas esperando para acontecer.",
+                  code: "function calcularTotal(preco, desconto) { // puro: só usa os parâmetros\n  return preco * (1 - desconto);\n}"
+                },
                 pitfalls: [
                   "Esquecer o return: a função retorna undefined silenciosamente.",
                   "Usar variável global dentro de função sem perceber — funciona, mas acopla tudo.",
@@ -492,6 +565,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "const frutas = ['maçã', 'banana'];\nfrutas.push('laranja');      // adiciona no fim\nfrutas.pop();                // remove do fim\nconsole.log(frutas.length);  // 2\n\nconst usuario = { nome: 'Ana', idade: 25 };\nusuario.idade = 26;          // atualiza propriedade\nconsole.log(usuario.nome);   // 'Ana'" }
                 ],
+                deepDive: {
+                  title: "Caso real: o array de pedidos que virou bagunça",
+                  text: "Um sistema guardava pedidos como objetos soltos num array e, para achar um pedido, percorria tudo com `find`. Com 10 mil pedidos, cada busca demorava. A solução real não foi otimizar o loop — foi trocar a estrutura: um `Map` por id responde em O(1). Estrutura certa vale mais que loop rápido.",
+                  code: "const pedidosPorId = new Map();\n// ...\nconst pedido = pedidosPorId.get(id); // O(1), sem percorrer tudo"
+                },
                 pitfalls: [
                   "Acessar índice que não existe: retorna undefined, não erro — e quebra o código depois.",
                   "Comparar objetos com === compara referências, não conteúdo.",
@@ -539,6 +617,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "const nome = '  Ana Maria  ';\nconst limpo = nome.trim().toLowerCase(); // 'ana maria'\nconsole.log(limpo.includes('ana'));    // true\n\nconst partes = 'a,b,c'.split(',');      // ['a','b','c']\nconsole.log(partes.join(' | '));        // 'a | b | c'\n\nconst msg = `Olá, ${nome.trim()}!`;      // template literal" }
                 ],
+                deepDive: {
+                  title: "Caso real: o nome com espaços que quebrou o login",
+                  text: "Um usuário se cadastrou como \" Ana \" (com espaços) e nunca conseguiu logar: o sistema comparava \"Ana\" com \" Ana \" e falhava. Normalizar entrada — `trim()` e `toLowerCase()` — antes de comparar ou salvar evita metade dos bugs de \"não achei o que existe\".",
+                  code: "const email = input.trim().toLowerCase(); // normaliza antes de comparar\nif (usuarios.has(email)) entrar(email);"
+                },
                 pitfalls: [
                   "Comparar strings sem normalizar (maiúsculas, espaços).",
                   "Usar slice com índices errados: slice(0, 3) pega 3 caracteres, não 4.",
@@ -586,6 +669,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "console.log('valor:', valor);       // log simples\nconsole.table(usuarios);             // tabela legível\nconsole.assert(valor > 0, 'negativo'); // só imprime se falhar\n\n// Depurando com breakpoint:\n// 1. Clique na margem do código no DevTools\n// 2. F8 avança, F10 entra na função, F9 define breakpoint" }
                 ],
+                deepDive: {
+                  title: "Caso real: o erro que só aparecia em produção",
+                  text: "Um bug passava em todos os testes e só quebrava com o usuário real: o nome tinha acento e o `console.log` mostrava \"undefined\". A depuração certa não foi adivinhar — foi logar o valor de cada etapa até achar onde ele virou undefined. Depurar é bissectar: metade, metade, metade, até o erro aparecer.",
+                  code: "console.log(\"antes:\", valor); // logue antes e depois de cada etapa\n// ...\nconsole.log(\"depois:\", resultado);"
+                },
                 pitfalls: [
                   "Colocar console.log no lugar errado e concluir que 'o código não roda' — ele roda, só não passou por ali.",
                   "Ignorar a mensagem do erro e só olhar o código inteiro.",
@@ -645,6 +733,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "bash", code: "pwd                    # mostra o diretório atual\nls -la                # lista arquivos (inclui ocultos)\ncd projetos          # entra na pasta\ncd ..                # volta uma pasta\nmkdir -p src/utils   # cria pastas aninhadas\ncat arquivo.txt      # mostra o conteúdo\nls | grep '.js'      # lista só arquivos .js" }
                 ],
+                deepDive: {
+                  title: "Caso real: o deploy que falhou por um caminho errado",
+                  text: "Um dev rodou `node server.js` na pasta errada e o servidor subiu vazio. O `pwd` e o `ls` teriam mostrado em 2 segundos que ele estava na raiz, não na pasta do projeto. Quem domina o terminal não perde tempo clicando pastas — e nunca mais faz deploy do lugar errado.",
+                  code: "pwd            // onde estou?\nls             // o que tem aqui?\ncd projeto && node server.js  // caminho certo, depois roda"
+                },
                 pitfalls: [
                   "Trabalhar na pasta errada: sempre confira com pwd antes de criar/apagar.",
                   "Apagar com rm sem -i: não há lixeira no terminal. Use rm -i para confirmar.",
@@ -692,6 +785,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "bash", code: "git init\n git status            # o que mudou?\ngit add arquivo.js    # prepara para o commit\ngit commit -m 'feat: adiciona função de soma'\ngit log --oneline    # histórico resumido\ngit checkout -b feature/login   # nova branch\ngit checkout main    # volta para main" }
                 ],
+                deepDive: {
+                  title: "Caso real: o commit \"ajustes\" que ninguém entendeu",
+                  text: "Um repositório com 40 commits chamados \"ajustes\" e \"correção\" virou um cemitério: ninguém sabia o que cada um mudava. Com mensagens descritivas (\"fix: corrige desconto de 10%\"), o histórico vira documentação — e reverter um bug vira 10 segundos em vez de 1 hora de arqueologia.",
+                  code: "git commit -m \"fix: corrige cálculo de desconto de 10%\"\n# bom: diz o quê e por quê. ruim: \"ajustes\""
+                },
                 pitfalls: [
                   "git add . sem olhar o status — commita arquivos que não queria (incluindo .env com senhas!).",
                   "Commit gigante com 20 mudanças: quando algo quebra, não dá para saber o quê.",
@@ -739,6 +837,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Ruim: nomes crípticos, lógica repetida\nfunction f1(x) { return x * 0.9; }\nfunction f2(x) { return x * 0.9; } // duplicado!\n\n// Bom: nome claro, uma função só\nfunction aplicarDesconto10(valor) {\n  return valor * 0.9;\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o código que só o autor entendia",
+                  text: "Um módulo de 800 linhas sem funções, com variáveis `a`, `b`, `x1` e comentários \"aqui faz a mágica\". Quando o autor saiu de férias, ninguém conseguiu mexer. Código bom é o que um colega lê em 5 minutos e entende sem perguntar. Se você precisa explicar, o código ainda não está pronto.",
+                  code: "// ruim: function f1(x) { return x * 0.9; }\n// bom: function aplicarDesconto10(valor) { return valor * 0.9; }"
+                },
                 pitfalls: [
                   "Comentários que repetem o código ('incrementa i') em vez de explicar o porquê.",
                   "Funções que fazem 5 coisas: se quebra, não sabe onde procurar.",
@@ -830,6 +933,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Array: acesso O(1), inserção no início O(n)\nconst arr = [1, 2, 3];\narr[0];            // instantâneo\narr.unshift(0);    // desloca 1, 2, 3 — O(n)\n\n// Lista ligada: inserção no início O(1), acesso O(n)\n// (cada nó aponta para o próximo; não há índice)" }
                 ],
+                deepDive: {
+                  title: "Caso real: a fila de impressão que virou O(n²)",
+                  text: "Uma impressora de rede processava a fila com `shift()` num array: cada remoção deslocava todos os elementos. Com 10 mil documentos, a fila demorava minutos. A troca por uma lista ligada (ou um índice de leitura) fez a mesma fila rodar em segundos. A estrutura certa não é detalhe — é a diferença entre rápido e lento.",
+                  code: "// array: shift() desloca tudo — O(n) por remoção\n// lista ligada: remover a cabeça é O(1)\nconst fila = new ListaLigada();\nfila.enqueue(doc); fila.dequeue(); // ambos O(1)"
+                },
                 pitfalls: [
                   "Achar que lista ligada é 'mais rápida' em tudo — ela só vence em inserção/removal no início.",
                   "Usar array para fila com shift() em loop: cada shift é O(n), vira O(n²) no total.",
@@ -877,6 +985,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "class Node {\n  constructor(value) {\n    this.value = value;\n    this.next = null;\n  }\n}\n\nclass LinkedList {\n  constructor() { this.head = null; }\n  insertAtHead(value) {\n    const node = new Node(value);\n    node.next = this.head; // novo aponta para a cabeça atual\n    this.head = node;      // cabeça passa a ser o novo\n  }\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: a lista de espera do cinema",
+                  text: "Um cinema mantinha a lista de espera como array e inseria sempre no início (quem chegou primeiro, primeiro). Cada inserção deslocava todos. Com lista ligada, inserir na cabeça é O(1) — e o \"primeiro da fila\" é sempre o nó cabeça, sem custo de busca.",
+                  code: "class No { constructor(valor) { this.valor = valor; this.proximo = null; } }\n// inserir na cabeça: novoNo.proximo = cabeca; cabeca = novoNo; // O(1)"
+                },
                 pitfalls: [
                   "Esquecer de salvar o next antes de avançar: current = current.next perde o nó anterior.",
                   "Confundir head (primeiro nó) com tail (último): inserir no fim exige percorrer até null.",
@@ -924,6 +1037,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "const numeros = [1, 2, 3, 4];\nconst dobrados = numeros.map(n => n * 2);        // [2, 4, 6, 8]\nconst pares = numeros.filter(n => n % 2 === 0);   // [2, 4]\nconst soma = numeros.reduce((acc, n) => acc + n, 0); // 10\n\nconst ordenado = [10, 2, 1].sort((a, b) => a - b); // [1, 2, 10]" }
                 ],
+                deepDive: {
+                  title: "Caso real: filtrar 1 milhão de pedidos",
+                  text: "Um dashboard listava pedidos com `for` manual e `if` aninhado — 60 linhas difíceis de ler. Com `filter` + `map`, a mesma lógica virou 3 linhas legíveis e testáveis. Funções de array não são açúcar: elas expressam a intenção (\"quero só os pendentes, com o nome\") em vez do mecanismo.",
+                  code: "const pendentes = pedidos\n  .filter(p => p.status === \"pendente\")\n  .map(p => ({ id: p.id, cliente: p.cliente }));"
+                },
                 pitfalls: [
                   "Usar map quando queria filter (ou vice-versa) — map nunca remove elementos.",
                   "Esquecer o valor inicial do reduce: sem 0, o primeiro elemento vira acumulador.",
@@ -977,6 +1095,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "class Stack {\n  constructor() { this.items = []; }\n  push(x) { this.items.push(x); }\n  pop() { return this.items.pop(); }\n  peek() { return this.items[this.items.length - 1]; }\n  isEmpty() { return this.items.length === 0; }\n}\n\n// Validação de parênteses:\n// '(' -> push; ')' -> pop e confira se era '('" }
                 ],
+                deepDive: {
+                  title: "Caso real: o navegador que desfez tudo",
+                  text: "O botão \"voltar\" do navegador é uma pilha: cada página visitada empilha; voltar desempilha. Um editor de texto usa a mesma ideia para Ctrl+Z. Quando você entende LIFO, entende por que desfazer funciona — e por que desfazer duas vezes volta duas páginas.",
+                  code: "const historico = []; // pilha\nfunction visitar(pagina) { historico.push(pagina); }\nfunction voltar() { return historico.pop(); } // última visitada sai primeiro"
+                },
                 pitfalls: [
                   "Dar pop em pilha vazia sem checar isEmpty() — retorna undefined silenciosamente.",
                   "Confundir pilha com fila: pilha sai pelo topo, fila sai pela frente.",
@@ -1024,6 +1147,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "class Queue {\n  constructor() { this.items = []; this.head = 0; }\n  enqueue(x) { this.items.push(x); }\n  dequeue() {\n    if (this.head >= this.items.length) return null;\n    return this.items[this.head++]; // avança o ponteiro, sem shift\n  }\n  isEmpty() { return this.head >= this.items.length; }\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: a fila do banco que travava",
+                  text: "Um sistema de senhas usava array com `shift()` para atender o próximo cliente. Com 5 mil senhas, cada atendimento deslocava a lista inteira. A correção foi usar um índice de leitura (`head`) em vez de remover: O(1) por atendimento, sem deslocar nada.",
+                  code: "let head = 0; // índice do próximo a atender\nconst proximo = fila[head++]; // O(1), sem shift()"
+                },
                 pitfalls: [
                   "Usar shift() em fila grande: O(n) por remoção, O(n²) no total.",
                   "Confundir fila com pilha: fila sai pela frente, pilha pelo topo.",
@@ -1071,6 +1199,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "const freq = new Map();\nfor (const palavra of texto.split(' ')) {\n  freq.set(palavra, (freq.get(palavra) || 0) + 1);\n}\nconsole.log(freq.get('casa')); // quantas vezes apareceu\n\n// Hash simples: soma dos códigos dos caracteres\nfunction hashSimples(str) {\n  let h = 0;\n  for (const c of str) h += c.charCodeAt(0);\n  return h % 10; // índice em tabela de tamanho 10\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: login que demorava 2 segundos",
+                  text: "Um sistema buscava o usuário percorrendo uma lista de 100 mil contas — 2 segundos por login. Com um `Map` por email, a busca virou O(1): menos de 1ms. Hash maps são a estrutura que transforma \"procurar em tudo\" em \"achar direto\" — é por isso que bancos de dados usam índices.",
+                  code: "const usuariosPorEmail = new Map();\nusuariosPorEmail.set(email, usuario);\nconst u = usuariosPorEmail.get(email); // O(1)"
+                },
                 pitfalls: [
                   "Usar objeto como mapa e esquecer que 'toString' já existe como chave herdada.",
                   "Achar que hash map é sempre O(1): com muitas colisões, vira O(n).",
@@ -1130,6 +1263,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "class Node {\n  constructor(value) { this.value = value; this.left = null; this.right = null; }\n}\n\nfunction insert(root, value) {\n  if (!root) return new Node(value);\n  if (value < root.value) root.left = insert(root.left, value);\n  else root.right = insert(root.right, value);\n  return root;\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o catálogo que ordenava para buscar",
+                  text: "Uma loja ordenava o catálogo de produtos toda vez que alguém buscava — O(n log n) por busca. Com uma árvore binária de busca, a busca é O(log n) e a ordenação acontece uma vez, na construção. Ordenar para buscar é pagar o custo toda hora; a árvore paga uma vez.",
+                  code: "function buscar(no, alvo) {\n  if (!no || no.valor === alvo) return no;\n  return alvo < no.valor ? buscar(no.esquerda, alvo) : buscar(no.direita, alvo);\n} // O(log n) em árvore balanceada"
+                },
                 pitfalls: [
                   "Inserir em ordem crescente numa BST gera uma lista degenerada — perde a vantagem do log n.",
                   "Confundir pré-ordem com em-ordem: em-ordem ordena, pré-ordem não.",
@@ -1177,6 +1315,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Lista de adjacência: grafo A -> B, C; B -> D\nconst grafo = { A: ['B', 'C'], B: ['D'], C: [], D: [] };\n\nfunction bfs(grafo, inicio) {\n  const visitados = new Set([inicio]);\n  const fila = [inicio];\n  while (fila.length) {\n    const atual = fila.shift();\n    console.log(atual);\n    for (const viz of grafo[atual]) {\n      if (!visitados.has(viz)) { visitados.add(viz); fila.push(viz); }\n    }\n  }\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o vírus que espalhou por toda a rede",
+                  text: "Uma rede social espalhou uma mensagem para amigos (BFS) e depois para amigos de amigos. BFS garante que a mensagem chega primeiro aos mais próximos — ideal para \"sugestões de amizade\". DFS, por outro lado, é melhor para percorrer uma árvore de pastas até o fundo. A escolha depende do que você quer primeiro: proximidade ou profundidade.",
+                  code: "function bfs(grafo, inicio) {\n  const fila = [inicio], vistos = new Set([inicio]);\n  while (fila.length) {\n    const atual = fila.shift();\n    for (const viz of grafo[atual]) if (!vistos.has(viz)) { vistos.add(viz); fila.push(viz); }\n  }\n}"
+                },
                 pitfalls: [
                   "Esquecer o conjunto de visitados: em grafo com ciclo, BFS/DFS nunca termina.",
                   "Marcar visitado ao DESCOBRIR o nó, não ao processar — senão entra duas vezes na fila.",
@@ -1230,6 +1373,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "function fatorial(n) {\n  if (n <= 1) return 1;          // caso base\n  return n * fatorial(n - 1);    // passo recursivo\n}\n\n// Fibonacci com memoização\nconst cache = new Map();\nfunction fib(n) {\n  if (n <= 1) return n;\n  if (cache.has(n)) return cache.get(n);\n  const resultado = fib(n - 1) + fib(n - 2);\n  cache.set(n, resultado);\n  return resultado;\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o fatorial que explodia a pilha",
+                  text: "Uma função recursiva calculava fatorial sem caso base — e estourava a pilha de chamadas com `RangeError: Maximum call stack size exceeded`. Recursão sem caso base é loop infinito com outro nome. O caso base é o que faz a função parar; sem ele, ela nunca termina.",
+                  code: "function fatorial(n) {\n  if (n <= 1) return 1; // caso base: para aqui\n  return n * fatorial(n - 1); // passo recursivo\n}"
+                },
                 pitfalls: [
                   "Esquecer o caso base: recursão infinita e Stack Overflow.",
                   "Passo recursivo que não aproxima do caso base (ex.: fib(n) chamando fib(n)).",
@@ -1277,6 +1425,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// O(1): acesso direto\narr[0];\n\n// O(n): percorre tudo uma vez\nfor (const x of arr) { /* ... */ }\n\n// O(n²): loop dentro de loop\nfor (const a of arr) {\n  for (const b of arr) { /* ... */ }\n}\n\n// O(log n): busca binária — corta a metade a cada passo\nfunction buscaBinaria(arr, alvo) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (arr[mid] === alvo) return mid;\n    if (arr[mid] < alvo) lo = mid + 1; else hi = mid - 1;\n  }\n  return -1;\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o algoritmo \"rápido\" que era lento",
+                  text: "Um relatório rodava em 0,1s com 100 registros e em 4 minutos com 10 mil. O código era O(n²): dobrar os dados quadruplicava o tempo. Big-O não é teoria de prova — é o aviso de que \"funciona\" hoje pode travar amanhã quando os dados crescem.",
+                  code: "// O(n²): 100 itens = 10 mil operações; 10 mil itens = 100 mi de operações\n// O(n): 100 itens = 100; 10 mil itens = 10 mil"
+                },
                 pitfalls: [
                   "Confundir O(n) com 'rápido': O(n) com constante gigante pode ser mais lento que O(n²) com constante pequena.",
                   "Achar que busca binária funciona em array não ordenado — ela exige ordenação.",
@@ -1336,6 +1489,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "function mergeSort(arr) {\n  if (arr.length <= 1) return arr;\n  const mid = Math.floor(arr.length / 2);\n  const left = mergeSort(arr.slice(0, mid));\n  const right = mergeSort(arr.slice(mid));\n  return mesclar(left, right);\n}\n\nfunction mesclar(a, b) {\n  const resultado = [];\n  let i = 0, j = 0;\n  while (i < a.length && j < b.length) {\n    resultado.push(a[i] <= b[j] ? a[i++] : b[j++]);\n  }\n  return resultado.concat(a.slice(i), b.slice(j));\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: ordenar 1 milhão de linhas",
+                  text: "Um relatório ordenava 1 milhão de linhas com bubble sort: 500 bilhões de comparações. Merge sort fez a mesma ordenação em ~20 milhões de comparações — 25 mil vezes mais rápido. Escolher o algoritmo certo importa mais que micro-otimizar o código errado.",
+                  code: "// bubble sort: O(n²) — 1 milhão de itens = ~500 bi de comparações\n// merge sort: O(n log n) — 1 milhão de itens = ~20 mi de comparações"
+                },
                 pitfalls: [
                   "Usar Bubble Sort em array grande: O(n²) explode com n > 1000.",
                   "Esquecer que sort() do JS não garante estabilidade em versões antigas — use comparador explícito.",
@@ -1389,6 +1547,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "function buscaBinaria(arr, alvo) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (arr[mid] === alvo) return mid;\n    if (arr[mid] < alvo) lo = mid + 1; else hi = mid - 1;\n  }\n  return -1;\n}\n\n// Two pointers: pares que somam alvo (array ordenado)\nfunction temPar(arr, alvo) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo < hi) {\n    const soma = arr[lo] + arr[hi];\n    if (soma === alvo) return true;\n    if (soma < alvo) lo++; else hi--;\n  }\n  return false;\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: buscar no meio de 10 milhões de registros",
+                  text: "Uma busca linear em 10 milhões de registros levava 3 segundos. Com os dados ordenados, a busca binária achou o mesmo registro em 24 passos. Sliding window resolveu outro problema: a média móvel de vendas em O(n) em vez de recalcular a janela inteira a cada posição.",
+                  code: "function buscaBinaria(arr, alvo) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (arr[mid] === alvo) return mid;\n    if (arr[mid] < alvo) lo = mid + 1; else hi = mid - 1;\n  }\n  return -1;\n}"
+                },
                 pitfalls: [
                   "Usar busca binária em array não ordenado: o resultado é indefinido.",
                   "Two pointers com lo e hi cruzando: a condição de parada é lo < hi, não lo <= hi.",
@@ -1480,6 +1643,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "class ContaBancaria {\n  constructor(titular, saldoInicial = 0) {\n    this.titular = titular;\n    this.saldo = saldoInicial;\n  }\n  depositar(valor) {\n    if (valor <= 0) throw new Error('Valor deve ser positivo');\n    this.saldo += valor;\n  }\n  sacar(valor) {\n    if (valor > this.saldo) throw new Error('Saldo insuficiente');\n    this.saldo -= valor;\n  }\n}\n\nconst conta = new ContaBancaria('Ana', 100);\nconta.depositar(50); // saldo: 150" }
                 ],
+                deepDive: {
+                  title: "Caso real: a conta que virou classe",
+                  text: "Um sistema guardava contas como objetos soltos `{ titular, saldo }` e espalhava a lógica de depósito em 5 arquivos. Quando a regra de juros mudou, ninguém sabia onde mexer. A classe `Conta` reuniu dados e comportamento num só lugar — e a mudança virou uma edição, não uma caça ao tesouro.",
+                  code: "class Conta {\n  constructor(titular) { this.titular = titular; this.saldo = 0; }\n  depositar(v) { this.saldo += v; }\n  sacar(v) { if (v > this.saldo) throw new Error(\"Saldo insuficiente\"); this.saldo -= v; }\n}"
+                },
                 pitfalls: [
                   "Esquecer o `new` ao criar instância: `ContaBancaria()` chama o constructor como função comum.",
                   "Usar `this` fora de método (ex.: em callback comum) — ele perde a referência.",
@@ -1527,6 +1695,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "class Conta {\n  #saldo;\n  constructor(saldoInicial = 0) {\n    this.#saldo = saldoInicial;\n  }\n  get saldo() { return this.#saldo; }\n  depositar(valor) {\n    if (valor <= 0) throw new Error('Valor deve ser positivo');\n    this.#saldo += valor;\n  }\n}\n// conta.#saldo; // SyntaxError: campo privado" }
                 ],
+                deepDive: {
+                  title: "Caso real: o saldo que ficou negativo",
+                  text: "Um sistema permitia `conta.saldo = -500` direto, sem validação. Um bug deixou 200 contas negativas e o banco perdeu dinheiro. Com campo privado `#saldo` e método `sacar()` que valida, o estado inválido se torna impossível de construir — o objeto protege a si mesmo.",
+                  code: "class Conta {\n  #saldo = 0;\n  get saldo() { return this.#saldo; }\n  sacar(v) { if (v > this.#saldo) throw new Error(\"Saldo insuficiente\"); this.#saldo -= v; }\n}"
+                },
                 pitfalls: [
                   "Expor o campo público e confiar que ninguém vai escrever nele — alguém vai.",
                   "Getter que modifica estado: getter deve ser puro (só ler).",
@@ -1580,6 +1753,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Herança: Cachorro É UM Animal\nclass Animal {\n  constructor(nome) { this.nome = nome; }\n  falar() { return '...'; }\n}\nclass Cachorro extends Animal {\n  falar() { return 'Au au!'; }\n}\n\n// Composição: Carro TEM UM Motor\nclass Motor { ligar() { return 'vrum'; } }\nclass Carro {\n  constructor() { this.motor = new Motor(); }\n  dirigir() { return this.motor.ligar(); }\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: a herança que virou pirâmide",
+                  text: "Um sistema tinha `Animal → Mamífero → Cachorro → ViraLata → ViraLataPequeno`. Cada nível herdava de todos os anteriores e mudar o pai quebrava 10 filhos. Com composição, o cachorro \"tem\" um `Patas` e um `Latido` — e o vira-lata vira só uma combinação de comportamentos, sem hierarquia frágil.",
+                  code: "// composição: o cachorro TEM comportamentos, não HERDA de tudo\nconst cachorro = { patas: new Patas(4), voz: new Latido() };\ncachorro.voz.emitir(); // \"Au au!\""
+                },
                 pitfalls: [
                   "Herança profunda (4+ níveis): cada nível herda bugs do pai.",
                   "Usar herança para reutilizar código, não para modelar 'é um' — isso é composição.",
@@ -1627,6 +1805,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "typescript", code: "// TypeScript: contrato explícito\ninterface Descritivel {\n  descrever(): string;\n}\n\nclass Livro implements Descritivel {\n  constructor(public titulo: string) {}\n  descrever(): string { return 'Livro: ' + this.titulo; }\n}\n\nfunction exibir(item: Descritivel) {\n  console.log(item.descrever());\n}\n// exibir(new Livro('Dom Casmurro')); // ok\n// exibir({}); // erro de compilação: falta descrever()" }
                 ],
+                deepDive: {
+                  title: "Caso real: o contrato que quebrou o app",
+                  text: "Um pagamento usava `pagamento.pagar()` mas um novo método `processar()` foi adicionado sem avisar. O app quebrou em produção. Com uma interface `Pagamento` (contrato), qualquer implementação nova precisa ter `pagar()` — o erro aparece no desenvolvimento, não no cliente.",
+                  code: "// interface (contrato): qualquer pagamento precisa de pagar()\nclass Pix implements Pagamento { pagar() { /* ... */ } }\nclass Cartao implements Pagamento { pagar() { /* ... */ } }"
+                },
                 pitfalls: [
                   "Acoplar o código a uma classe concreta quando qualquer objeto com o método serviria.",
                   "Criar interface com métodos que ninguém usa — contrato inchado.",
@@ -1686,6 +1869,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Ruim: um if por tipo, cresce sem parar\nfunction descrever(item) {\n  if (item.tipo === 'livro') return 'Livro: ' + item.titulo;\n  if (item.tipo === 'filme') return 'Filme: ' + item.titulo;\n  return 'Desconhecido';\n}\n\n// Bom: cada classe descreve a si mesma (OCP)\nclass Livro { constructor(t) { this.titulo = t; } descrever() { return 'Livro: ' + this.titulo; } }\nclass Filme { constructor(t) { this.titulo = t; } descrever() { return 'Filme: ' + this.titulo; } }\nfunction exibir(item) { console.log(item.descrever()); }" }
                 ],
+                deepDive: {
+                  title: "Caso real: a classe que fazia tudo",
+                  text: "Uma classe `Pedido` calculava preço, enviava email, gravava no banco e imprimia relatório. Quando o email mudou de provedor, o código de preço quebrou junto. SRP separou: `CalculadoraDePreco`, `EnviadorDeEmail`, `RepositorioDePedidos`. Cada um muda por um motivo só — e um bug não derruba os outros.",
+                  code: "// SRP: uma classe, uma responsabilidade\nclass CalculadoraDePreco { calcular(pedido) { /* só preço */ } }\nclass EnviadorDeEmail { enviar(email) { /* só email */ } }"
+                },
                 pitfalls: [
                   "Classe com 500 linhas que faz tudo: SRP violado, teste impossível.",
                   "Adicionar novo tipo editando o if central: OCP violado, risco de regressão.",
@@ -1733,6 +1921,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// DIP: Servico depende da abstração Repositorio, não do MySQL\nclass ServicoPedidos {\n  constructor(repositorio) { this.repositorio = repositorio; }\n  criarPedido(dados) {\n    return this.repositorio.salvar(dados);\n  }\n}\n// Trocar de MySQL para PostgreSQL: só muda o construtor.\nconst servico = new ServicoPedidos(new RepositorioPostgres());" }
                 ],
+                deepDive: {
+                  title: "Caso real: o DIP que salvou o deploy",
+                  text: "Um serviço de pedidos dependia direto do banco Postgres. Trocar para MySQL exigiu reescrever 40 arquivos. Com DIP, o serviço depende de uma interface `Repositorio` e o banco vira um detalhe trocável. A dependência aponta para a abstração, não para a implementação — e o deploy virou uma linha de configuração.",
+                  code: "class ServicoDePedidos {\n  constructor(repositorio) { this.repo = repositorio; } // depende da abstração\n  criar(pedido) { return this.repo.salvar(pedido); }\n}"
+                },
                 pitfalls: [
                   "Filha que sobrescreve método e muda o significado (LSP violado).",
                   "Interface com 10 métodos onde a classe usa 2 (ISP violado).",
@@ -1786,6 +1979,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "class SaldoInsuficienteError extends Error {\n  constructor(saldo, valor) {\n    super('Saldo ' + saldo + ' insuficiente para sacar ' + valor);\n    this.name = 'SaldoInsuficienteError';\n  }\n}\n\ntry {\n  conta.sacar(200);\n} catch (e) {\n  if (e instanceof SaldoInsuficienteError) {\n    console.log('Tente um valor menor');\n  } else { throw e; }\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o erro que virou \"undefined\"",
+                  text: "Um `try/catch` vazio engoliu um erro de rede e o sistema continuou com `undefined` no lugar do usuário. O bug só apareceu 3 dias depois, quando o relatório zerou. Erros customizados (`ErroDeEstoque`, `ErroDePagamento`) dizem o que aconteceu e onde — e o `catch` certo trata cada um de forma diferente.",
+                  code: "class ErroDeEstoque extends Error {\n  constructor(produto) { super(`Sem estoque: ${produto}`); this.name = \"ErroDeEstoque\"; }\n}\ntry { comprar(item); } catch (e) { if (e instanceof ErroDeEstoque) avisarCliente(e.message); }"
+                },
                 pitfalls: [
                   "catch vazio que engole o erro: o programa continua sem saber o que falhou.",
                   "Usar try/catch para fluxo normal (if/else faria melhor).",
@@ -1834,6 +2032,11 @@ const CURRICULUM = [
                   { lang: "javascript", code: "// conta.js — define e exporta\nclass Conta { /* ... */ }\nexport { Conta };" },
                   { lang: "javascript", code: "// app.js — importa e usa\nimport { Conta } from './conta.js';\nconst c = new Conta('Ana');\n\n// default export (um por arquivo)\n// utils.js: export default function formatarMoeda(v) { ... }\n// app.js: import formatarMoeda from './utils.js';" }
                 ],
+                deepDive: {
+                  title: "Caso real: o arquivo de 5 mil linhas",
+                  text: "Um projeto tinha tudo num `index.js` de 5 mil linhas: banco, regras, interface e testes. Ninguém conseguia testar uma função isolada. Separado em módulos (`conta.js`, `pedido.js`, `utils.js`), cada arquivo virou testável e reutilizável — e o projeto cresceu sem virar um monstro.",
+                  code: "// conta.js\nclass Conta { /* ... */ }\nexport { Conta };\n// app.js\nimport { Conta } from \"./conta.js\";"
+                },
                 pitfalls: [
                   "Import circular: A importa B, B importa A — o segundo a carregar vê o primeiro incompleto.",
                   "Exportar tudo: o módulo vira um barril sem organização.",
@@ -1893,6 +2096,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Teste no padrão AAA (exemplo com Jest)\ndescribe('calcularDesconto', () => {\n  test('aplica 10% sobre 100', () => {\n    // Arrange\n    const valor = 100;\n    // Act\n    const resultado = calcularDesconto(valor, 10);\n    // Assert\n    expect(resultado).toBe(90);\n  });\n});\n\n// Mock: objeto falso que retorna valor controlado\nconst bancoFalso = { buscar: () => ({ id: 1, nome: 'Ana' }) };" }
                 ],
+                deepDive: {
+                  title: "Caso real: o teste que pegou o bug antes do cliente",
+                  text: "Um teste unitário de `calcularDesconto` falhou no CI: o desconto de 10% estava calculando 90% do preço. O bug foi pego em 30 segundos, antes de ir para produção. Sem o teste, ele teria chegado ao cliente e custado uma semana de suporte. Testes são rede de segurança, não burocracia.",
+                  code: "test(\"desconto de 10% reduz o preço em 10%\", () => {\n  expect(calcularDesconto(100, 0.10)).toBe(90);\n});"
+                },
                 pitfalls: [
                   "Teste que testa tudo de uma vez: quando falha, não sabe o que quebrou.",
                   "Mock que faz mais que o necessário: o teste passa por acidente.",
@@ -1940,6 +2148,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Unitário: função pura, sem dependências\ntest('desconto de 10% em 100 é 90', () => {\n  expect(calcularDesconto(100, 10)).toBe(90);\n});\n\n// Integração: serviço + repositório falso\ntest('cria pedido e persiste', () => {\n  const repo = new RepositorioEmMemoria();\n  const servico = new ServicoPedidos(repo);\n  const pedido = servico.criar({ itens: [] });\n  expect(repo.buscar(pedido.id)).toBeDefined();\n});" }
                 ],
+                deepDive: {
+                  title: "Caso real: a pirâmide invertida",
+                  text: "Um projeto tinha 200 testes de integração e 2 unitários. Cada mudança quebrava 50 testes e demorava 10 minutos para rodar. Invertida a pirâmide — 200 unitários rápidos, 20 de integração, 2 de ponta a ponta — o feedback caiu para 20 segundos e os bugs ficaram mais fáceis de localizar.",
+                  code: "// pirâmide saudável: base larga de unitários, topo pequeno de E2E\n// 200 unitários (rápidos) → 20 integração → 2 ponta a ponta"
+                },
                 pitfalls: [
                   "Teste de integração que depende de banco real: lento e quebra quando o banco cai.",
                   "Pirâmide invertida: 20 testes E2E e 2 unitários — cada mudança quebra tudo.",
@@ -1993,6 +2206,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// 1. VERMELHO: teste que falha\ntest('soma dois números', () => {\n  expect(somar(1, 2)).toBe(3);\n});\n// Erro: somar is not defined\n\n// 2. VERDE: implementação mínima\nfunction somar(a, b) { return a + b; }\n\n// 3. REFATORAR: limpar sem quebrar o teste" }
                 ],
+                deepDive: {
+                  title: "Caso real: o TDD que evitou o retrabalho",
+                  text: "Um dev escreveu o teste de `sacar` antes da função: vermelho (não existe), verde (implementou o mínimo), refatorar (limpou). Quando o requisito mudou, ele só ajustou o teste e o código acompanhou. TDD não é religião — é escrever a especificação antes da implementação.",
+                  code: "test(\"sacar mais que o saldo lança erro\", () => {\n  const conta = new Conta(\"Ana\");\n  expect(() => conta.sacar(100)).toThrow(\"Saldo insuficiente\");\n});"
+                },
                 pitfalls: [
                   "Escrever o código primeiro e o teste depois: o teste só confirma o que já fez.",
                   "Teste que passa de primeira: não provou nada — a função já existia.",
@@ -2040,6 +2258,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Antes: bloco repetido (escopo separado para não conflitar)\n{\n  const total1 = preco1 * 0.9;\n  const total2 = preco2 * 0.9;\n}\n\n// Depois: extraído para função nomeada\nfunction aplicarDesconto10(valor) {\n  return valor * 0.9;\n}\nconst total1 = aplicarDesconto10(preco1);\nconst total2 = aplicarDesconto10(preco2);" }
                 ],
+                deepDive: {
+                  title: "Caso real: a refatoração que quebrou tudo",
+                  text: "Um dev extraiu uma função de um bloco repetido e, sem testes, mudou `* 0.9` para `* 0.09` sem perceber. O desconto virou 91% e o prejuízo foi de R$ 40 mil. Com testes verdes como rede de segurança, refatorar é seguro: você muda a forma, não o comportamento — e os testes provam isso.",
+                  code: "// antes: bloco repetido 3x\n// depois: uma função nomeada, testada\nfunction aplicarDesconto10(valor) { return valor * 0.9; }\ntest(\"desconto de 10%\", () => { expect(aplicarDesconto10(100)).toBe(90); });"
+                },
                 pitfalls: [
                   "Refatorar sem testes: você não sabe se quebrou nada.",
                   "Mudar comportamento durante a refatoração: refatorar é estrutura, não lógica.",
@@ -2131,6 +2354,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "sql", code: "CREATE TABLE usuarios (\n  id INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL,\n  email TEXT UNIQUE NOT NULL\n);\n\nCREATE TABLE pedidos (\n  id INTEGER PRIMARY KEY,\n  usuario_id INTEGER NOT NULL,\n  total REAL NOT NULL,\n  FOREIGN KEY (usuario_id) REFERENCES usuarios(id)\n);" }
                 ],
+                deepDive: {
+                  title: "Caso real: o pedido sem cliente",
+                  text: "Um sistema guardava pedidos com o nome do cliente digitado à mão. \"Ana\", \"ana silva\" e \"ANA\" viraram 3 clientes diferentes. Com uma tabela `clientes` e uma chave estrangeira `cliente_id`, o pedido aponta para um cliente único — e o nome fica certo sempre, porque vem da fonte única.",
+                  code: "CREATE TABLE pedidos (\n  id INTEGER PRIMARY KEY,\n  cliente_id INTEGER NOT NULL REFERENCES clientes(id),\n  total REAL NOT NULL\n);"
+                },
                 pitfalls: [
                   "Chave primária duplicada: sem PRIMARY KEY, duas linhas podem ser idênticas.",
                   "Chave estrangeira sem FOREIGN KEY: o banco não impede órfãos (pedido sem usuário).",
@@ -2178,6 +2406,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "sql", code: "-- Antes (redundante): nome do cliente repetido em cada pedido\n-- pedidos(id, cliente_nome, cliente_email, total)\n\n-- Depois (3NF): cada fato em uma tabela\nCREATE TABLE clientes (\n  id INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL,\n  email TEXT UNIQUE NOT NULL\n);\nCREATE TABLE pedidos (\n  id INTEGER PRIMARY KEY,\n  cliente_id INTEGER NOT NULL,\n  total REAL NOT NULL,\n  FOREIGN KEY (cliente_id) REFERENCES clientes(id)\n);" }
                 ],
+                deepDive: {
+                  title: "Caso real: o endereço duplicado 10 mil vezes",
+                  text: "Uma tabela de pedidos repetia o endereço completo em cada linha. O cliente mudou de casa e o sistema teve que atualizar 10 mil linhas — e uma ficou desatualizada. Normalizar (1NF/2NF/3NF) separou `clientes` de `pedidos`: o endereço vive num lugar só, e a mudança é uma atualização.",
+                  code: "-- antes: endereco repetido em cada pedido\n-- depois: clientes(id, nome, endereco) e pedidos(cliente_id, ...)\n-- atualizar o endereco = 1 linha, não 10 mil"
+                },
                 pitfalls: [
                   "Guardar endereço completo numa coluna só: quebra 1NF e dificulta buscas por cidade.",
                   "Normalizar demais e precisar de 10 JOINs: desnormalize quando leitura é crítica.",
@@ -2225,6 +2458,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "sql", code: "-- Usuários ativos, ordenados por nome, só os 10 primeiros\nSELECT id, nome, email\nFROM usuarios\nWHERE ativo = 1\nORDER BY nome ASC\nLIMIT 10;\n\n-- Pedidos com nome do usuário (INNER JOIN)\nSELECT p.id, p.total, u.nome\nFROM pedidos p\nINNER JOIN usuarios u ON u.id = p.usuario_id;" }
                 ],
+                deepDive: {
+                  title: "Caso real: o relatório que misturava tudo",
+                  text: "Um relatório somava pedidos de todos os clientes porque faltava o `WHERE`. O gerente viu \"vendas de R$ 10 milhões\" que eram de todos os meses. Com `WHERE cliente_id = ? AND data >= ?`, o relatório virou preciso — e a lição ficou: sem filtro, o SQL responde sobre tudo, não sobre o que você quer.",
+                  code: "SELECT p.id, p.total\nFROM pedidos p\nWHERE p.cliente_id = 42 AND p.data >= \"2026-01-01\"\nORDER BY p.data DESC\nLIMIT 20;"
+                },
                 pitfalls: [
                   "Esquecer o WHERE e atualizar/excluir a tabela inteira.",
                   "Usar = para texto com maiúsculas/minúsculas diferentes: use COLLATE NOCASE ou normalize.",
@@ -2272,6 +2510,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "sql", code: "-- Total por usuário (GROUP BY)\nSELECT u.nome, SUM(p.total) AS total\nFROM pedidos p\nINNER JOIN usuarios u ON u.id = p.usuario_id\nGROUP BY u.id, u.nome\nHAVING SUM(p.total) > 100;\n\n-- Pedidos acima da média (subquery)\nSELECT * FROM pedidos\nWHERE total > (SELECT AVG(total) FROM pedidos);" }
                 ],
+                deepDive: {
+                  title: "Caso real: o GROUP BY que somou errado",
+                  text: "Um dashboard somava o total de vendas por vendedor, mas o `GROUP BY` agrupou por nome — e dois vendedores chamados \"Carlos\" viraram um só. Agrupar pela chave (`vendedor_id`), não pelo nome, resolveu. GROUP BY agrupa pelo que você diz, não pelo que você imagina.",
+                  code: "SELECT vendedor_id, SUM(total) AS vendas\nFROM pedidos\nGROUP BY vendedor_id\nHAVING vendas > 10000;"
+                },
                 pitfalls: [
                   "Usar WHERE em vez de HAVING para filtrar agregados: WHERE roda antes do agrupamento.",
                   "Esquecer de agrupar por todas as colunas não agregadas: resultado imprevisível.",
@@ -2325,6 +2568,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "sql", code: "-- Cria índice na coluna email (busca rápida)\nCREATE INDEX idx_usuarios_email ON usuarios(email);\n\n-- Busca que usa o índice (sem varrer a tabela inteira)\nSELECT * FROM usuarios WHERE email = 'ana@email.com';\n\n-- Ver o plano de execução\nEXPLAIN QUERY PLAN SELECT * FROM usuarios WHERE email = 'ana@email.com';" }
                 ],
+                deepDive: {
+                  title: "Caso real: a busca que demorava 8 segundos",
+                  text: "Uma busca por email varria 2 milhões de linhas sem índice: 8 segundos por login. Um índice em `email` fez a mesma busca em 2 milissegundos — 4 mil vezes mais rápida. Índices são atalhos: pagam um pouco na escrita para economizar muito na leitura.",
+                  code: "CREATE INDEX idx_usuarios_email ON usuarios(email);\n-- SELECT * FROM usuarios WHERE email = ? agora usa o índice (O(log n))"
+                },
                 pitfalls: [
                   "Criar índice em coluna com poucos valores distintos (ex.: boolean ativo): não ajuda.",
                   "Índices demais: escrita fica lenta e o disco enche.",
@@ -2372,6 +2620,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "sql", code: "BEGIN;\nUPDATE contas SET saldo = saldo - 100 WHERE id = 1;\nUPDATE contas SET saldo = saldo + 100 WHERE id = 2;\nCOMMIT; -- se qualquer UPDATE falhar, ROLLBACK desfaz tudo" }
                 ],
+                deepDive: {
+                  title: "Caso real: a transferência que perdeu dinheiro",
+                  text: "Dois processos debitaram a mesma conta ao mesmo tempo: ambos leram saldo 100, ambos subtraíram 60, e o saldo final foi 40 em vez de -20. Uma transação com `BEGIN`/`COMMIT` e lock na linha fez as operações atômicas: ou tudo acontece, ou nada acontece. ACID é a garantia de que o dinheiro não some.",
+                  code: "BEGIN;\nUPDATE contas SET saldo = saldo - 60 WHERE id = 1;\nUPDATE contas SET saldo = saldo + 60 WHERE id = 2;\nCOMMIT; -- se qualquer UPDATE falhar, ROLLBACK desfaz tudo"
+                },
                 pitfalls: [
                   "Esquecer o COMMIT: a transação fica aberta e as mudanças não são gravadas.",
                   "Transação longa demais: trava linhas e bloqueia outras transações.",
@@ -2419,6 +2672,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// GET: ler (idempotente)\nfetch('/api/usuarios/1');\n\n// POST: criar (não idempotente)\nfetch('/api/usuarios', { method: 'POST', body: JSON.stringify({ nome: 'Ana' }) });\n\n// PUT: substituir o recurso inteiro\nfetch('/api/usuarios/1', { method: 'PUT', body: JSON.stringify({ nome: 'Ana Maria' }) });\n\n// DELETE: remover\nfetch('/api/usuarios/1', { method: 'DELETE' });" }
                 ],
+                deepDive: {
+                  title: "Caso real: o POST duplicado que cobrou duas vezes",
+                  text: "Um cliente clicou duas vezes em \"Comprar\" e foi cobrado duas vezes. O servidor processou o mesmo pedido duas vezes porque o POST não era idempotente. Com uma chave de idempotência (`Idempotency-Key`), o servidor reconhece o segundo pedido e retorna o mesmo resultado sem cobrar de novo.",
+                  code: "// cliente envia a mesma chave nas duas tentativas\nfetch(\"/pedidos\", { headers: { \"Idempotency-Key\": \"abc-123\" } });\n// servidor: se a chave já existe, retorna o pedido sem reprocessar"
+                },
                 pitfalls: [
                   "Usar GET para criar ou apagar: GET deve ser seguro (sem efeitos colaterais).",
                   "Retornar 200 para tudo: 201 para criado, 404 para não encontrado, 400 para erro do cliente.",
@@ -2472,6 +2730,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Camadas: rota -> servico -> repositorio\napp.post('/v1/usuarios', async (req, res) => {\n  const usuario = await servico.criarUsuario(req.body);\n  res.status(201).json(usuario);\n});\n\n// Paginação por offset\napp.get('/v1/usuarios', async (req, res) => {\n  const pagina = Number(req.query.pagina || 1);\n  const tamanho = 20;\n  const usuarios = await repositorio.listar((pagina - 1) * tamanho, tamanho);\n  res.json({ pagina, total: await repositorio.contar(), usuarios });\n});" }
                 ],
+                deepDive: {
+                  title: "Caso real: a API que ninguém conseguia paginar",
+                  text: "Uma API retornava todos os 50 mil produtos de uma vez: 8 MB por resposta e o app travava. Com paginação (`?page=2&limit=20`), cada resposta virou 20 itens e o app ficou instantâneo. Camadas (controller → service → repository) também separaram a regra de negócio do banco, permitindo trocar o Postgres sem tocar no resto.",
+                  code: "GET /produtos?page=2&limit=20\n// resposta: { \"data\": [...20 itens...], \"total\": 50000, \"page\": 2 }"
+                },
                 pitfalls: [
                   "Colocar regra de negócio na rota: vira um arquivo gigante impossível de testar.",
                   "Mudar formato da v1 sem avisar: quebra todos os clientes.",
@@ -2519,6 +2782,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Race condition: dois incrementos perdem um\nlet contador = 0;\n// Processo A lê 0, soma 1, grava 1\n// Processo B lê 0 (antes de A gravar), soma 1, grava 1\n// Resultado: 1, esperado: 2\n\n// Solução: lock ou operação atômica\ncontador = contador + 1; // em SQL: UPDATE contadores SET valor = valor + 1" }
                 ],
+                deepDive: {
+                  title: "Caso real: o último item em estoque",
+                  text: "Dois clientes compraram o último item ao mesmo tempo. Ambos leram estoque 1, ambos passaram na verificação, e o estoque ficou -1. O lock pessimista (`SELECT ... FOR UPDATE`) fez o segundo esperar o primeiro terminar — e o segundo viu estoque 0 e foi avisado. Concorrência sem lock é corrida garantida.",
+                  code: "BEGIN;\nSELECT * FROM produtos WHERE id = 7 FOR UPDATE; -- trava a linha\n-- verifica estoque e atualiza dentro da transação\nCOMMIT;"
+                },
                 pitfalls: [
                   "Ler-modificar-gravar sem lock: dois processos leem o mesmo valor.",
                   "Lock esquecido: o segundo processo espera para sempre.",
@@ -2578,6 +2846,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Middleware: verifica o token antes da rota\nfunction autenticar(req, res, next) {\n  const token = req.headers.authorization?.replace('Bearer ', '');\n  if (!token) return res.status(401).json({ erro: 'Token ausente' });\n  try {\n    req.usuario = verificarToken(token);\n    next();\n  } catch {\n    res.status(401).json({ erro: 'Token inválido' });\n  }\n}\napp.get('/v1/perfil', autenticar, handler);" }
                 ],
+                deepDive: {
+                  title: "Caso real: o token que nunca expirava",
+                  text: "Um sistema usava sessão no servidor e, ao trocar de dispositivo, o usuário precisava logar de novo — frustrante. A migração para JWT resolveu: o token carrega os dados e qualquer servidor valida sem consultar o banco. Mas o token sem expiração virou risco: se vazasse, valia para sempre. `exp` de 15 minutos + refresh token resolveu os dois problemas.",
+                  code: "// JWT: header.payload.signature — o servidor valida sem consultar o banco\nconst token = jwt.sign({ sub: user.id }, SECRET, { expiresIn: \"15m\" });"
+                },
                 pitfalls: [
                   "Confundir 401 (não autenticado) com 403 (autenticado, sem permissão).",
                   "Guardar senha em texto puro: use hash com salt (bcrypt/argon2).",
@@ -2631,6 +2904,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Ruim: concatenação — vulnerável a injection\nconst query = \"SELECT * FROM usuarios WHERE email = '\" + email + \"'\";\n\n// Bom: parâmetros — o dado nunca vira código\nconst resultado = db.query(\n  'SELECT * FROM usuarios WHERE email = ?',\n  [email]\n);" }
                 ],
+                deepDive: {
+                  title: "Caso real: o comentário que virou script",
+                  text: "Um usuário postou `<script>alert(\"hack\")</script>` como comentário e o script rodou para todos os visitantes — incluindo o admin. Sem escape, texto vira código. Com `esc()` na saída, o `<` vira `&lt;` e o navegador exibe o texto em vez de executá-lo. SQL injection é o mesmo princípio: nunca confie no input do usuário.",
+                  code: "function esc(s) {\n  return s.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\n}\n// exibir esc(comentario) — texto vira texto, não código"
+                },
                 pitfalls: [
                   "Confiar no input do usuário: sempre valide e use parâmetros.",
                   "Escapar só na entrada: escape na saída, onde o dado vira HTML.",
@@ -2678,6 +2956,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Validação na fronteira\nfunction validarUsuario(dados) {\n  if (!dados.nome || typeof dados.nome !== 'string') {\n    throw new Error('Nome é obrigatório');\n  }\n  if (!dados.email || !dados.email.includes('@')) {\n    throw new Error('Email inválido');\n  }\n}\n\n// Log estruturado\nconsole.log(JSON.stringify({\n  nivel: 'info',\n  mensagem: 'usuario_criado',\n  usuarioId: 42,\n  tempoMs: 12\n}));" }
                 ],
+                deepDive: {
+                  title: "Caso real: o erro 500 sem pista",
+                  text: "Um erro 500 derrubou o site às 3h da manhã e ninguém soube por quê: o log só dizia \"erro\". Com logs estruturados (`{ nivel, rota, usuario_id, erro }`), o time achou em 2 minutos que era o pagamento falhando. Validação na entrada, erros claros na saída e logs com contexto são o que separa \"quebrou\" de \"quebrou porque...\".",
+                  code: "console.error(JSON.stringify({ nivel: \"erro\", rota: \"/pedidos\", usuario_id: 42, erro: \"Estoque insuficiente\" }));"
+                },
                 pitfalls: [
                   "Validar só no frontend: o cliente pode ser qualquer um, inclusive um script.",
                   "Retornar stack trace para o cliente: vaza detalhes internos do servidor.",
@@ -2769,6 +3052,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Callback (jeito antigo)\nbuscarUsuario(1, (usuario) => {\n  buscarPedidos(usuario.id, (pedidos) => {\n    console.log(pedidos); // callback hell\n  });\n});\n\n// async/await (jeito moderno)\nasync function carregar() {\n  const usuario = await buscarUsuario(1);\n  const pedidos = await buscarPedidos(usuario.id);\n  console.log(pedidos);\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o servidor que travou esperando",
+                  text: "Um servidor síncrono esperava 2 segundos por cada requisição ao banco — e só atendia um cliente por vez. Com async/await, ele atendeu 500 clientes ao mesmo tempo, porque enquanto espera uma resposta, atende os outros. Assincronismo não é \"mágica\": é não bloquear a fila enquanto espera.",
+                  code: "async function atender(req) {\n  const dados = await buscarDados(req.id); // espera sem bloquear os outros\n  return responder(dados);\n}"
+                },
                 pitfalls: [
                   "Esquecer await: a variável vira uma Promise, não o valor.",
                   "Usar async sem try/catch: erro vira Promise rejeitada não tratada.",
@@ -2816,6 +3104,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "console.log('1');\nsetTimeout(() => console.log('3'), 0);\nPromise.resolve().then(() => console.log('2'));\nconsole.log('4');\n// Ordem: 1, 4, 2, 3\n// (síncrono primeiro, microtask, depois task)" }
                 ],
+                deepDive: {
+                  title: "Caso real: o setTimeout que rodou antes do log",
+                  text: "Um dev esperava que `setTimeout(fn, 0)` rodasse depois de um `console.log` — e rodou antes. O event loop processa a call stack primeiro, depois as microtasks, e só então as task queue. Entender a ordem evita \"por que isso rodou antes daquilo?\" em produção.",
+                  code: "console.log(\"1\");\nsetTimeout(() => console.log(\"3\"), 0);\nPromise.resolve().then(() => console.log(\"2\"));\n// ordem: 1, 2, 3 — microtasks antes de timers"
+                },
                 pitfalls: [
                   "Achar que setTimeout(0) roda imediatamente: ele espera a pilha esvaziar.",
                   "Bloquear a pilha com loop infinito: nada assíncrono roda até o loop terminar.",
@@ -2863,6 +3156,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "async function main() {\n  // Paralelo: as duas rodam ao mesmo tempo\n  const [usuario, pedidos] = await Promise.all([\n    buscarUsuario(1),\n    buscarPedidos(1)\n  ]);\n\n  // Timeout com race\n  const resultado = await Promise.race([\n    buscarDados(),\n    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1000))\n  ]);\n}\nmain();" }
                 ],
+                deepDive: {
+                  title: "Caso real: o dashboard que esperava em fila",
+                  text: "Um dashboard fazia 3 requisições em sequência: usuário, pedidos e notificações — 3 segundos no total. Com `Promise.all`, as 3 rodam juntas e o dashboard abre em 1 segundo. Quando as chamadas são independentes, sequencial é desperdício puro.",
+                  code: "const [usuario, pedidos, notificacoes] = await Promise.all([\n  buscarUsuario(1), buscarPedidos(1), buscarNotificacoes(1)\n]); // 1 segundo, não 3"
+                },
                 pitfalls: [
                   "Usar await em sequência quando as chamadas são independentes: perde paralelismo.",
                   "Promise.all com uma rejeição: tudo falha, mesmo as outras tendo sucesso.",
@@ -2910,6 +3208,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "async function buscarComTimeout(id, ms = 1000) {\n  const timeout = new Promise((_, reject) =>\n    setTimeout(() => reject(new Error('Timeout')), ms)\n  );\n  return Promise.race([buscarUsuario(id), timeout]);\n}\n\nasync function main() {\n  try {\n    const usuario = await buscarComTimeout(1);\n  } catch (e) {\n    console.error('Falhou:', e.message);\n  }\n}\nmain();" }
                 ],
+                deepDive: {
+                  title: "Caso real: o timeout que salvou o checkout",
+                  text: "Um pagamento demorava 30 segundos e o cliente desistia. Com `Promise.race` entre a requisição e um timer de 5 segundos, o sistema avisava \"demorando\" e tentava de novo — em vez de travar. Timeout não é otimização: é a diferença entre \"lento\" e \"morto\".",
+                  code: "const resultado = await Promise.race([\n  buscarDados(),\n  new Promise((_, reject) => setTimeout(() => reject(new Error(\"timeout\")), 5000))\n]);"
+                },
                 pitfalls: [
                   "await dentro de loop quando as chamadas são independentes: perde paralelismo.",
                   "try/catch sem catch: erro vira unhandled rejection.",
@@ -2963,6 +3266,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Race condition: dois incrementos viram um\nlet contador = 0;\n// A lê 0, soma 1, grava 1\n// B lê 0 (antes de A gravar), soma 1, grava 1\n// Resultado: 1 (esperado: 2)\n\n// Correção atômica (SQL):\n// UPDATE contadores SET valor = valor + 1 WHERE id = 1;" }
                 ],
+                deepDive: {
+                  title: "Caso real: o contador que somou errado",
+                  text: "Dois processos leram o contador 10, somaram 1 e gravaram 11 — o resultado deveria ser 12. A race condition é quando a ordem das operações importa, mas ninguém garante a ordem. Lock ou operação atômica (`UPDATE ... SET contador = contador + 1`) resolve: a soma acontece dentro do banco, sem ler antes.",
+                  code: "await db.query(\"UPDATE contadores SET valor = valor + 1 WHERE id = 1\");\n// atômico: o banco soma sem ler antes — sem race condition"
+                },
                 pitfalls: [
                   "Achar que race condition só acontece com threads: acontece com requests simultâneos também.",
                   "Ler-modificar-gravar sem lock: o clássico bug de estoque negativo.",
@@ -3010,6 +3318,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "async function main() {\n  // Deadlock: A segura 1 e espera 2; B segura 2 e espera 1\n  // Prevenção: sempre adquirir locks na mesma ordem (1 depois 2)\n\n  // Lock otimista: verifica versão antes de gravar\n  const usuario = await buscar(1); // versão 3\n  // ... outro processo atualiza para versão 4 ...\n  await atualizar(usuario, { versaoEsperada: 3 }); // falha se versão mudou\n}\nmain();" }
                 ],
+                deepDive: {
+                  title: "Caso real: o deadlock do banco de dados",
+                  text: "Duas transações travaram uma fila de pedidos: a primeira segurou o pedido 1 e esperou o 2; a segunda segurou o 2 e esperou o 1. Ninguém avançou por 10 minutos. A regra simples — sempre adquirir locks na mesma ordem (1 depois 2) — eliminou o deadlock. Ordem consistente é prevenção, não sorte.",
+                  code: "// sempre na mesma ordem: pedido 1, depois pedido 2\nawait lock(1); await lock(2); // nunca o contrário"
+                },
                 pitfalls: [
                   "Lock esquecido: o segundo processo espera para sempre.",
                   "Ordem de aquisição inconsistente: deadlock garantido.",
@@ -3069,6 +3382,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "async function main() {\n  // Produtor: envia mensagem\n  await fila.enviar({ tipo: 'pedido_criado', pedidoId: 42 });\n\n  // Consumidor: processa e confirma\n  await fila.consumir(async (mensagem) => {\n    await processarPedido(mensagem.pedidoId);\n    // ack automático ao final — se lançar erro, volta para a fila\n  });\n}\nmain();" }
                 ],
+                deepDive: {
+                  title: "Caso real: a fila que absorveu o pico de Black Friday",
+                  text: "Na Black Friday, 10 mil pedidos chegaram em 1 minuto. Sem fila, o servidor caiu. Com fila, os pedidos entraram na fila e foram processados a 100 por segundo — o pico foi absorvido, não derrubado. Produtor e consumidor desacoplados: o cliente não espera o processamento, só confirma o recebimento.",
+                  code: "await fila.enviar({ tipo: \"pedido_criado\", pedidoId: 42 });\n// o consumidor processa depois, sem o cliente esperar"
+                },
                 pitfalls: [
                   "Ack antes de processar: se falhar, a mensagem some.",
                   "Consumidor sem retry: uma falha derruba o processamento.",
@@ -3116,6 +3434,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "const cache = new Map();\nasync function buscarUsuario(id) {\n  const chave = 'usuario:' + id;\n  if (cache.has(chave)) return cache.get(chave);\n  const usuario = await buscarNoBanco(id);\n  cache.set(chave, usuario); // TTL gerenciado pelo chamador\n  return usuario;\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o cache que serviu dado velho",
+                  text: "Um cache de preços servia o preço antigo por 1 hora depois de uma promoção. O TTL de 1h era longo demais. Com TTL de 60 segundos e invalidação ao atualizar o preço, o dado ficou fresco sem perder a velocidade. Cache é aposta: você troca frescor por velocidade — e precisa saber qual dos dois importa mais.",
+                  code: "const cache = new Map();\nfunction get(key) {\n  const item = cache.get(key);\n  if (item && Date.now() < item.expira) return item.valor; // ainda válido\n  return null; // expirado: buscar de novo\n}"
+                },
                 pitfalls: [
                   "Cache sem TTL: dados velhos para sempre.",
                   "Invalidar só na escrita: leitura antiga continua no cache.",
@@ -3169,6 +3492,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Log estruturado\nconsole.log(JSON.stringify({\n  nivel: 'info',\n  mensagem: 'pedido_criado',\n  pedidoId: 42,\n  usuarioId: 7,\n  tempoMs: 12\n}));\n\n// Métrica: latência p95\n// Se p95 > 200ms, o problema é latência, não erro." }
                 ],
+                deepDive: {
+                  title: "Caso real: o erro que só apareceu no trace",
+                  text: "Um pedido falhava às vezes e ninguém sabia onde. Com logs soltos, cada serviço contava sua parte. Com tracing (um `trace_id` que viaja por todos os serviços), o time viu em 1 minuto: a falha era no serviço de pagamento, não no de pedidos. Observabilidade é enxergar o sistema inteiro, não só um pedaço.",
+                  code: "const traceId = crypto.randomUUID();\nconsole.log(JSON.stringify({ trace_id: traceId, servico: \"pagamento\", status: \"falhou\" }));"
+                },
                 pitfalls: [
                   "Logar senha ou token: vazamento de credenciais.",
                   "Logar tudo: volume explode e o log vira ruído.",
@@ -3216,6 +3544,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "async function comRetry(fn, tentativas = 3, atraso = 100) {\n  for (let i = 0; i < tentativas; i++) {\n    try { return await fn(); }\n    catch (e) {\n      if (i === tentativas - 1) throw e;\n      await new Promise(r => setTimeout(r, atraso * 2 ** i)); // backoff\n    }\n  }\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o retry que duplicou o pedido",
+                  text: "Um retry sem idempotência enviou o mesmo pedido 3 vezes e o cliente foi cobrado 3x. Retry só funciona com idempotência: a segunda tentativa deve dar o mesmo resultado da primeira. Circuit breaker abriu o circuito quando o serviço caiu, evitando que 100 requisições travassem esperando.",
+                  code: "async function main() {\n  for (let tentativa = 1; tentativa <= 3; tentativa++) {\n    try { return await enviarComIdempotencia(pedido); }\n    catch (e) { if (tentativa === 3) throw e; await dormir(1000 * tentativa); }\n  }\n}\nmain();"
+                },
                 pitfalls: [
                   "Retry sem limite: tenta para sempre e nunca desiste.",
                   "Retry sem backoff: martela o serviço caído com mais requisições.",
@@ -3263,6 +3596,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Saga: cada passo tem compensação\nasync function criarPedido(pedido) {\n  const reserva = await reservarEstoque(pedido);\n  try {\n    await cobrar(pedido);\n  } catch (e) {\n    await liberarEstoque(reserva); // compensação\n    throw e;\n  }\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o rollback que salvou a transferência",
+                  text: "Uma transferência debitou a origem mas falhou ao creditar o destino — e o dinheiro sumiu. Com transação, o `ROLLBACK` desfizera o débito quando o crédito falhou. Idempotência garantiu que tentar de novo não debitasse duas vezes. Rollback desfaz o que foi feito; idempotência garante que refazer é seguro.",
+                  code: "BEGIN;\nUPDATE contas SET saldo = saldo - 100 WHERE id = 1;\nUPDATE contas SET saldo = saldo + 100 WHERE id = 2;\n-- se o segundo UPDATE falhar: ROLLBACK desfaz o primeiro"
+                },
                 pitfalls: [
                   "Achar que ROLLBACK funciona entre serviços: não há transação global.",
                   "Retry sem idempotência: cobra duas vezes.",
@@ -3310,6 +3648,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "async function main() {\n  // N+1: uma query por pedido (lento)\n  for (const pedido of pedidos) {\n    const usuario = await buscarUsuario(pedido.usuarioId);\n  }\n\n  // Correção: uma query só\n  const usuarios = await buscarUsuarios(pedidos.map(p => p.usuarioId));\n}\nmain();" }
                 ],
+                deepDive: {
+                  title: "Caso real: otimizar o lugar errado",
+                  text: "Um dev otimizou o loop de renderização por 3 dias e ganhou 2%. O profiler mostrou que 90% do tempo era uma query N+1 no banco. Corrigida a query, o sistema ficou 10x mais rápido. Medir antes de otimizar: o gargalo raramente é onde você acha que é.",
+                  code: "// antes: N+1 — uma query por pedido\n// depois: uma query só com JOIN — 10x mais rápido"
+                },
                 pitfalls: [
                   "Otimizar sem medir: corrige o lugar errado.",
                   "N+1 queries: loop com await dentro vira uma requisição por item.",
@@ -3401,6 +3744,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Entidade (centro): regra pura, sem dependências\nclass Pedido {\n  constructor(itens) { this.itens = itens; }\n  calcularTotal() {\n    return this.itens.reduce((acc, i) => acc + i.preco * i.qtd, 0);\n  }\n}\n\n// Caso de uso: orquestra, depende de abstrações\nasync function criarPedido(dados, repositorio) {\n  const pedido = new Pedido(dados.itens);\n  return repositorio.salvar(pedido);\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: a regra de negócio presa no banco",
+                  text: "Um sistema calculava desconto dentro da query SQL. Trocar o banco exigia reescrever a regra. Com Clean Architecture, a regra vive na camada de domínio — sem importar banco, framework ou HTTP. O teste da regra roda em milissegundos, sem subir servidor. Dependências apontam para dentro: o núcleo não conhece o mundo externo.",
+                  code: "// domínio: regra pura, sem framework\nclass CalculadoraDeDesconto {\n  calcular(preco, cupom) { return cupom === \"BEMVINDO\" ? preco * 0.9 : preco; }\n}"
+                },
                 pitfalls: [
                   "Entidade importando banco ou HTTP: a regra de negócio ficou acoplada.",
                   "Caso de uso com SQL direto: a regra virou detalhe de infraestrutura.",
@@ -3448,6 +3796,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Porta de saída: interface que a aplicação espera\n// class RepositorioPedidos { async salvar(pedido) {} async buscar(id) {} }\n\n// Adaptador: implementação concreta (PostgreSQL)\nclass RepositorioPostgres {\n  async salvar(pedido) { /* INSERT ... */ }\n  async buscar(id) { /* SELECT ... */ }\n}\n\n// Aplicação: só conhece a porta\nasync function criarPedido(dados, repositorio) {\n  return repositorio.salvar(new Pedido(dados.itens));\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o adaptador que trocou o banco",
+                  text: "Um sistema dependia direto do Postgres. Trocar para MySQL exigiu mudar 30 arquivos. Com portas e adaptadores, o domínio depende de uma porta `RepositorioDePedidos` e o Postgres vira um adaptador. Trocar o banco virou trocar um adaptador — o domínio nem percebeu.",
+                  code: "// porta (interface no domínio)\ninterface RepositorioDePedidos { salvar(pedido): Promise<void>; }\n// adaptador (infraestrutura)\nclass PostgresPedidos implements RepositorioDePedidos { /* SQL aqui */ }"
+                },
                 pitfalls: [
                   "Aplicação importando adaptador concreto: perde o desacoplamento.",
                   "Porta com método que ninguém usa: interface inchada.",
@@ -3495,6 +3848,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Monólito: um processo, um banco\n// app.js -> rotas -> servicos -> banco\n\n// Microsserviços: cada um independente\n// servico-pedidos (banco pedidos) <-> servico-estoque (banco estoque)\n// Comunicação via HTTP ou fila — nunca compartilhando banco." }
                 ],
+                deepDive: {
+                  title: "Caso real: o microsserviço prematuro",
+                  text: "Uma startup dividiu o sistema em 12 microsserviços antes de ter 1 usuário. Cada deploy virou um pesadelo de rede e versionamento. Monólito modular primeiro: um deploy, um banco, regras claras de módulo. Microsserviços só quando a dor de escalar um módulo específico justificar a complexidade.",
+                  code: "// monólito modular: um deploy, módulos com fronteiras claras\n// microsserviço: só quando o módulo precisa escalar sozinho"
+                },
                 pitfalls: [
                   "Microsserviços prematuros: 10 serviços para um time de 2 pessoas.",
                   "Compartilhar banco entre microsserviços: vira monólito distribuído.",
@@ -3542,6 +3900,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "markdown", code: "# ADR-001: Usar fila para pedidos\n\n## Contexto\nPicos de pedidos derrubavam o banco.\n\n## Decisão\nUsar fila de mensagens entre API e processamento.\n\n## Consequências\n- Positivo: API responde rápido, pico absorvido.\n- Negativo: precisa de consumidor e monitoramento." }
                 ],
+                deepDive: {
+                  title: "Caso real: a decisão que ninguém lembrava",
+                  text: "Um time trocou o banco de dados sem documentar por quê. Dois anos depois, ninguém sabia se era Postgres ou MySQL e o novo dev escolheu errado. Um ADR de 1 página (\"decidimos Postgres porque...\") teria evitado a dúvida. Decisões arquiteturais são investimentos: documentar custa 10 minutos, esquecer custa semanas.",
+                  code: "# ADR-001: Usar Postgres\n## Contexto: precisamos de transações ACID e JSON.\n## Decisão: Postgres 16.\n## Consequências: +infra, -flexibilidade de schema."
+                },
                 pitfalls: [
                   "Decisão sem registro: ninguém sabe por que escolheu aquela tecnologia.",
                   "Documentação só no início: desatualiza em 2 semanas.",
@@ -3589,6 +3952,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "yaml", code: "# Pipeline: build -> testes -> deploy\nname: CI\non: [push]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n      - run: npm test\n      - run: npm run build" }
                 ],
+                deepDive: {
+                  title: "Caso real: o bug que o CI pegou às 2h",
+                  text: "Um dev fez push de um bug que quebrava tudo. O CI rodou os testes em 2 minutos e bloqueou o merge. Sem CI, o bug teria ido para produção e custado uma noite de plantão. Pipeline: build → test → lint → deploy. Cada etapa é uma rede de segurança antes do usuário ver o erro.",
+                  code: "name: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test"
+                },
                 pitfalls: [
                   "Pipeline sem testes: deploy de código quebrado.",
                   "Deploy manual: esquecimento e erro humano.",
@@ -3636,6 +4004,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "yaml", code: "name: Testes\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 20\n      - run: npm ci\n      - run: npm test" }
                 ],
+                deepDive: {
+                  title: "Caso real: o workflow que só rodava no push",
+                  text: "Um workflow só rodava em `push` — e PRs sem teste passavam direto. Adicionar `pull_request` ao gatilho fez cada PR rodar os testes antes do merge. Jobs paralelos rodam testes e lint ao mesmo tempo; steps em sequência dentro de cada job. O workflow é o contrato de qualidade do time.",
+                  code: "on: [push, pull_request]  # testa push E pull request\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test"
+                },
                 pitfalls: [
                   "Workflow só em push: PRs sem teste passam direto.",
                   "Secrets expostos no log: use secrets, não texto puro.",
@@ -3689,6 +4062,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "dockerfile", code: "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nCMD [\"node\", \"server.js\"]" }
                 ],
+                deepDive: {
+                  title: "Caso real: o \"funciona na minha máquina\"",
+                  text: "Um app rodava no PC do dev e quebrava no servidor por falta de uma variável. O Dockerfile resolveu: imagem com Node 20, dependências e comando de start — o mesmo ambiente em todo lugar. Camadas em ordem certa (dependências primeiro, código depois) fazem o rebuild ser rápido quando só o código muda.",
+                  code: "FROM node:20-alpine\nCOPY package.json .\nRUN npm install\nCOPY . .\nCMD [\"node\", \"server.js\"]"
+                },
                 pitfalls: [
                   "COPY . antes de npm ci: cache invalida a cada mudança de código.",
                   "Rodar como root: use USER node para segurança.",
@@ -3736,6 +4114,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "yaml", code: "services:\n  api:\n    build: .\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: dev\n    volumes:\n      - pgdata:/var/lib/postgresql/data\nvolumes:\n  pgdata:" }
                 ],
+                deepDive: {
+                  title: "Caso real: o volume que salvou os dados",
+                  text: "Um banco rodava dentro do container e, ao atualizar a imagem, os dados sumiam. Com volume montado (`volumes: - ./dados:/var/lib/postgresql/data`), os dados vivem fora do container e sobrevivem a qualquer atualização. Compose orquestra app + banco + rede numa única definição.",
+                  code: "services:\n  app:\n    build: .\n    ports: [\"3000:3000\"]\n  db:\n    image: postgres:16\n    volumes: [\"pgdata:/var/lib/postgresql/data\"]\nvolumes:\n  pgdata:"
+                },
                 pitfalls: [
                   "Sem volume no banco: reiniciar o container apaga todos os dados.",
                   "depends_on não garante que o banco está pronto: use healthcheck.",
@@ -3795,6 +4178,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Review bom:\n// ❌ 'Isso está errado'\n// ✅ 'Se arr estiver vazio, arr[0] é undefined.\n//     Adicione: if (!arr.length) return null;'\n\nfunction primeiro(arr) {\n  if (!arr.length) return null;\n  return arr[0];\n}" }
                 ],
+                deepDive: {
+                  title: "Caso real: o review que pegou o bug",
+                  text: "Um PR de 800 linhas foi aprovado sem ler. O bug de off-by-one chegou ao usuário. Um bom review olha: lógica, testes, nomes, edge cases — e comenta com pergunta, não ordem. \"E se o array estiver vazio?\" vale mais que 10 linhas de elogio. Review é onde o conhecimento do time se multiplica.",
+                  code: "// review bom: pergunta, não afirma\n// \"E se pedidos estiver vazio? O loop retorna undefined?\"\n// \"Esse teste cobre o caso de estoque 0?\""
+                },
                 pitfalls: [
                   "Review só de estilo: o linter faz isso. Foque em lógica e testes.",
                   "Aprovar sem ler: review é responsabilidade, não carimbo.",
@@ -3848,6 +4236,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "markdown", code: "# Projeto Final — README\n\n## Arquitetura\nClean Architecture: entidades, casos de uso, adaptadores.\n\n## Como rodar\n```bash\ndocker compose up\n```\n\n## Testes\n```bash\nnpm test\n```" }
                 ],
+                deepDive: {
+                  title: "Caso real: o TCC que virou portfólio",
+                  text: "Um projeto final bem feito — com README, testes e deploy — virou o portfólio de um candidato. O recrutador viu o código, não o currículo. Escopo realista, arquitetura documentada e entrega funcionando valem mais que 10 projetos abandonados. O TCC é a prova de que você constrói, não só estuda.",
+                  code: "// escopo: 1 problema real, resolvido de ponta a ponta\n// entrega: código + testes + README + deploy funcionando"
+                },
                 pitfalls: [
                   "Escopo gigante: projeto nunca termina.",
                   "Sem testes: ninguém confia no código.",
@@ -3895,6 +4288,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "javascript", code: "// Checklist final:\n// [x] Lógica, variáveis, loops, funções\n// [x] Estruturas de dados e Big-O\n// [x] POO, SOLID, testes e TDD\n// [x] SQL, HTTP/REST, autenticação\n// [x] Assincronismo, filas, cache, resiliência\n// [x] Clean/Hexagonal, CI/CD, Docker" }
                 ],
+                deepDive: {
+                  title: "Caso real: os 6 semestres em uma página",
+                  text: "Fundamentos → estruturas → POO → backend → distribuídos → arquitetura. Cada semestre é uma camada: sem a base, o resto desmorona. Revisar os 6 em uma página é o mapa do que você sabe — e o lembrete de que engenharia de software é construir sobre o que já foi aprendido.",
+                  code: "// S1 fundamentos → S2 estruturas → S3 POO/testes → S4 backend\n// S5 distribuídos → S6 arquitetura. Cada camada sustenta a próxima."
+                },
                 pitfalls: [
                   "Achar que terminou: o mercado muda rápido, continue estudando.",
                   "Só teoria: pratique com projetos reais.",
@@ -3942,6 +4340,11 @@ const CURRICULUM = [
                 code: [
                   { lang: "markdown", code: "# Meu Projeto\n\n## O que é\nAPI de pedidos com Clean Architecture.\n\n## Como rodar\n```bash\ndocker compose up\n```\n\n## Versão\n1.2.0 — ver CHANGELOG.md" }
                 ],
+                deepDive: {
+                  title: "Caso real: o legado que ninguém documentou",
+                  text: "Um sistema de 5 anos sem README, sem testes e sem versionamento virou um enigma. Cada mudança era uma aposta. Documentar, versionar e testar não é burocracia — é deixar o próximo dev (que pode ser você) capaz de mexer sem medo. Código legado é código que alguém vai ter que entender.",
+                  code: "# README: o que faz, como rodar, como testar\n# versionamento: commits pequenos e descritivos\n# testes: a rede de segurança de quem vem depois"
+                },
                 pitfalls: [
                   "README vazio: ninguém sabe como rodar.",
                   "Versão 1.0.0 para sempre: sem semver, ninguém sabe o que mudou.",
@@ -4014,16 +4417,89 @@ const LS = {
   },
   set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
 };
-const state = {
-  completed: new Set(LS.get('fd:completed', [])),
-  answers: LS.get('fd:answers', {}),
-  notes: LS.get('fd:notes', {}),
-  checks: LS.get('fd:checks', {})
-};
-function saveCompleted() { LS.set('fd:completed', [...state.completed]); }
-function saveAnswers() { LS.set('fd:answers', state.answers); }
-function saveNotes() { LS.set('fd:notes', state.notes); }
-function saveChecks() { LS.set('fd:checks', state.checks); }
+/* ============================ Usuários / Login ============================ */
+const USERS_KEY = 'fd:users';
+const CURRENT_KEY = 'fd:currentUser';
+let currentUserId = LS.get(CURRENT_KEY, null);
+let loginError = '';
+
+function userKey(name) { return 'fd:' + currentUserId + ':' + name; }
+function getUsers() { return LS.get(USERS_KEY, []); }
+function saveUsers(u) { LS.set(USERS_KEY, u); }
+function currentUser() { return getUsers().find(u => u.id === currentUserId) || null; }
+function hashPin(p) { let h = 5381; for (let i = 0; i < p.length; i++) h = ((h << 5) + h + p.charCodeAt(i)) | 0; return 'h' + (h >>> 0); }
+
+function migrateLegacy() {
+  if (LS.get(USERS_KEY, null)) return;
+  if (LS.get('fd:completed', null) === null) return;
+  const uid = 'u' + Date.now();
+  saveUsers([{ id: uid, name: 'Você', pin: null, createdAt: Date.now() }]);
+  LS.set('fd:' + uid + ':completed', LS.get('fd:completed', []));
+  LS.set('fd:' + uid + ':answers', LS.get('fd:answers', {}));
+  LS.set('fd:' + uid + ':notes', LS.get('fd:notes', {}));
+  LS.set('fd:' + uid + ':checks', LS.get('fd:checks', {}));
+  LS.set(CURRENT_KEY, uid);
+  currentUserId = uid;
+}
+
+const state = { completed: new Set(), answers: {}, notes: {}, checks: {} };
+function loadUserState() {
+  state.completed = new Set(LS.get(userKey('completed'), []));
+  state.answers = LS.get(userKey('answers'), {});
+  state.notes = LS.get(userKey('notes'), {});
+  state.checks = LS.get(userKey('checks'), {});
+}
+function saveCompleted() { LS.set(userKey('completed'), [...state.completed]); }
+function saveAnswers() { LS.set(userKey('answers'), state.answers); }
+function saveNotes() { LS.set(userKey('notes'), state.notes); }
+function saveChecks() { LS.set(userKey('checks'), state.checks); }
+
+function doLogin(id) {
+  const u = getUsers().find(x => x.id === id);
+  if (!u) return;
+  if (u.pin) {
+    const input = document.getElementById('pin-' + id);
+    const val = input ? input.value.trim() : '';
+    if (hashPin(val) !== u.pin) { loginError = 'PIN incorreto para ' + u.name + '.'; render(); return; }
+  }
+  loginError = '';
+  currentUserId = id;
+  LS.set(CURRENT_KEY, id);
+  loadUserState();
+  view = { name: 'dashboard' };
+  render();
+}
+function createUser() {
+  const nameEl = document.getElementById('new-name');
+  const pinEl = document.getElementById('new-pin');
+  const name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { loginError = 'Digite um nome para o acesso.'; render(); return; }
+  const pin = pinEl ? pinEl.value.trim() : '';
+  const users = getUsers();
+  const uid = 'u' + Date.now();
+  users.push({ id: uid, name, pin: pin ? hashPin(pin) : null, createdAt: Date.now() });
+  saveUsers(users);
+  loginError = '';
+  currentUserId = uid;
+  LS.set(CURRENT_KEY, uid);
+  loadUserState();
+  view = { name: 'dashboard' };
+  render();
+}
+function logout() {
+  currentUserId = null;
+  LS.set(CURRENT_KEY, null);
+  view = { name: 'login' };
+  render();
+}
+function deleteUser(id) {
+  if (!confirm('Remover este acesso? O progresso dele será apagado.')) return;
+  saveUsers(getUsers().filter(u => u.id !== id));
+  if (currentUserId === id) logout(); else render();
+}
+
+migrateLegacy();
+if (currentUserId) loadUserState();
 
 /* ============================ Helpers ============================ */
 function esc(s) {
@@ -4079,9 +4555,15 @@ function copyCode(btn) {
 function renderSidebar() {
   const el = document.getElementById('sidebar');
   let html = '<div class="brand"><div class="logo">F</div><div><h1>Faculdade Dev</h1><p>Do zero ao avançado</p></div></div>';
-  html += '<button class="nav-item ' + (view.name === 'dashboard' ? 'active' : '') + '" onclick="goDashboard()"><span class="dot"></span>Dashboard</button>';
-  html += '<button class="nav-item ' + (view.name === 'search' ? 'active' : '') + '" onclick="goSearch()"><span class="dot"></span>Buscar aulas</button>';
-  html += '<div class="side-h">Semestres</div>';
+  html += '<div class="nav-row"><button class="nav-item ' + (view.name === 'dashboard' ? 'active' : '') + '" onclick="goDashboard()"><span class="dot"></span>Dashboard</button>';
+  html += '<button class="nav-item ' + (view.name === 'search' ? 'active' : '') + '" onclick="goSearch()"><span class="dot"></span>Buscar aulas</button></div>';
+  const me = currentUser();
+  if (me) {
+    html += '<div class="user-chip"><div class="user-avatar small">' + esc(me.name.charAt(0).toUpperCase()) + '</div>' +
+      '<div class="user-chip-meta"><b>' + esc(me.name) + '</b><span>Progresso salvo</span></div>' +
+      '<button class="btn ghost small" onclick="logout()">Trocar</button></div>';
+  }
+  html += '<div class="side-h">Semestres</div><div class="sem-strip">';
   for (const sem of CURRICULUM) {
     const p = semProgress(sem);
     html += '<div class="sem-card"><h3>' + esc(sem.short) + '</h3><p>' + esc(sem.description) + '</p>' +
@@ -4089,6 +4571,7 @@ function renderSidebar() {
       '<div class="row"><span>' + p.done + '/' + p.total + ' aulas</span><span>' + p.pct + '%</span></div>' +
       '<button class="btn ghost small" style="margin-top:10px" onclick="goSemester(\'' + sem.id + '\')">Abrir semestre</button></div>';
   }
+  html += '</div>';
   document.getElementById('sidebar').innerHTML = html;
 }
 
@@ -4101,10 +4584,41 @@ function goLesson(id) { view = { name: 'lesson', id }; render(); }
 function goProject(id) { view = { name: 'project', id }; render(); }
 function goSearch() { view = { name: 'search' }; render(); }
 
+function loginHTML() {
+  const users = getUsers();
+  let html = '<div class="hero"><p class="eyebrow">Faculdade Dev</p><h1>Quem vai estudar?</h1>' +
+    '<p>Cada acesso tem seu próprio progresso, anotações e respostas — perfeito para compartilhar com amigos no mesmo navegador.</p></div>';
+  if (loginError) html += '<div class="callout" style="border-color:var(--danger)"><p style="margin:0;color:var(--danger)">' + esc(loginError) + '</p></div>';
+  if (users.length) {
+    html += '<h2>Acessos</h2><div class="grid grid-2">';
+    for (const u of users) {
+      html += '<div class="card user-card"><div class="user-avatar">' + esc(u.name.charAt(0).toUpperCase()) + '</div>' +
+        '<h3 style="margin:10px 0 4px">' + esc(u.name) + '</h3>' +
+        '<p class="small muted">' + (u.pin ? '🔒 Com PIN' : 'Sem PIN') + '</p>';
+      if (u.pin) {
+        html += '<input type="password" id="pin-' + u.id + '" class="login-input" placeholder="Digite o PIN" inputmode="numeric" onkeydown="if(event.key===\'Enter\')doLogin(\'' + u.id + '\')">';
+      }
+      html += '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">' +
+        '<button class="btn small" onclick="doLogin(\'' + u.id + '\')">Entrar</button>' +
+        '<button class="btn ghost small" onclick="deleteUser(\'' + u.id + '\')">Remover</button></div></div>';
+    }
+    html += '</div>';
+  }
+  html += '<h2>Criar novo acesso</h2><div class="card">' +
+    '<label class="small muted" for="new-name">Nome</label>' +
+    '<input type="text" id="new-name" class="login-input" placeholder="Ex.: Maria" maxlength="40">' +
+    '<label class="small muted" for="new-pin" style="display:block;margin-top:12px">PIN (opcional, 4+ dígitos)</label>' +
+    '<input type="password" id="new-pin" class="login-input" placeholder="Deixe vazio para entrar sem PIN" inputmode="numeric">' +
+    '<button class="btn" style="margin-top:14px" onclick="createUser()">Criar acesso e entrar</button></div>';
+  return html;
+}
+
 function render() {
   renderSidebar();
   const main = document.getElementById('main');
-  if (view.name === 'dashboard') main.innerHTML = dashboardHTML();
+  if (!currentUserId && view.name !== 'login') view = { name: 'login' };
+  if (view.name === 'login') main.innerHTML = loginHTML();
+  else if (view.name === 'dashboard') main.innerHTML = dashboardHTML();
   else if (view.name === 'semester') main.innerHTML = semesterHTML(view.id);
   else if (view.name === 'lesson') main.innerHTML = lessonHTML(view.id);
   else if (view.name === 'project') main.innerHTML = projectHTML(view.id);
@@ -4200,6 +4714,12 @@ function lessonHTML(id) {
     html += '<h2>' + esc(block.h) + '</h2><p>' + esc(block.text) + '</p>';
   }
   for (const c of (lesson.code || [])) html += codeBlock(c.code, c.lang);
+
+  if (lesson.deepDive) {
+    html += '<div class="deepdive"><h2>🔍 ' + esc(lesson.deepDive.title) + '</h2><p>' + esc(lesson.deepDive.text) + '</p>';
+    if (lesson.deepDive.code) html += codeBlock(lesson.deepDive.code, 'javascript');
+    html += '</div>';
+  }
 
   if (lesson.pitfalls && lesson.pitfalls.length) {
     html += '<div class="callout"><h4>⚠ Armadilhas comuns</h4><ul>' +
