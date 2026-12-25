@@ -1830,7 +1830,8 @@ const CURRICULUM = [
                   { h: "Por que modularizar?", text: "Sem módulos, tudo vive em um arquivo gigante: impossível testar uma função isolada, impossível reutilizar em outro projeto. Módulos são a base de qualquer projeto real." }
                 ],
                 code: [
-                  { lang: "javascript", code: "// conta.js\nclass Conta { /* ... */ }\nexport { Conta };\n\n// app.js\nimport { Conta } from './conta.js';\nconst c = new Conta('Ana');\n\n// default export (um por arquivo)\n// utils.js: export default function formatarMoeda(v) { ... }\n// app.js: import formatarMoeda from './utils.js';" }
+                  { lang: "javascript", code: "// conta.js — define e exporta\nclass Conta { /* ... */ }\nexport { Conta };" },
+                  { lang: "javascript", code: "// app.js — importa e usa\nimport { Conta } from './conta.js';\nconst c = new Conta('Ana');\n\n// default export (um por arquivo)\n// utils.js: export default function formatarMoeda(v) { ... }\n// app.js: import formatarMoeda from './utils.js';" }
                 ],
                 pitfalls: [
                   "Import circular: A importa B, B importa A — o segundo a carregar vê o primeiro incompleto.",
@@ -2036,7 +2037,7 @@ const CURRICULUM = [
                   { h: "Renomear: documentação viva", text: "Nomes ruins são o maior custo de manutenção. `x` vira `totalComDesconto`; `f1` vira `calcularFrete`. Renomear é barato e paga dividendos." }
                 ],
                 code: [
-                  { lang: "javascript", code: "// Antes: bloco repetido\nconst total1 = preco1 * 0.9;\nconst total2 = preco2 * 0.9;\n\n// Depois: extraído para função nomeada\nfunction aplicarDesconto10(valor) {\n  return valor * 0.9;\n}\nconst total1 = aplicarDesconto10(preco1);\nconst total2 = aplicarDesconto10(preco2);" }
+                  { lang: "javascript", code: "// Antes: bloco repetido (escopo separado para não conflitar)\n{\n  const total1 = preco1 * 0.9;\n  const total2 = preco2 * 0.9;\n}\n\n// Depois: extraído para função nomeada\nfunction aplicarDesconto10(valor) {\n  return valor * 0.9;\n}\nconst total1 = aplicarDesconto10(preco1);\nconst total2 = aplicarDesconto10(preco2);" }
                 ],
                 pitfalls: [
                   "Refatorar sem testes: você não sabe se quebrou nada.",
@@ -2524,7 +2525,7 @@ const CURRICULUM = [
                 ],
                 exercises: [
                   {
-                    id: "s4-l11-e1", title: "Detecte a race condition",
+                    id: "s4-l11-e1", title: "Detecte a condição de corrida no banco",
                     type: "concept",
                     statement: "Dois usuários compram o último item ao mesmo tempo. O estoque era 1 e ficou -1. Qual é o problema e como corrigir?",
                     hints: {
@@ -2859,7 +2860,7 @@ const CURRICULUM = [
                   { h: "Promise.race: a primeira vence", text: "Resolve (ou rejeita) com a primeira Promise que terminar. Útil para timeout: race entre a requisição e um timer." }
                 ],
                 code: [
-                  { lang: "javascript", code: "// Paralelo: as duas rodam ao mesmo tempo\nconst [usuario, pedidos] = await Promise.all([\n  buscarUsuario(1),\n  buscarPedidos(1)\n]);\n\n// Timeout com race\nconst resultado = await Promise.race([\n  buscarDados(),\n  new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1000))\n]);" }
+                  { lang: "javascript", code: "async function main() {\n  // Paralelo: as duas rodam ao mesmo tempo\n  const [usuario, pedidos] = await Promise.all([\n    buscarUsuario(1),\n    buscarPedidos(1)\n  ]);\n\n  // Timeout com race\n  const resultado = await Promise.race([\n    buscarDados(),\n    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1000))\n  ]);\n}\nmain();" }
                 ],
                 pitfalls: [
                   "Usar await em sequência quando as chamadas são independentes: perde paralelismo.",
@@ -2906,7 +2907,7 @@ const CURRICULUM = [
                   { h: "Timeout com race", text: "Promise.race entre a operação e um timer que rejeita após N ms garante que a função nunca trava para sempre." }
                 ],
                 code: [
-                  { lang: "javascript", code: "async function buscarComTimeout(id, ms = 1000) {\n  const timeout = new Promise((_, reject) =>\n    setTimeout(() => reject(new Error('Timeout')), ms)\n  );\n  return Promise.race([buscarUsuario(id), timeout]);\n}\n\ntry {\n  const usuario = await buscarComTimeout(1);\n} catch (e) {\n  console.error('Falhou:', e.message);\n}" }
+                  { lang: "javascript", code: "async function buscarComTimeout(id, ms = 1000) {\n  const timeout = new Promise((_, reject) =>\n    setTimeout(() => reject(new Error('Timeout')), ms)\n  );\n  return Promise.race([buscarUsuario(id), timeout]);\n}\n\nasync function main() {\n  try {\n    const usuario = await buscarComTimeout(1);\n  } catch (e) {\n    console.error('Falhou:', e.message);\n  }\n}\nmain();" }
                 ],
                 pitfalls: [
                   "await dentro de loop quando as chamadas são independentes: perde paralelismo.",
@@ -3006,7 +3007,7 @@ const CURRICULUM = [
                   { h: "Otimista vs. pessimista", text: "Lock pessimista trava antes de ler (seguro, lento). Lock otimista lê, verifica versão e grava só se nada mudou (rápido, pode precisar de retry)." }
                 ],
                 code: [
-                  { lang: "javascript", code: "// Deadlock: A segura 1 e espera 2; B segura 2 e espera 1\n// Prevenção: sempre adquirir locks na mesma ordem (1 depois 2)\n\n// Lock otimista: verifica versão antes de gravar\nconst usuario = await buscar(1); // versão 3\n// ... outro processo atualiza para versão 4 ...\nawait atualizar(usuario, { versaoEsperada: 3 }); // falha se versão mudou" }
+                  { lang: "javascript", code: "async function main() {\n  // Deadlock: A segura 1 e espera 2; B segura 2 e espera 1\n  // Prevenção: sempre adquirir locks na mesma ordem (1 depois 2)\n\n  // Lock otimista: verifica versão antes de gravar\n  const usuario = await buscar(1); // versão 3\n  // ... outro processo atualiza para versão 4 ...\n  await atualizar(usuario, { versaoEsperada: 3 }); // falha se versão mudou\n}\nmain();" }
                 ],
                 pitfalls: [
                   "Lock esquecido: o segundo processo espera para sempre.",
@@ -3065,7 +3066,7 @@ const CURRICULUM = [
                   { h: "Desacoplamento: serviços independentes", text: "O produtor não precisa conhecer o consumidor. Trocar o consumidor não quebra o produtor — a fila é o contrato entre eles." }
                 ],
                 code: [
-                  { lang: "javascript", code: "// Produtor: envia mensagem\nawait fila.enviar({ tipo: 'pedido_criado', pedidoId: 42 });\n\n// Consumidor: processa e confirma\nawait fila.consumir(async (mensagem) => {\n  await processarPedido(mensagem.pedidoId);\n  // ack automático ao final — se lançar erro, volta para a fila\n});" }
+                  { lang: "javascript", code: "async function main() {\n  // Produtor: envia mensagem\n  await fila.enviar({ tipo: 'pedido_criado', pedidoId: 42 });\n\n  // Consumidor: processa e confirma\n  await fila.consumir(async (mensagem) => {\n    await processarPedido(mensagem.pedidoId);\n    // ack automático ao final — se lançar erro, volta para a fila\n  });\n}\nmain();" }
                 ],
                 pitfalls: [
                   "Ack antes de processar: se falhar, a mensagem some.",
@@ -3306,7 +3307,7 @@ const CURRICULUM = [
                   { h: "Otimizar o que importa", text: "90% do tempo está em 10% do código. Corrija o gargalo maior primeiro; micro-otimizar o resto é desperdício." }
                 ],
                 code: [
-                  { lang: "javascript", code: "// N+1: uma query por pedido (lento)\nfor (const pedido of pedidos) {\n  const usuario = await buscarUsuario(pedido.usuarioId);\n}\n\n// Correção: uma query só\nconst usuarios = await buscarUsuarios(pedidos.map(p => p.usuarioId));" }
+                  { lang: "javascript", code: "async function main() {\n  // N+1: uma query por pedido (lento)\n  for (const pedido of pedidos) {\n    const usuario = await buscarUsuario(pedido.usuarioId);\n  }\n\n  // Correção: uma query só\n  const usuarios = await buscarUsuarios(pedidos.map(p => p.usuarioId));\n}\nmain();" }
                 ],
                 pitfalls: [
                   "Otimizar sem medir: corrige o lugar errado.",
@@ -4106,7 +4107,7 @@ function render() {
   else if (view.name === 'semester') main.innerHTML = semesterHTML(view.id);
   else if (view.name === 'lesson') main.innerHTML = lessonHTML(view.id);
   else if (view.name === 'project') main.innerHTML = projectHTML(view.id);
-  else if (view.name === 'search') main.innerHTML = searchHTML();
+  else if (view.name === 'search') { main.innerHTML = searchHTML(); doSearch(); }
   window.scrollTo(0, 0);
 }
 
@@ -4321,7 +4322,7 @@ function saveNote(lessonId, value) {
 function toggleCheck(projectId, idx, checked) {
   const arr = state.checks[projectId] || [];
   if (checked && !arr.includes(idx)) arr.push(idx);
-  if (!checked) state.checks[projectId] = arr.filter(i => i !== idx);
+  if (!checked) { const i = arr.indexOf(idx); if (i > -1) arr.splice(i, 1); }
   state.checks[projectId] = arr;
   saveChecks(); render();
 }
