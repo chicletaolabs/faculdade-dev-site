@@ -76,6 +76,7 @@
   .lesson-row{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--border);
               border-radius:var(--radius);background:var(--panel);margin-bottom:9px;cursor:pointer;transition:border-color .15s}
   .lesson-row:hover{border-color:var(--accent)}
+  .lesson-row:focus{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
   .lesson-row .num{width:30px;height:30px;border-radius:50%;background:var(--panel-2);border:1px solid var(--border);
                    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
   .lesson-row.done .num{background:#1f3d2a;color:var(--success);border-color:#2c5a3d}
@@ -4119,7 +4120,7 @@ function dashboardHTML() {
   html += '<div class="grid grid-3">' +
     '<div class="stat"><b>' + p.pct + '%</b><span>Progresso geral (' + p.done + '/' + p.total + ' aulas)</span></div>' +
     '<div class="stat"><b>' + CURRICULUM.length + '</b><span>Semestres na grade</span></div>' +
-    '<div class="stat"><b>' + Object.keys(state.notes).length + '</b><span>Aulas com anotações</span></div></div>';
+    '<div class="stat"><b>' + Object.values(state.notes).filter(v => v && v.trim()).length + '</b><span>Aulas com anotações</span></div></div>';
   html += '<div class="bar progress-big" style="margin:18px 0 6px"><i style="width:' + p.pct + '%"></i></div>';
   if (nxt) {
     html += '<div class="card"><h2 style="margin-top:0">Continue de onde parou</h2>' +
@@ -4161,7 +4162,7 @@ function semesterHTML(id) {
           const chip = st === 'completed' ? '<span class="chip ok">Concluída</span>'
                      : st === 'in-progress' ? '<span class="chip warn">Em andamento</span>'
                      : '<span class="chip">Não iniciada</span>';
-          html += '<div class="lesson-row ' + (st === 'completed' ? 'done' : '') + '" onclick="goLesson(\'' + l.id + '\')">' +
+          html += '<div class="lesson-row ' + (st === 'completed' ? 'done' : '') + '" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();goLesson(\'' + l.id + '\')}" onclick="goLesson(\'' + l.id + '\')">' +
             '<div class="num">' + (st === 'completed' ? '✓' : '›') + '</div>' +
             '<div class="meta"><b>' + esc(l.title) + '</b><span>' + esc(l.duration) + ' · ' + (l.exercises ? l.exercises.length : 0) + ' exercícios</span></div>' + chip + '</div>';
         }
@@ -4169,7 +4170,7 @@ function semesterHTML(id) {
     }
   }
   if (sem.project) {
-    html += '<h2>Projeto de fechamento</h2><div class="lesson-row" onclick="goProject(\'' + sem.project.id + '\')">' +
+    html += '<h2>Projeto de fechamento</h2><div class="lesson-row" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();goProject(\'' + sem.project.id + '\')}" onclick="goProject(\'' + sem.project.id + '\')">' +
       '<div class="num">★</div><div class="meta"><b>' + esc(sem.project.title) + '</b><span>' +
       (sem.project.checklist.length ? sem.project.checklist.length + ' itens no checklist' : 'Em breve') + '</span></div>' +
       '<span class="chip">Projeto</span></div>';
@@ -4292,7 +4293,9 @@ function doSearch() {
     if (status && lessonStatus(x.lesson) !== status) return false;
     if (q) {
       const hay = (x.lesson.title + ' ' + x.disc.title + ' ' + x.mod.title + ' ' +
-        (x.lesson.theory || []).map(t => t.h + ' ' + t.text).join(' ')).toLowerCase();
+        (x.lesson.objectives || []).join(' ') + ' ' +
+        (x.lesson.theory || []).map(t => t.h + ' ' + t.text).join(' ') + ' ' +
+        (x.lesson.exercises || []).map(e => e.title + ' ' + e.statement).join(' ')).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -4303,7 +4306,7 @@ function doSearch() {
     const st = lessonStatus(x.lesson);
     const chip = st === 'completed' ? '<span class="chip ok">Concluída</span>'
                : st === 'in-progress' ? '<span class="chip warn">Em andamento</span>' : '<span class="chip">Não iniciada</span>';
-    return '<div class="lesson-row" onclick="goLesson(\'' + x.lesson.id + '\')"><div class="num">' + (st === 'completed' ? '✓' : '›') + '</div>' +
+    return '<div class="lesson-row" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();goLesson(\'' + x.lesson.id + '\')}" onclick="goLesson(\'' + x.lesson.id + '\')"><div class="num">' + (st === 'completed' ? '✓' : '›') + '</div>' +
       '<div class="meta"><b>' + esc(x.lesson.title) + '</b><span>' + esc(x.sem.short) + ' · ' + esc(x.disc.title) + '</span></div>' + chip + '</div>';
   }).join('');
 }
