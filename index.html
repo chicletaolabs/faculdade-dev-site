@@ -267,6 +267,18 @@ const CURRICULUM = [
                     },
                     solution: "ALGORITMO Media\n  ENTRADA: nota1, nota2\n  1. Ler nota1\n  2. Ler nota2\n  3. Calcular media = (nota1 + nota2) / 2\n  4. Exibir media\nFIM",
                     solutionNote: "O erro original era a ausência do passo 4. Em código, isso equivale a calcular uma variável e nunca usá-la."
+                  },
+                  {
+                    "id": "s1-l1-e3",
+                    "title": "Escreva o algoritmo",
+                    "type": "code",
+                    "statement": "Escreva o pseudocódigo de um algoritmo que recebe 3 números e retorna o maior. Depois, traduza para JavaScript.",
+                    "hints": {
+                      "conceptual": "Pense nos passos antes do código: comparar, guardar o maior, repetir.",
+                      "structural": "const maior = Math.max(a, b, c); — ou compare com ifs."
+                    },
+                    "solution": "function maiorDeTres(a, b, c) {\n  let maior = a;\n  if (b > maior) maior = b;\n  if (c > maior) maior = c;\n  return maior;\n}",
+                    "solutionNote": "Pseudocódigo primeiro, código depois: a lógica fica clara antes da sintaxe."
                   }
                 ]
               },
@@ -319,6 +331,18 @@ const CURRICULUM = [
                     },
                     solution: "const preco1 = Number('100');\nconst preco2 = Number('.50');\nconst total = preco1 + preco2;\nconsole.log(total); // 100.5",
                     solutionNote: "Alternativa: declarar direto como números: const preco1 = 100; const preco2 = 0.5;"
+                  },
+                  {
+                    "id": "s1-l2-e3",
+                    "title": "Debug: o tipo que enganou",
+                    "type": "debug",
+                    "statement": "const idade = \"25\"; console.log(idade + 1); // esperado 26, veio \"251\". Por quê?",
+                    "hints": {
+                      "conceptual": "O operador + concatena quando um dos lados é string.",
+                      "structural": "idade é string: \"25\" + 1 concatena. Converta com Number(idade)."
+                    },
+                    "solution": "const idade = Number(\"25\");\nconsole.log(idade + 1); // 26",
+                    "solutionNote": "Tipo errado não dá erro — dá resultado errado e silencioso."
                   }
                 ]
               },
@@ -371,6 +395,18 @@ const CURRICULUM = [
                     },
                     solution: "function podeEntrar(idade, documento) {\n  return idade >= 18 && documento === true;\n}",
                     solutionNote: "Com ||, idade 15 + documento true já bastava. Com &&, as duas precisam valer."
+                  },
+                  {
+                    "id": "s1-l3-e3",
+                    "title": "Precedência de operadores",
+                    "type": "code",
+                    "statement": "Sem executar, diga o resultado de: 2 + 3 * 4 e de (2 + 3) * 4. Depois confirme com console.log.",
+                    "hints": {
+                      "conceptual": "Multiplicação tem prioridade sobre adição; parênteses mudam a ordem.",
+                      "structural": "2 + 3 * 4 = 2 + 12 = 14. (2 + 3) * 4 = 5 * 4 = 20."
+                    },
+                    "solution": "console.log(2 + 3 * 4); // 14\nconsole.log((2 + 3) * 4); // 20",
+                    "solutionNote": "Precedência decide a ordem; parênteses decidem a exceção."
                   }
                 ]
               },
@@ -507,6 +543,18 @@ const CURRICULUM = [
                     },
                     solution: "if (idade < 18) {\n  console.log('Menor de idade');\n} else {\n  console.log('Adulto');\n}",
                     solutionNote: "Regra prática: sempre use chaves, mesmo para uma linha só. Custa nada e evita esse bug clássico."
+                  },
+                  {
+                    "id": "s1-l4-e3",
+                    "title": "Classifique a faixa etária",
+                    "type": "code",
+                    "statement": "Crie uma função `faixaEtaria(idade)` que retorna \"criança\" (<12), \"adolescente\" (12-17), \"adulto\" (18-59) ou \"idoso\" (60+).",
+                    "hints": {
+                      "conceptual": "Use if/else encadeado do menor para o maior, ou switch com faixas.",
+                      "structural": "if (idade < 12) return \"criança\"; if (idade < 18) return \"adolescente\"; ..."
+                    },
+                    "solution": "function faixaEtaria(idade) {\n  if (idade < 12) return \"criança\";\n  if (idade < 18) return \"adolescente\";\n  if (idade < 60) return \"adulto\";\n  return \"idoso\";\n}",
+                    "solutionNote": "Faixas em ordem crescente: cada if só precisa testar o limite superior."
                   }
                 ]
               },
@@ -559,6 +607,18 @@ const CURRICULUM = [
                     },
                     solution: "for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}",
                     solutionNote: "No for clássico, o incremento fica no terceiro campo do cabeçalho — impossível esquecer."
+                  },
+                  {
+                    "id": "s1-l5-e3",
+                    "title": "Some os pares",
+                    "type": "code",
+                    "statement": "Use um loop para somar apenas os números pares de um array [1, 2, 3, 4, 5, 6].",
+                    "hints": {
+                      "conceptual": "Percorra o array e some só quando o número for par (n % 2 === 0).",
+                      "structural": "for (const n of arr) { if (n % 2 === 0) total += n; }"
+                    },
+                    "solution": "let total = 0;\nfor (const n of [1, 2, 3, 4, 5, 6]) {\n  if (n % 2 === 0) total += n;\n}\nconsole.log(total); // 12",
+                    "solutionNote": "for...of + if: percorre e filtra na mesma passada."
                   }
                 ]
               },
@@ -611,6 +671,18 @@ const CURRICULUM = [
                     },
                     solution: "let total = 0;\nif (preco > 100) {\n  total = preco * 0.9; // 10% de desconto\n}\nconsole.log(total);",
                     solutionNote: "Escopo de bloco: a variável nasce e morre dentro do {} onde foi declarada."
+                  },
+                  {
+                    "id": "s1-l6-e3",
+                    "title": "Debug: a variável que sumiu",
+                    "type": "debug",
+                    "statement": "function f() { const x = 10; } console.log(x); // ReferenceError. Por quê?",
+                    "hints": {
+                      "conceptual": "Variáveis declaradas dentro de uma função não existem fora dela.",
+                      "structural": "Escopo: x vive só dentro de f(). Declare fora ou retorne o valor."
+                    },
+                    "solution": "function f() { const x = 10; return x; }\nconsole.log(f()); // 10",
+                    "solutionNote": "Escopo é fronteira: o que nasce dentro, morre dentro."
                   }
                 ]
               },
@@ -753,6 +825,18 @@ const CURRICULUM = [
                     },
                     solution: "const a = { nome: 'Ana' };\nconst b = { ...a }; // cópia rasa: novo objeto\nb.nome = 'Bruno';\nconsole.log(a.nome); // 'Ana'\nconsole.log(b.nome); // 'Bruno'",
                     solutionNote: "Atribuição simples copia a referência, não o conteúdo. O spread cria um objeto novo."
+                  },
+                  {
+                    "id": "s1-l7-e3",
+                    "title": "Atualize o objeto",
+                    "type": "code",
+                    "statement": "Dado `const usuario = { nome: \"Ana\", idade: 25 }`, atualize a idade para 26 e mostre o objeto.",
+                    "hints": {
+                      "conceptual": "Propriedades de objeto são mutáveis: atribua direto.",
+                      "structural": "usuario.idade = 26; console.log(usuario);"
+                    },
+                    "solution": "const usuario = { nome: \"Ana\", idade: 25 };\nusuario.idade = 26;\nconsole.log(usuario); // { nome: \"Ana\", idade: 26 }",
+                    "solutionNote": "Objetos são referências: a mutação afeta todas as cópias."
                   }
                 ]
               },
@@ -805,6 +889,18 @@ const CURRICULUM = [
                     },
                     solution: "function emailValido(email) {\n  const e = email.trim().toLowerCase();\n  return e.includes('@') && e.includes('.');\n}",
                     solutionNote: "Validação simples não é validação completa — mas normalizar primeiro elimina metade dos falsos negativos."
+                  },
+                  {
+                    "id": "s1-l8-e3",
+                    "title": "Normalize o email",
+                    "type": "code",
+                    "statement": "Dado um email \"  ANA@Exemplo.COM  \", normalize para minúsculas sem espaços nas pontas.",
+                    "hints": {
+                      "conceptual": "trim() remove espaços das pontas; toLowerCase() padroniza o caso.",
+                      "structural": "email.trim().toLowerCase()"
+                    },
+                    "solution": "const email = \"  ANA@Exemplo.COM  \".trim().toLowerCase();\nconsole.log(email); // ana@exemplo.com",
+                    "solutionNote": "Normalizar na entrada evita metade dos bugs de comparação."
                   }
                 ]
               },
@@ -857,6 +953,18 @@ const CURRICULUM = [
                     },
                     solution: "function dobrar(n) {\n  return n * 2;\n}",
                     solutionNote: "Sem return, a função executa e descarta o resultado. undefined é o sinal clássico de return esquecido."
+                  },
+                  {
+                    "id": "s1-l9-e3",
+                    "title": "Debug: encontre o erro",
+                    "type": "debug",
+                    "statement": "const arr = [1, 2, 3]; console.log(arr[3]); // undefined. Por que não deu erro?",
+                    "hints": {
+                      "conceptual": "Acessar índice fora do array retorna undefined, não lança erro.",
+                      "structural": "Verifique o índice: arr.length é 3, índices válidos são 0, 1 e 2."
+                    },
+                    "solution": "console.log(arr[2]); // 3 — índice válido\nconsole.log(arr.length); // 3",
+                    "solutionNote": "undefined é o sinal de \"não existe aqui\" — não de erro."
                   }
                 ]
               },
@@ -999,6 +1107,18 @@ const CURRICULUM = [
                     },
                     solution: "pwd          # confirmar onde estou\nls           # ver o que existe aqui\ncat src/index.js   # caminho relativo correto",
                     solutionNote: "90% dos 'arquivo não encontrado' são problema de diretório atual, não de arquivo."
+                  },
+                  {
+                    "id": "s1-l10-e3",
+                    "title": "Navegue e liste",
+                    "type": "code",
+                    "statement": "Escreva os comandos para entrar na pasta `projeto`, listar o conteúdo e voltar um nível.",
+                    "hints": {
+                      "conceptual": "cd entra, ls lista, cd .. volta.",
+                      "structural": "cd projeto && ls && cd .."
+                    },
+                    "solution": "cd projeto\nls\ncd ..",
+                    "solutionNote": "pwd antes de cd .. confirma onde você está."
                   }
                 ]
               },
@@ -1051,6 +1171,18 @@ const CURRICULUM = [
                     },
                     solution: "git add arquivo.js\ngit commit -m 'minha mudança'",
                     solutionNote: "Regra: editou -> add -> commit. Sem add, o commit não vê a mudança."
+                  },
+                  {
+                    "id": "s1-l11-e3",
+                    "title": "Crie uma branch",
+                    "type": "code",
+                    "statement": "Escreva os comandos para criar uma branch `feature/login`, entrar nela e depois voltar para main.",
+                    "hints": {
+                      "conceptual": "git checkout -b cria e entra; git checkout main volta.",
+                      "structural": "git checkout -b feature/login && git checkout main"
+                    },
+                    "solution": "git checkout -b feature/login\n# ...trabalhe...\ngit checkout main",
+                    "solutionNote": "Branch é um experimento isolado: main continua limpa."
                   }
                 ]
               },
@@ -1103,6 +1235,18 @@ const CURRICULUM = [
                     },
                     solution: "let descontoPercentual = 10;\nlet dataCriacao = new Date();\n// Nomes descritivos eliminam a confusão entre d e data.",
                     solutionNote: "Boa nomenclatura é documentação viva. Se você precisa de um comentário para explicar o nome, o nome está ruim."
+                  },
+                  {
+                    "id": "s1-l12-e3",
+                    "title": "Renomeie para clareza",
+                    "type": "code",
+                    "statement": "A função `function f1(x) { return x * 0.9; }` é usada para desconto. Renomeie função e parâmetro para deixar claro o que faz.",
+                    "hints": {
+                      "conceptual": "Nomes descritivos documentam o código sem comentário.",
+                      "structural": "function aplicarDesconto10(valor) { return valor * 0.9; }"
+                    },
+                    "solution": "function aplicarDesconto10(valor) {\n  return valor * 0.9;\n}",
+                    "solutionNote": "Nome bom é documentação viva."
                   }
                 ]
               },
@@ -1277,6 +1421,18 @@ const CURRICULUM = [
                     },
                     solution: "// Antes: O(n²) — cada unshift desloca tudo\n// const arr = [];\n// for (let i = 0; i < 1000; i++) arr.unshift(i);\n\n// Depois: O(n) — push é O(1)\nconst arr = [];\nfor (let i = 0; i < 1000; i++) arr.push(i);\narr.reverse(); // se precisar da ordem invertida",
                     solutionNote: "Push no fim é O(1) amortizado. Unshift no início é O(n) por operação."
+                  },
+                  {
+                    "id": "s2-l1-e3",
+                    "title": "Escolha a estrutura",
+                    "type": "concept",
+                    "statement": "Um sistema precisa inserir e remover do início com frequência, sem acesso por índice. Array ou lista ligada?",
+                    "hints": {
+                      "conceptual": "Inserção no início é O(1) na lista ligada, O(n) no array.",
+                      "structural": "Lista ligada: só ponteiros mudam; array desloca todos."
+                    },
+                    "solution": "Lista ligada: inserção no início é O(1) e não precisa de índice.",
+                    "solutionNote": "Sem índice, a lista ligada vence; com índice, o array vence."
                   }
                 ]
               },
@@ -1329,6 +1485,18 @@ const CURRICULUM = [
                     },
                     solution: "insertAtHead(value) {\n  const node = new Node(value);\n  node.next = this.head; // liga ao 1 antes de trocar a cabeça\n  this.head = node;\n}",
                     solutionNote: "Sem o node.next = this.head, o nó antigo fica órfão e some da lista."
+                  },
+                  {
+                    "id": "s2-l2-e3",
+                    "title": "Percorra a lista",
+                    "type": "code",
+                    "statement": "Dada uma lista ligada com nós { valor, proximo }, escreva uma função que retorna os valores em um array.",
+                    "hints": {
+                      "conceptual": "Comece na cabeça e siga o ponteiro até null.",
+                      "structural": "let atual = cabeca; while (atual) { resultado.push(atual.valor); atual = atual.proximo; }"
+                    },
+                    "solution": "function paraArray(cabeca) {\n  const resultado = [];\n  let atual = cabeca;\n  while (atual) { resultado.push(atual.valor); atual = atual.proximo; }\n  return resultado;\n}",
+                    "solutionNote": "Travessia: siga o ponteiro até null."
                   }
                 ]
               },
@@ -1381,6 +1549,18 @@ const CURRICULUM = [
                     },
                     solution: "const arr = [10, 2, 1, 20];\narr.sort((a, b) => a - b); // [1, 2, 10, 20]",
                     solutionNote: "Para strings, sort() sem comparador funciona. Para números, sempre use o comparador."
+                  },
+                  {
+                    "id": "s2-l3-e3",
+                    "title": "Filtre e some",
+                    "type": "code",
+                    "statement": "Dado um array de pedidos, use filter + reduce para somar o total apenas dos pedidos com status \"pago\".",
+                    "hints": {
+                      "conceptual": "Filtre primeiro, depois some com reduce.",
+                      "structural": "pedidos.filter(p => p.status === \"pago\").reduce((acc, p) => acc + p.total, 0)"
+                    },
+                    "solution": "const totalPago = pedidos\n  .filter(p => p.status === \"pago\")\n  .reduce((acc, p) => acc + p.total, 0);",
+                    "solutionNote": "filter + reduce: seleção e agregação em duas passadas."
                   }
                 ]
               }
@@ -1439,6 +1619,18 @@ const CURRICULUM = [
                     },
                     solution: "topoOuNulo() {\n  if (this.isEmpty()) return null;\n  return this.items[this.items.length - 1];\n}",
                     solutionNote: "Sempre valide o estado antes de acessar: pilha vazia é um caso de borda, não exceção."
+                  },
+                  {
+                    "id": "s2-l4-e3",
+                    "title": "Desempilhe em ordem",
+                    "type": "code",
+                    "statement": "Dada uma pilha com push/pop, empilhe 1, 2, 3 e desempilhe tudo, mostrando a ordem.",
+                    "hints": {
+                      "conceptual": "LIFO: o último a entrar é o primeiro a sair.",
+                      "structural": "pop() devolve 3, depois 2, depois 1."
+                    },
+                    "solution": "const pilha = [];\n[1, 2, 3].forEach(n => pilha.push(n));\nwhile (pilha.length) console.log(pilha.pop()); // 3, 2, 1",
+                    "solutionNote": "Pilha inverte a ordem de entrada."
                   }
                 ]
               },
@@ -1491,6 +1683,18 @@ const CURRICULUM = [
                     },
                     solution: "dequeue() {\n  if (this.isEmpty()) return null;\n  return this.items.shift(); // remove do início (FIFO)\n}",
                     solutionNote: "FIFO exige remoção do início. pop() é LIFO — comportamento de pilha."
+                  },
+                  {
+                    "id": "s2-l5-e3",
+                    "title": "Debug: a fila que virou O(n²)",
+                    "type": "debug",
+                    "statement": "Um loop faz `fila.shift()` 10 mil vezes e fica lento. Por quê e como corrigir?",
+                    "hints": {
+                      "conceptual": "shift() desloca todos os elementos a cada remoção.",
+                      "structural": "Use um índice de leitura (head) em vez de remover."
+                    },
+                    "solution": "let head = 0;\nconst proximo = fila[head++]; // O(1), sem deslocar",
+                    "solutionNote": "Remover do início com shift é O(n); índice de leitura é O(1)."
                   }
                 ]
               },
@@ -1543,6 +1747,18 @@ const CURRICULUM = [
                     },
                     solution: "const freq = new Map(); // sem herança de Object.prototype\nfreq.set('toString', (freq.get('toString') || 0) + 1);",
                     solutionNote: "Map não tem propriedades herdadas — a chave 'toString' começa limpa."
+                  },
+                  {
+                    "id": "s2-l6-e3",
+                    "title": "Use o Map",
+                    "type": "code",
+                    "statement": "Crie um Map de email → usuário e busque um usuário por email em O(1).",
+                    "hints": {
+                      "conceptual": "Map guarda pares chave-valor com busca por chave.",
+                      "structural": "const m = new Map(); m.set(email, usuario); m.get(email);"
+                    },
+                    "solution": "const usuarios = new Map();\nusuarios.set(\"ana@email.com\", { nome: \"Ana\" });\nconsole.log(usuarios.get(\"ana@email.com\")); // { nome: \"Ana\" }",
+                    "solutionNote": "Map: chave → valor, sem percorrer tudo."
                   }
                 ]
               },
@@ -1685,6 +1901,18 @@ const CURRICULUM = [
                     },
                     solution: "function buscar(root, valor) {\n  if (!root) return false;\n  if (valor === root.value) return true;\n  return valor < root.value ? buscar(root.left, valor) : buscar(root.right, valor);\n}",
                     solutionNote: "Na BST, a decisão é sempre: menor -> esquerda, maior -> direita."
+                  },
+                  {
+                    "id": "s2-l7-e3",
+                    "title": "Busque na BST",
+                    "type": "code",
+                    "statement": "Escreva uma função `buscar(no, alvo)` que retorna o nó com o valor alvo ou null.",
+                    "hints": {
+                      "conceptual": "Se o alvo é menor, vá para a esquerda; se maior, para a direita.",
+                      "structural": "if (!no || no.valor === alvo) return no; return alvo < no.valor ? buscar(no.esquerda, alvo) : buscar(no.direita, alvo);"
+                    },
+                    "solution": "function buscar(no, alvo) {\n  if (!no || no.valor === alvo) return no;\n  return alvo < no.valor ? buscar(no.esquerda, alvo) : buscar(no.direita, alvo);\n}",
+                    "solutionNote": "Busca binária: metade do caminho a cada passo."
                   }
                 ]
               },
@@ -1737,6 +1965,18 @@ const CURRICULUM = [
                     },
                     solution: "function bfs(grafo, inicio) {\n  const vistos = new Set([inicio]);\n  const fila = [inicio];\n  while (fila.length) {\n    const atual = fila.shift();\n    for (const viz of grafo[atual] || []) {\n      if (!vistos.has(viz)) { vistos.add(viz); fila.push(viz); }\n    }\n  }\n}",
                     solutionNote: "O conjunto de visitados é o que transforma um grafo cíclico em travessia finita."
+                  },
+                  {
+                    "id": "s2-l8-e3",
+                    "title": "BFS ou DFS?",
+                    "type": "concept",
+                    "statement": "Para encontrar o caminho mais curto em um grafo não ponderado, use BFS ou DFS? Por quê?",
+                    "hints": {
+                      "conceptual": "BFS expande por camadas: o primeiro caminho encontrado é o mais curto.",
+                      "structural": "DFS mergulha fundo: pode achar um caminho longo primeiro."
+                    },
+                    "solution": "BFS: expande por camadas, o primeiro caminho é o mais curto em passos.",
+                    "solutionNote": "BFS para proximidade; DFS para profundidade."
                   }
                 ]
               },
@@ -1873,6 +2113,18 @@ const CURRICULUM = [
                     },
                     solution: "function contar(n) {\n  if (n <= 0) return;\n  console.log(n);\n  contar(n - 1);\n}",
                     solutionNote: "Recursão sem progresso é loop infinito. Cada chamada deve se aproximar do caso base."
+                  },
+                  {
+                    "id": "s2-l9-e3",
+                    "title": "Fibonacci recursivo",
+                    "type": "code",
+                    "statement": "Escreva `fibonacci(n)` recursivamente, com caso base para n <= 1.",
+                    "hints": {
+                      "conceptual": "Caso base: fib(0) = 0, fib(1) = 1. Passo: fib(n) = fib(n-1) + fib(n-2).",
+                      "structural": "if (n <= 1) return n; return fibonacci(n - 1) + fibonacci(n - 2);"
+                    },
+                    "solution": "function fibonacci(n) {\n  if (n <= 1) return n;\n  return fibonacci(n - 1) + fibonacci(n - 2);\n}",
+                    "solutionNote": "Recursão: caso base + passo que se aproxima dele."
                   }
                 ]
               },
@@ -1925,6 +2177,18 @@ const CURRICULUM = [
                     },
                     solution: "function temDuplicata(arr) {\n  const vistos = new Set();\n  for (const x of arr) {\n    if (vistos.has(x)) return true;\n    vistos.add(x);\n  }\n  return false;\n}",
                     solutionNote: "Trocar busca linear por Set transforma O(n²) em O(n) — a otimização mais comum do dia a dia."
+                  },
+                  {
+                    "id": "s2-l10-e3",
+                    "title": "Classifique o Big-O",
+                    "type": "concept",
+                    "statement": "Qual é a complexidade de um loop aninhado que percorre um array de n elementos duas vezes?",
+                    "hints": {
+                      "conceptual": "Cada loop é O(n); aninhados multiplicam.",
+                      "structural": "O(n) × O(n) = O(n²)."
+                    },
+                    "solution": "Loop aninhado sobre n elementos: O(n²).",
+                    "solutionNote": "Aninhar loops multiplica as complexidades."
                   }
                 ]
               }
@@ -1989,6 +2253,18 @@ const CURRICULUM = [
                     },
                     solution: "function mesclar(a, b) {\n  const resultado = [];\n  let i = 0, j = 0;\n  while (i < a.length && j < b.length) {\n    resultado.push(a[i] <= b[j] ? a[i++] : b[j++]);\n  }\n  return resultado.concat(a.slice(i), b.slice(j));\n}",
                     solutionNote: "Sem o concat final, os elementos restantes de uma metade são descartados."
+                  },
+                  {
+                    "id": "s2-l11-e3",
+                    "title": "Ordene com insertion sort",
+                    "type": "code",
+                    "statement": "Escreva `insertionSort(arr)` que ordena um array de números.",
+                    "hints": {
+                      "conceptual": "Para cada elemento, insira na posição ordenada da parte já ordenada.",
+                      "structural": "for (let i = 1; i < arr.length; i++) { const v = arr[i]; let j = i - 1; while (j >= 0 && arr[j] > v) { arr[j + 1] = arr[j]; j--; } arr[j + 1] = v; }"
+                    },
+                    "solution": "function insertionSort(arr) {\n  for (let i = 1; i < arr.length; i++) {\n    const v = arr[i]; let j = i - 1;\n    while (j >= 0 && arr[j] > v) { arr[j + 1] = arr[j]; j--; }\n    arr[j + 1] = v;\n  }\n  return arr;\n}",
+                    "solutionNote": "Insertion sort: insere cada elemento na posição certa."
                   }
                 ]
               },
@@ -2125,6 +2401,18 @@ const CURRICULUM = [
                     },
                     solution: "function temPar(arr, alvo) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo < hi) {\n    const soma = arr[lo] + arr[hi];\n    if (soma === alvo) return true;\n    if (soma < alvo) lo++; else hi--;\n  }\n  return false;\n}",
                     solutionNote: "Soma menor que o alvo: preciso de valores maiores -> avança lo. Soma maior: preciso de menores -> recua hi."
+                  },
+                  {
+                    "id": "s2-l12-e3",
+                    "title": "Sliding window: soma máxima",
+                    "type": "code",
+                    "statement": "Dado um array e um tamanho k, encontre a maior soma de uma janela de k elementos consecutivos.",
+                    "hints": {
+                      "conceptual": "Calcule a primeira janela e deslize: some o novo, subtraia o que saiu.",
+                      "structural": "let soma = arr.slice(0, k).reduce(...); for (let i = k; i < arr.length; i++) { soma += arr[i] - arr[i - k]; }"
+                    },
+                    "solution": "function somaMaxima(arr, k) {\n  let soma = arr.slice(0, k).reduce((a, n) => a + n, 0);\n  let melhor = soma;\n  for (let i = k; i < arr.length; i++) {\n    soma += arr[i] - arr[i - k];\n    if (soma > melhor) melhor = soma;\n  }\n  return melhor;\n}",
+                    "solutionNote": "Sliding window: atualizar em O(1) em vez de recalcular."
                   }
                 ]
               },
@@ -2299,6 +2587,18 @@ const CURRICULUM = [
                     },
                     solution: "const pessoa = {\n  nome: 'Ana',\n  saudacao() { return 'Olá, ' + this.nome; }\n};\nconst fn = pessoa.saudacao.bind(pessoa);\nconsole.log(fn()); // 'Olá, Ana'",
                     solutionNote: "Métodos extraídos perdem o `this`. Arrow functions capturam o `this` do escopo onde foram criadas."
+                  },
+                  {
+                    "id": "s3-l1-e3",
+                    "title": "Crie uma classe Conta",
+                    "type": "code",
+                    "statement": "Crie uma classe `Conta` com construtor que recebe o titular, método `depositar(v)` e `saldo` inicial 0.",
+                    "hints": {
+                      "conceptual": "Construtor inicializa o estado; métodos operam sobre ele.",
+                      "structural": "class Conta { constructor(titular) { this.titular = titular; this.saldo = 0; } depositar(v) { this.saldo += v; } }"
+                    },
+                    "solution": "class Conta {\n  constructor(titular) { this.titular = titular; this.saldo = 0; }\n  depositar(v) { this.saldo += v; }\n}\nconst c = new Conta(\"Ana\");\nc.depositar(100); // saldo 100",
+                    "solutionNote": "Classe reúne dados e comportamento."
                   }
                 ]
               },
@@ -2351,6 +2651,18 @@ const CURRICULUM = [
                     },
                     solution: "class Conta {\n  #saldo = 0;\n  get saldo() { return this.#saldo; }\n  depositar(v) {\n    if (v <= 0) throw new Error('Valor deve ser positivo');\n    this.#saldo += v;\n  }\n}",
                     solutionNote: "Com #saldo, ninguém faz conta.saldo = -10 por acidente."
+                  },
+                  {
+                    "id": "s3-l2-e3",
+                    "title": "Campo privado com getter",
+                    "type": "code",
+                    "statement": "Crie uma classe `Usuario` com campo privado `#senha` e um método `verificarSenha(s)` que retorna true se a senha bate.",
+                    "hints": {
+                      "conceptual": "Campo privado só é acessível dentro da classe.",
+                      "structural": "#senha = \"\"; verificarSenha(s) { return s === this.#senha; }"
+                    },
+                    "solution": "class Usuario {\n  #senha;\n  constructor(senha) { this.#senha = senha; }\n  verificarSenha(s) { return s === this.#senha; }\n}",
+                    "solutionNote": "Privado protege o estado de acesso externo."
                   }
                 ]
               },
@@ -2487,6 +2799,18 @@ const CURRICULUM = [
                     },
                     solution: "// Problema: Quadrado herda setLargura/setAltura do Retangulo,\n// mas um quadrado só tem UM lado. Herança acopla demais.\n// Solução: composição — ambas usam uma função area(lado) ou\n// classes independentes com a mesma interface.",
                     solutionNote: "Quando a filha precisa 'desligar' métodos do pai, a herança está errada."
+                  },
+                  {
+                    "id": "s3-l3-e3",
+                    "title": "Composição na prática",
+                    "type": "code",
+                    "statement": "Crie um `Carro` que \"tem\" um `Motor` (composição) em vez de herdar dele.",
+                    "hints": {
+                      "conceptual": "Carro tem Motor: composição. Carro é um Veículo: herança.",
+                      "structural": "class Carro { constructor() { this.motor = new Motor(); } }"
+                    },
+                    "solution": "class Motor { ligar() { return \"vrum\"; } }\nclass Carro {\n  constructor() { this.motor = new Motor(); }\n  ligar() { return this.motor.ligar(); }\n}",
+                    "solutionNote": "\"Tem um\" => composição."
                   }
                 ]
               },
@@ -2539,6 +2863,18 @@ const CURRICULUM = [
                     },
                     solution: "function processar(item) {\n  if (typeof item.calcularTotal !== 'function') {\n    throw new Error('Item sem método calcularTotal');\n  }\n  return item.calcularTotal();\n}",
                     solutionNote: "Falhar cedo e com mensagem clara é melhor que falhar longe e sem explicação."
+                  },
+                  {
+                    "id": "s3-l4-e3",
+                    "title": "Contrato de pagamento",
+                    "type": "code",
+                    "statement": "Defina uma interface `Pagamento` com método `pagar(valor)` e implemente `Pix` e `Cartao`.",
+                    "hints": {
+                      "conceptual": "Interface é o contrato: toda implementação precisa do método.",
+                      "structural": "class Pix implements Pagamento { pagar(valor) { /* ... */ } }"
+                    },
+                    "solution": "interface Pagamento { pagar(valor): void; }\nclass Pix implements Pagamento { pagar(valor) { console.log(\"Pix de\", valor); } }\nclass Cartao implements Pagamento { pagar(valor) { console.log(\"Cartão de\", valor); } }",
+                    "solutionNote": "Contrato define o que cada implementação deve ter."
                   }
                 ]
               }
@@ -2603,6 +2939,18 @@ const CURRICULUM = [
                     },
                     solution: "class FreteSudeste { calcular(peso) { return peso * 2; } }\nclass FreteNordeste { calcular(peso) { return peso * 3; } }\nfunction calcularFrete(estrategia, peso) {\n  return estrategia.calcular(peso);\n}",
                     solutionNote: "Nova região = nova classe. O código principal nunca muda."
+                  },
+                  {
+                    "id": "s3-l5-e3",
+                    "title": "SRP na prática",
+                    "type": "code",
+                    "statement": "Uma classe `Pedido` calcula preço, envia email e grava no banco. Separe em três classes de responsabilidade única.",
+                    "hints": {
+                      "conceptual": "Cada classe muda por um motivo só.",
+                      "structural": "CalculadoraDePreco, EnviadorDeEmail, RepositorioDePedidos."
+                    },
+                    "solution": "class CalculadoraDePreco { calcular(pedido) { /* só preço */ } }\nclass EnviadorDeEmail { enviar(email) { /* só email */ } }\nclass RepositorioDePedidos { salvar(pedido) { /* só banco */ } }",
+                    "solutionNote": "SRP: uma classe, um motivo para mudar."
                   }
                 ]
               },
@@ -2655,6 +3003,18 @@ const CURRICULUM = [
                     },
                     solution: "class Animal { constructor(nome) { this.nome = nome; } }\nclass PassaroVoador extends Animal {\n  voar() { return 'voando'; }\n}\nclass Avestruz extends Animal {\n  correr() { return 'correndo'; }\n}",
                     solutionNote: "O contrato do pai deve ser o que TODAS as filhas cumprem. Se uma filha não voa, voar() não pertence ao pai."
+                  },
+                  {
+                    "id": "s3-l6-e3",
+                    "title": "Debug: o LSP que quebrou",
+                    "type": "debug",
+                    "statement": "Uma classe `Quadrado` estende `Retangulo` e sobrescreve `largura` para sempre igualar `altura`. Um código que usa Retangulo quebra. Por quê?",
+                    "hints": {
+                      "conceptual": "LSP: a subclasse deve ser substituível pela classe base sem quebrar.",
+                      "structural": "Quadrado não é um Retangulo: mudar a largura muda a altura."
+                    },
+                    "solution": "Quadrado não é um Retangulo (mudar largura muda altura). Use composição ou interface.",
+                    "solutionNote": "Subclasse deve respeitar o contrato da base."
                   }
                 ]
               }
@@ -2713,6 +3073,18 @@ const CURRICULUM = [
                     },
                     solution: "try {\n  conta.sacar(200);\n} catch (e) {\n  console.error('Falha no saque:', e.message);\n  throw e; // propaga para quem chamou decidir\n}",
                     solutionNote: "Catch sem ação é pior que sem catch: o erro some e ninguém sabe."
+                  },
+                  {
+                    "id": "s3-l7-e3",
+                    "title": "Erro customizado",
+                    "type": "code",
+                    "statement": "Crie uma classe `ErroDeEstoque` estendendo Error e lance-a quando o estoque for zero.",
+                    "hints": {
+                      "conceptual": "Erro customizado carrega contexto e nome próprio.",
+                      "structural": "class ErroDeEstoque extends Error { constructor(produto) { super(`Sem estoque: ${produto}`); } }"
+                    },
+                    "solution": "class ErroDeEstoque extends Error {\n  constructor(produto) { super(`Sem estoque: ${produto}`); this.name = \"ErroDeEstoque\"; }\n}\nif (estoque === 0) throw new ErroDeEstoque(\"camiseta\");",
+                    "solutionNote": "Erro customizado diz o que aconteceu e onde."
                   }
                 ]
               },
@@ -2766,6 +3138,18 @@ const CURRICULUM = [
                     },
                     solution: "// conta.js\nexport class Conta {\n  constructor(titular) { this.titular = titular; this.saldo = 0; }\n}",
                     solutionNote: "Import só funciona se o módulo exportou o nome. Sem export, o nome não existe fora do arquivo."
+                  },
+                  {
+                    "id": "s3-l8-e3",
+                    "title": "Divida em módulos",
+                    "type": "code",
+                    "statement": "Escreva `conta.js` exportando a classe Conta e `app.js` importando e usando.",
+                    "hints": {
+                      "conceptual": "export no arquivo de definição; import no arquivo de uso.",
+                      "structural": "export class Conta { ... } // conta.js\nimport { Conta } from \"./conta.js\"; // app.js"
+                    },
+                    "solution": "// conta.js\nexport class Conta {\n  constructor(titular) { this.titular = titular; this.saldo = 0; }\n  depositar(v) { this.saldo += v; }\n}\n// app.js\nimport { Conta } from \"./conta.js\";\nconst c = new Conta(\"Ana\");\nc.depositar(100);",
+                    "solutionNote": "Módulo: um arquivo, uma responsabilidade."
                   }
                 ]
               },
@@ -2908,6 +3292,18 @@ const CURRICULUM = [
                     },
                     solution: "test('calcula total', () => {\n  const total = calcularTotal(itens);\n  expect(total).toBe(150); // valor esperado, não o próprio total\n});",
                     solutionNote: "Assert deve comparar com um valor esperado independente, não com o próprio resultado."
+                  },
+                  {
+                    "id": "s3-l9-e3",
+                    "title": "Teste AAA",
+                    "type": "code",
+                    "statement": "Escreva um teste unitário para `somar(2, 3)` seguindo Arrange-Act-Assert.",
+                    "hints": {
+                      "conceptual": "Arrange prepara, Act executa, Assert verifica.",
+                      "structural": "test(\"soma 2+3\", () => { const r = somar(2, 3); expect(r).toBe(5); });"
+                    },
+                    "solution": "test(\"soma 2 e 3\", () => {\n  const resultado = somar(2, 3); // Act\n  expect(resultado).toBe(5); // Assert\n});",
+                    "solutionNote": "AAA deixa o teste legível: preparar, agir, verificar."
                   }
                 ]
               },
@@ -2960,6 +3356,18 @@ const CURRICULUM = [
                     },
                     solution: "// Problema: pirâmide invertida — poucos unitários, muitos E2E lentos.\n// Correção: unitários para regras (base larga), integração para conexões,\n// E2E só para fluxos críticos do usuário.",
                     solutionNote: "Unitários rodam em milissegundos e localizam o erro na hora."
+                  },
+                  {
+                    "id": "s3-l10-e3",
+                    "title": "Pirâmide de testes",
+                    "type": "concept",
+                    "statement": "Um projeto tem 200 testes E2E e 2 unitários. Qual o problema e como corrigir?",
+                    "hints": {
+                      "conceptual": "E2E são lentos e frágeis; unitários são rápidos e estáveis.",
+                      "structural": "Inverta: base larga de unitários, topo pequeno de E2E."
+                    },
+                    "solution": "Pirâmide invertida: feedback lento e bugs difíceis de localizar. Base larga de unitários, topo pequeno de E2E.",
+                    "solutionNote": "Muitos E2E = feedback lento."
                   }
                 ]
               },
@@ -3096,6 +3504,18 @@ const CURRICULUM = [
                     },
                     solution: "// 1. Apague dobrar() e rode: teste deve falhar (vermelho)\n// 2. Implemente: function dobrar(n) { return n * 2; }\n// 3. Rode de novo: teste passa (verde)",
                     solutionNote: "Vermelho primeiro garante que o teste realmente testa a nova função."
+                  },
+                  {
+                    "id": "s3-l11-e3",
+                    "title": "TDD: vermelho, verde",
+                    "type": "code",
+                    "statement": "Escreva primeiro o teste de `multiplicar(3, 4)` esperando 12, depois a função.",
+                    "hints": {
+                      "conceptual": "Teste primeiro (vermelho), depois o mínimo que passa (verde).",
+                      "structural": "test(\"multiplica\", () => { expect(multiplicar(3, 4)).toBe(12); });"
+                    },
+                    "solution": "test(\"multiplica 3 por 4\", () => {\n  expect(multiplicar(3, 4)).toBe(12);\n});\nfunction multiplicar(a, b) { return a * b; }",
+                    "solutionNote": "TDD: a especificação vem antes da implementação."
                   }
                 ]
               },
@@ -3148,6 +3568,18 @@ const CURRICULUM = [
                     },
                     solution: "// Busque todas as ocorrências de calcularTotal e renomeie:\n// - definição da função\n// - todos os imports e chamadas\n// - testes que a referenciam\n// Depois rode os testes: todos verdes = refatoração segura.",
                     solutionNote: "Refatoração é mudança mecânica + testes verdes. Sem testes, renomear é aposta."
+                  },
+                  {
+                    "id": "s3-l12-e3",
+                    "title": "Extraia a função",
+                    "type": "code",
+                    "statement": "O código calcula desconto de 10% em três lugares. Extraia para `aplicarDesconto10(valor)` e use nos três.",
+                    "hints": {
+                      "conceptual": "A lógica `valor * 0.9` aparece 3 vezes: extraia uma vez.",
+                      "structural": "function aplicarDesconto10(valor) { return valor * 0.9; }"
+                    },
+                    "solution": "function aplicarDesconto10(valor) {\n  return valor * 0.9;\n}\nconst t1 = aplicarDesconto10(p1);\nconst t2 = aplicarDesconto10(p2);\nconst t3 = aplicarDesconto10(p3);",
+                    "solutionNote": "Uma fonte de verdade: se a regra mudar, muda em um lugar só."
                   }
                 ]
               },
@@ -3322,6 +3754,18 @@ const CURRICULUM = [
                     },
                     solution: "CREATE TABLE pedidos (\n  id INTEGER PRIMARY KEY,\n  usuario_id INTEGER NOT NULL,\n  total REAL NOT NULL,\n  FOREIGN KEY (usuario_id) REFERENCES usuarios(id)\n);",
                     solutionNote: "A restrição de chave estrangeira impede referências quebradas."
+                  },
+                  {
+                    "id": "s4-l1-e3",
+                    "title": "Chave primária e estrangeira",
+                    "type": "code",
+                    "statement": "Escreva a tabela `pedidos` com `id` como chave primária e `cliente_id` como chave estrangeira para `clientes`.",
+                    "hints": {
+                      "conceptual": "Chave primária identifica a linha; estrangeira aponta para outra tabela.",
+                      "structural": "CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER REFERENCES clientes(id));"
+                    },
+                    "solution": "CREATE TABLE pedidos (\n  id INTEGER PRIMARY KEY,\n  cliente_id INTEGER NOT NULL REFERENCES clientes(id),\n  total REAL NOT NULL\n);",
+                    "solutionNote": "Estrangeira liga tabelas sem duplicar dados."
                   }
                 ]
               },
@@ -3374,6 +3818,18 @@ const CURRICULUM = [
                     },
                     solution: "CREATE TABLE tags (id INTEGER PRIMARY KEY, nome TEXT UNIQUE);\nCREATE TABLE pedido_tags (\n  pedido_id INTEGER,\n  tag_id INTEGER,\n  PRIMARY KEY (pedido_id, tag_id)\n);",
                     solutionNote: "Relacionamento N:N vira tabela de junção com duas chaves estrangeiras."
+                  },
+                  {
+                    "id": "s4-l2-e3",
+                    "title": "1NF: elimine a lista",
+                    "type": "code",
+                    "statement": "A tabela `pedidos` tem a coluna `itens` com \"camiseta, calça, sapato\" (lista em texto). Como corrigir para 1NF?",
+                    "hints": {
+                      "conceptual": "1NF: cada coluna é atômica — sem listas dentro de uma célula.",
+                      "structural": "Crie uma tabela `itens_pedido` com pedido_id e produto."
+                    },
+                    "solution": "CREATE TABLE itens_pedido (\n  pedido_id INTEGER REFERENCES pedidos(id),\n  produto TEXT NOT NULL,\n  quantidade INTEGER NOT NULL\n);",
+                    "solutionNote": "Lista em texto vira tabela própria."
                   }
                 ]
               },
@@ -3426,6 +3882,18 @@ const CURRICULUM = [
                     },
                     solution: "DELETE FROM pedidos WHERE usuario_id = 5;",
                     solutionNote: "Regra de ouro: sempre confira o WHERE antes de rodar UPDATE/DELETE."
+                  },
+                  {
+                    "id": "s4-l3-e3",
+                    "title": "JOIN de pedidos e clientes",
+                    "type": "code",
+                    "statement": "Escreva uma query que liste pedidos com o nome do cliente (INNER JOIN).",
+                    "hints": {
+                      "conceptual": "JOIN liga tabelas pela chave; INNER só traz linhas com correspondência.",
+                      "structural": "SELECT p.id, c.nome FROM pedidos p JOIN clientes c ON p.cliente_id = c.id;"
+                    },
+                    "solution": "SELECT p.id, c.nome\nFROM pedidos p\nJOIN clientes c ON p.cliente_id = c.id;",
+                    "solutionNote": "JOIN: duas tabelas, uma linha por correspondência."
                   }
                 ]
               },
@@ -3478,6 +3946,18 @@ const CURRICULUM = [
                     },
                     solution: "SELECT u.nome, SUM(p.total) AS total\nFROM pedidos p\nINNER JOIN usuarios u ON u.id = p.usuario_id\nGROUP BY u.id, u.nome\nHAVING SUM(p.total) > 100;",
                     solutionNote: "WHERE filtra linhas; HAVING filtra grupos. A ordem é: WHERE -> GROUP BY -> HAVING."
+                  },
+                  {
+                    "id": "s4-l4-e3",
+                    "title": "GROUP BY: vendas por mês",
+                    "type": "code",
+                    "statement": "Some o total de vendas por mês usando GROUP BY.",
+                    "hints": {
+                      "conceptual": "GROUP BY agrupa linhas; SUM agrega dentro de cada grupo.",
+                      "structural": "SELECT strftime(\"%Y-%m\", data) AS mes, SUM(total) FROM pedidos GROUP BY mes;"
+                    },
+                    "solution": "SELECT strftime(\"%Y-%m\", data) AS mes, SUM(total) AS vendas\nFROM pedidos\nGROUP BY mes\nORDER BY mes;",
+                    "solutionNote": "GROUP BY transforma linhas em grupos."
                   }
                 ]
               }
@@ -3536,6 +4016,18 @@ const CURRICULUM = [
                     },
                     solution: "CREATE INDEX idx_usuarios_email ON usuarios(email);",
                     solutionNote: "Índice é por coluna: um índice por coluna filtrada com frequência."
+                  },
+                  {
+                    "id": "s4-l5-e3",
+                    "title": "Crie um índice",
+                    "type": "code",
+                    "statement": "Crie um índice na coluna `email` da tabela `usuarios` para acelerar buscas por email.",
+                    "hints": {
+                      "conceptual": "Índice é um atalho de busca: paga na escrita, ganha na leitura.",
+                      "structural": "CREATE INDEX idx_usuarios_email ON usuarios(email);"
+                    },
+                    "solution": "CREATE INDEX idx_usuarios_email ON usuarios(email);",
+                    "solutionNote": "Índice em coluna muito buscada."
                   }
                 ]
               },
@@ -3588,6 +4080,18 @@ const CURRICULUM = [
                     },
                     solution: "BEGIN;\nUPDATE contas SET saldo = saldo - 100 WHERE id = 1;\nCOMMIT; -- sem isso, as mudanças são desfeitas",
                     solutionNote: "COMMIT é o que torna as mudanças permanentes."
+                  },
+                  {
+                    "id": "s4-l6-e3",
+                    "title": "Transação de transferência",
+                    "type": "code",
+                    "statement": "Escreva uma transação que debita 100 da conta 1 e credita 100 na conta 2, com COMMIT.",
+                    "hints": {
+                      "conceptual": "BEGIN...COMMIT torna as operações atômicas: tudo ou nada.",
+                      "structural": "BEGIN; UPDATE contas SET saldo = saldo - 100 WHERE id = 1; UPDATE contas SET saldo = saldo + 100 WHERE id = 2; COMMIT;"
+                    },
+                    "solution": "BEGIN;\nUPDATE contas SET saldo = saldo - 100 WHERE id = 1;\nUPDATE contas SET saldo = saldo + 100 WHERE id = 2;\nCOMMIT;",
+                    "solutionNote": "Transação: ou tudo acontece, ou nada acontece."
                   }
                 ]
               },
@@ -3640,6 +4144,18 @@ const CURRICULUM = [
                     },
                     solution: "// Cliente envia chave única:\nfetch('/api/usuarios', {\n  method: 'POST',\n  headers: { 'Idempotency-Key': crypto.randomUUID() },\n  body: JSON.stringify({ nome: 'Ana' })\n});\n// Servidor: se a chave já existe, retorna o usuário criado antes.",
                     solutionNote: "Idempotência por chave resolve o problema de retry sem duplicar."
+                  },
+                  {
+                    "id": "s4-l7-e3",
+                    "title": "Status correto",
+                    "type": "concept",
+                    "statement": "Qual status HTTP usar para: recurso criado, recurso não encontrado, erro do servidor?",
+                    "hints": {
+                      "conceptual": "2xx sucesso, 4xx erro do cliente, 5xx erro do servidor.",
+                      "structural": "201 criado, 404 não encontrado, 500 erro interno."
+                    },
+                    "solution": "201 Created, 404 Not Found, 500 Internal Server Error.",
+                    "solutionNote": "Status diz o que aconteceu sem ler o corpo."
                   }
                 ]
               },
@@ -3776,6 +4292,18 @@ const CURRICULUM = [
                     },
                     solution: "const tamanho = Math.min(Number(req.query.tamanho || 20), 100);\nconst pagina = Math.max(Number(req.query.pagina || 1), 1);",
                     solutionNote: "Sempre valide e limite parâmetros de entrada — cliente pode pedir qualquer coisa."
+                  },
+                  {
+                    "id": "s4-l8-e3",
+                    "title": "Paginação de API",
+                    "type": "code",
+                    "statement": "Escreva a URL de uma API paginada pedindo a página 2 com 20 itens por página.",
+                    "hints": {
+                      "conceptual": "Paginação usa page e limit (ou offset).",
+                      "structural": "GET /produtos?page=2&limit=20"
+                    },
+                    "solution": "GET /produtos?page=2&limit=20\n// resposta: { \"data\": [...], \"total\": 50000, \"page\": 2 }",
+                    "solutionNote": "Página 2, 20 itens: resposta pequena e rápida."
                   }
                 ]
               },
@@ -3828,6 +4356,18 @@ const CURRICULUM = [
                     },
                     solution: "lock.acquire();\ntry {\n  // seção crítica\n} finally {\n  lock.release(); // sempre libera, mesmo com erro\n}",
                     solutionNote: "finally é o lugar certo para liberar recursos: roda sempre."
+                  },
+                  {
+                    "id": "s4-l11-e3",
+                    "title": "Debug: o estoque -1",
+                    "type": "debug",
+                    "statement": "Dois clientes compraram o último item e o estoque ficou -1. Qual o problema e a correção?",
+                    "hints": {
+                      "conceptual": "Ambos leram estoque 1 antes de qualquer um atualizar: race condition.",
+                      "structural": "Use lock (SELECT ... FOR UPDATE) ou operação atômica."
+                    },
+                    "solution": "BEGIN;\nSELECT * FROM produtos WHERE id = 7 FOR UPDATE;\n-- verifica e atualiza dentro da transação\nCOMMIT;",
+                    "solutionNote": "Lock serializa as leituras: o segundo vê o estoque atualizado."
                   }
                 ]
               },
@@ -3970,6 +4510,18 @@ const CURRICULUM = [
                     },
                     solution: "const hash = await bcrypt.hash(senha, 10);\n// Grave o hash, não a senha. Na autenticação:\nconst ok = await bcrypt.compare(senhaDigitada, hashArmazenado);",
                     solutionNote: "Hash é irreversível: não dá para recuperar a senha, só comparar."
+                  },
+                  {
+                    "id": "s4-l9-e3",
+                    "title": "Sessão ou token?",
+                    "type": "concept",
+                    "statement": "Um app mobile precisa de autenticação. Sessão no servidor ou token JWT? Justifique.",
+                    "hints": {
+                      "conceptual": "Sessão guarda estado no servidor; JWT carrega os dados no token.",
+                      "structural": "Mobile: JWT (sem estado no servidor, funciona em qualquer servidor)."
+                    },
+                    "solution": "JWT: sem estado no servidor, qualquer instância valida. Sessão: estado centralizado, precisa de consulta.",
+                    "solutionNote": "JWT escala horizontalmente; sessão precisa de store compartilhado."
                   }
                 ]
               },
@@ -4106,6 +4658,18 @@ const CURRICULUM = [
                     },
                     solution: "function escapar(texto) {\n  return texto\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}\n// Use escapar(comentario) antes de inserir no HTML.",
                     solutionNote: "Escape na saída: o navegador vê texto, não código."
+                  },
+                  {
+                    "id": "s4-l10-e3",
+                    "title": "Escape contra XSS",
+                    "type": "code",
+                    "statement": "Escreva uma função `esc(s)` que escapa `<`, `>`, `&` e aspas para exibir texto do usuário como HTML seguro.",
+                    "hints": {
+                      "conceptual": "Sem escape, o texto vira código e executa no navegador.",
+                      "structural": "s.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\")"
+                    },
+                    "solution": "function esc(s) {\n  return s.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\n}",
+                    "solutionNote": "Texto vira texto, não código."
                   }
                 ]
               },
@@ -4158,6 +4722,18 @@ const CURRICULUM = [
                     },
                     solution: "catch (e) {\n  console.error(e); // log completo no servidor\n  res.status(500).json({ erro: 'Erro interno', codigo: 'ERRO_INTERNO' });\n}",
                     solutionNote: "Detalhe completo no log do servidor; mensagem simples para o cliente."
+                  },
+                  {
+                    "id": "s4-l12-e3",
+                    "title": "Valide a entrada",
+                    "type": "code",
+                    "statement": "Escreva uma função `criarPedido(dados)` que valida que `itens` é um array não vazio antes de processar.",
+                    "hints": {
+                      "conceptual": "Validação na entrada evita erro silencioso no resto do sistema.",
+                      "structural": "if (!Array.isArray(dados.itens) || !dados.itens.length) throw new Error(\"Itens inválidos\");"
+                    },
+                    "solution": "function criarPedido(dados) {\n  if (!Array.isArray(dados.itens) || !dados.itens.length) {\n    throw new Error(\"Itens inválidos\");\n  }\n  // processa...\n}",
+                    "solutionNote": "Validar na fronteira: o resto do sistema pode confiar."
                   }
                 ]
               },
@@ -4332,6 +4908,18 @@ const CURRICULUM = [
                     },
                     solution: "async function obterUsuario(id) {\n  return await buscarUsuario(id);\n}",
                     solutionNote: "Função async sempre retorna Promise — o await resolve o valor dentro dela."
+                  },
+                  {
+                    "id": "s5-l1-e3",
+                    "title": "Async ou callback?",
+                    "type": "concept",
+                    "statement": "Uma função busca dados e depois processa. Callback ou async/await — qual é mais legível e por quê?",
+                    "hints": {
+                      "conceptual": "Callback aninhado vira pirâmide; async/await lê como código síncrono.",
+                      "structural": "async function f() { const d = await buscar(); processar(d); }"
+                    },
+                    "solution": "async/await: o fluxo lê como síncrono, sem pirâmide de callbacks.",
+                    "solutionNote": "Legibilidade decide: async/await vence em código com vários passos."
                   }
                 ]
               },
@@ -4384,6 +4972,18 @@ const CURRICULUM = [
                     },
                     solution: "let i = 0;\nwhile (i < 1000000) { i++; }\nsetTimeout(() => console.log('depois'), 0); // agora roda",
                     solutionNote: "JavaScript single-thread: pilha ocupada = nada assíncrono acontece."
+                  },
+                  {
+                    "id": "s5-l2-e3",
+                    "title": "Debug: a ordem que surpreendeu",
+                    "type": "debug",
+                    "statement": "console.log(\"1\"); setTimeout(() => console.log(\"3\"), 0); Promise.resolve().then(() => console.log(\"2\")); Qual a ordem de saída?",
+                    "hints": {
+                      "conceptual": "Microtasks (Promise) rodam antes de timers (setTimeout).",
+                      "structural": "Ordem: 1, 2, 3."
+                    },
+                    "solution": "console.log(\"1\");\nsetTimeout(() => console.log(\"3\"), 0);\nPromise.resolve().then(() => console.log(\"2\"));\n// saída: 1, 2, 3",
+                    "solutionNote": "Call stack → microtasks → task queue."
                   }
                 ]
               },
@@ -4436,6 +5036,18 @@ const CURRICULUM = [
                     },
                     solution: "const [usuario, pedidos] = await Promise.all([\n  buscarUsuario(1),\n  buscarPedidos(1)\n]); // ~1s, não 2s",
                     solutionNote: "await sequencial soma os tempos; Promise.all usa o máximo."
+                  },
+                  {
+                    "id": "s5-l3-e3",
+                    "title": "Promise.all ou sequencial?",
+                    "type": "code",
+                    "statement": "Reescreva para buscar usuário e pedidos em paralelo com Promise.all, em vez de sequencial.",
+                    "hints": {
+                      "conceptual": "Inicie as duas Promises juntas e aguarde ambas.",
+                      "structural": "const [usuario, pedidos] = await Promise.all([buscarUsuario(1), buscarPedidos(1)]);"
+                    },
+                    "solution": "const [usuario, pedidos] = await Promise.all([\n  buscarUsuario(1),\n  buscarPedidos(1)\n]);",
+                    "solutionNote": "Paralelo: 1 segundo, não 2."
                   }
                 ]
               },
@@ -4488,6 +5100,18 @@ const CURRICULUM = [
                     },
                     solution: "async function carregar(id) {\n  try {\n    const usuario = await buscarUsuario(id);\n    console.log(usuario);\n  } catch (e) {\n    console.log('Falhou:', e.message);\n  }\n}",
                     solutionNote: "Em async/await, try/catch é o .catch() das Promises."
+                  },
+                  {
+                    "id": "s5-l4-e3",
+                    "title": "Timeout com race",
+                    "type": "code",
+                    "statement": "Crie uma função `buscarComTimeout(id, ms)` que rejeita se a busca demorar mais que ms.",
+                    "hints": {
+                      "conceptual": "Promise.race entre a busca e um timer que rejeita.",
+                      "structural": "return Promise.race([buscarUsuario(id), new Promise((_, reject) => setTimeout(() => reject(new Error(\"Timeout\")), ms))]);"
+                    },
+                    "solution": "async function buscarComTimeout(id, ms = 1000) {\n  const timeout = new Promise((_, reject) =>\n    setTimeout(() => reject(new Error(\"Timeout\")), ms));\n  return Promise.race([buscarUsuario(id), timeout]);\n}",
+                    "solutionNote": "Race garante que a função nunca trava para sempre."
                   }
                 ]
               },
@@ -4624,6 +5248,18 @@ const CURRICULUM = [
                     },
                     solution: "// Antes: contador = contador + 1 (3 passos, não atômico)\n// Depois: UPDATE contadores SET valor = valor + 1 WHERE id = 1;\n// Um único comando, executado atomicamente pelo banco.",
                     solutionNote: "Atomicidade é a diferença entre 'funciona na maioria das vezes' e 'sempre funciona'."
+                  },
+                  {
+                    "id": "s5-l5-e3",
+                    "title": "Debug: o contador errado",
+                    "type": "debug",
+                    "statement": "Dois processos leram o contador 10, somaram 1 e gravaram 11. O resultado deveria ser 12. Por quê?",
+                    "hints": {
+                      "conceptual": "Ambos leram antes de qualquer um gravar: race condition.",
+                      "structural": "Use operação atômica: UPDATE ... SET contador = contador + 1."
+                    },
+                    "solution": "await db.query(\"UPDATE contadores SET valor = valor + 1 WHERE id = 1\"); // atômico",
+                    "solutionNote": "Operação atômica soma sem ler antes."
                   }
                 ]
               },
@@ -4676,6 +5312,18 @@ const CURRICULUM = [
                     },
                     solution: "lock.acquire();\ntry {\n  // seção crítica\n} finally {\n  lock.release(); // sempre libera, mesmo com erro\n}",
                     solutionNote: "finally é o lugar certo para liberar recursos: roda sempre."
+                  },
+                  {
+                    "id": "s5-l6-e3",
+                    "title": "Ordem de locks",
+                    "type": "code",
+                    "statement": "Duas transações travam: A segura o lock 1 e espera o 2; B segura o 2 e espera o 1. Como prevenir o deadlock?",
+                    "hints": {
+                      "conceptual": "Sempre adquirir locks na mesma ordem (1 depois 2).",
+                      "structural": "await lock(1); await lock(2); // nunca o contrário"
+                    },
+                    "solution": "await lock(1); await lock(2); // ordem consistente previne o deadlock",
+                    "solutionNote": "Ordem consistente é prevenção, não sorte."
                   }
                 ]
               },
@@ -4818,6 +5466,18 @@ const CURRICULUM = [
                     },
                     solution: "await fila.consumir(async (mensagem) => {\n  await processarPedido(mensagem.pedidoId); // primeiro processa\n  // ack automático ao final — só confirma se processou\n});",
                     solutionNote: "Ack antes do processamento = mensagem perdida em caso de falha."
+                  },
+                  {
+                    "id": "s5-l7-e3",
+                    "title": "Produtor e consumidor",
+                    "type": "code",
+                    "statement": "Escreva o produtor que envia uma mensagem e o consumidor que processa e confirma.",
+                    "hints": {
+                      "conceptual": "Produtor envia; consumidor processa e faz ack só depois.",
+                      "structural": "await fila.enviar({ tipo: \"pedido_criado\", pedidoId: 42 });"
+                    },
+                    "solution": "await fila.enviar({ tipo: \"pedido_criado\", pedidoId: 42 });\nawait fila.consumir(async (mensagem) => {\n  await processarPedido(mensagem.pedidoId);\n});",
+                    "solutionNote": "Ack só depois de processar: se falhar, volta para a fila."
                   }
                 ]
               },
@@ -4870,6 +5530,18 @@ const CURRICULUM = [
                     },
                     solution: "const entrada = cache.get(chave);\nif (entrada && Date.now() < entrada.expiraEm) {\n  return entrada.valor;\n}\n// senão: busca de novo e atualiza o cache",
                     solutionNote: "Cache sem TTL é um bug esperando acontecer."
+                  },
+                  {
+                    "id": "s5-l8-e3",
+                    "title": "Cache com TTL",
+                    "type": "code",
+                    "statement": "Escreva um cache que retorna o valor se ainda válido (TTL 60s) e busca de novo se expirado.",
+                    "hints": {
+                      "conceptual": "Guarde valor + expiração; se Date.now() < expira, retorne.",
+                      "structural": "const item = cache.get(key); if (item && Date.now() < item.expira) return item.valor;"
+                    },
+                    "solution": "const cache = new Map();\nfunction get(key) {\n  const item = cache.get(key);\n  if (item && Date.now() < item.expira) return item.valor;\n  return null;\n}",
+                    "solutionNote": "TTL garante que o dado expira sozinho."
                   }
                 ]
               },
@@ -5006,6 +5678,18 @@ const CURRICULUM = [
                     },
                     solution: "console.log(JSON.stringify({\n  nivel: 'error',\n  mensagem: 'pedido_falhou',\n  pedidoId: pedido.id,\n  usuarioId: pedido.usuarioId,\n  erro: e.message\n}));",
                     solutionNote: "Contexto no log é o que transforma 'erro' em 'erro do pedido 42 do usuário 7'."
+                  },
+                  {
+                    "id": "s5-l9-e3",
+                    "title": "Log estruturado",
+                    "type": "code",
+                    "statement": "Escreva um log estruturado com nível, rota e usuário, em JSON.",
+                    "hints": {
+                      "conceptual": "Log estruturado é JSON com campos, não texto livre.",
+                      "structural": "console.log(JSON.stringify({ nivel: \"erro\", rota: \"/pedidos\", usuario_id: 42 }));"
+                    },
+                    "solution": "console.log(JSON.stringify({ nivel: \"erro\", rota: \"/pedidos\", usuario_id: 42, erro: \"Estoque insuficiente\" }));",
+                    "solutionNote": "JSON com campos é pesquisável; texto livre não."
                   }
                 ]
               },
@@ -5058,6 +5742,18 @@ const CURRICULUM = [
                     },
                     solution: "async function comRetry(fn, tentativas = 3, atraso = 100) {\n  let ultimoErro;\n  for (let i = 0; i < tentativas; i++) {\n    try { return await fn(); }\n    catch (e) { ultimoErro = e; }\n  }\n  throw ultimoErro;\n}",
                     solutionNote: "Retry sem limite vira loop infinito quando o serviço está fora do ar."
+                  },
+                  {
+                    "id": "s5-l10-e3",
+                    "title": "Retry com backoff",
+                    "type": "code",
+                    "statement": "Escreva uma função que tenta 3 vezes, esperando 1s, 2s e 4s entre as tentativas.",
+                    "hints": {
+                      "conceptual": "O espera dobra a cada tentativa: 1000 * 2 ** i.",
+                      "structural": "for (let i = 0; i < 3; i++) { try { return await fn(); } catch (e) { await dormir(1000 * 2 ** i); } }"
+                    },
+                    "solution": "async function comRetry(fn) {\n  for (let i = 0; i < 3; i++) {\n    try { return await fn(); }\n    catch (e) { if (i === 2) throw e; await dormir(1000 * 2 ** i); }\n  }\n}",
+                    "solutionNote": "Backoff exponencial dá respiro ao serviço caído."
                   }
                 ]
               },
@@ -5110,6 +5806,18 @@ const CURRICULUM = [
                     },
                     solution: "// Cliente envia chave única:\nfetch('/api/pedidos', {\n  method: 'POST',\n  headers: { 'Idempotency-Key': crypto.randomUUID() },\n  body: JSON.stringify(pedido)\n});\n// Servidor: se a chave já existe, retorna o pedido criado antes.",
                     solutionNote: "Idempotência por chave resolve o problema de retry sem duplicar."
+                  },
+                  {
+                    "id": "s5-l11-e3",
+                    "title": "Rollback na prática",
+                    "type": "code",
+                    "statement": "Escreva uma transação que debita e credita, com ROLLBACK se o crédito falhar.",
+                    "hints": {
+                      "conceptual": "BEGIN...COMMIT: se qualquer operação falhar, ROLLBACK desfaz tudo.",
+                      "structural": "BEGIN; UPDATE ...; UPDATE ...; COMMIT; // ou ROLLBACK se falhar"
+                    },
+                    "solution": "BEGIN;\nUPDATE contas SET saldo = saldo - 100 WHERE id = 1;\nUPDATE contas SET saldo = saldo + 100 WHERE id = 2;\nCOMMIT; -- se falhar: ROLLBACK",
+                    "solutionNote": "Rollback desfaz o que foi feito."
                   }
                 ]
               },
@@ -5162,6 +5870,18 @@ const CURRICULUM = [
                     },
                     solution: "function temDuplicata(arr) {\n  const vistos = new Set();\n  for (const x of arr) {\n    if (vistos.has(x)) return true;\n    vistos.add(x);\n  }\n  return false;\n}",
                     solutionNote: "Trocar busca linear por Set transforma O(n²) em O(n)."
+                  },
+                  {
+                    "id": "s5-l12-e3",
+                    "title": "Debug: o gargalo errado",
+                    "type": "debug",
+                    "statement": "Um dev otimizou o loop por 3 dias e ganhou 2%. O profiler mostrou que 90% do tempo era uma query N+1. Qual a lição?",
+                    "hints": {
+                      "conceptual": "Otimizar sem medir é adivinhar: o gargalo raramente é onde você acha.",
+                      "structural": "Meça com profiler antes de otimizar."
+                    },
+                    "solution": "Otimizar sem medir é adivinhar. Meça com profiler antes de otimizar.",
+                    "solutionNote": "90% do tempo está em 10% do código."
                   }
                 ]
               },
@@ -5336,6 +6056,18 @@ const CURRICULUM = [
                     },
                     solution: "// Antes: entidade com SQL (acoplada ao banco)\n// Depois: entidade pura + repositorio.salvar(pedido)\nclass Pedido {\n  calcularTotal() { return this.itens.reduce((acc, i) => acc + i.preco * i.qtd, 0); }\n}",
                     solutionNote: "Dependência para dentro: a borda conhece o centro, não o contrário."
+                  },
+                  {
+                    "id": "s6-l1-e3",
+                    "title": "Camadas da Clean Architecture",
+                    "type": "code",
+                    "statement": "Liste as camadas da Clean Architecture e diga o que cada uma faz.",
+                    "hints": {
+                      "conceptual": "Domínio (regra), casos de uso (orquestração), adaptadores (infra).",
+                      "structural": "Domínio: regra pura. Casos de uso: orquestram. Adaptadores: banco, HTTP."
+                    },
+                    "solution": "Domínio: regra de negócio pura, sem framework.\nCasos de uso: orquestram as regras.\nAdaptadores: banco, HTTP, UI.",
+                    "solutionNote": "Dependências apontam para dentro: o núcleo não conhece o mundo externo."
                   }
                 ]
               },
@@ -5388,6 +6120,18 @@ const CURRICULUM = [
                     },
                     solution: "async function criarPedido(dados, repositorio) {\n  return repositorio.salvar(new Pedido(dados.itens));\n}\n// Uso: criarPedido(dados, new RepositorioMongo())",
                     solutionNote: "Injeção de dependência: a aplicação depende da porta, não do adaptador."
+                  },
+                  {
+                    "id": "s6-l2-e3",
+                    "title": "Porta e adaptador",
+                    "type": "code",
+                    "statement": "Defina a porta `RepositorioDePedidos` e um adaptador Postgres para ela.",
+                    "hints": {
+                      "conceptual": "Porta é a interface no domínio; adaptador é a implementação na infra.",
+                      "structural": "interface RepositorioDePedidos { salvar(pedido): Promise<void>; }"
+                    },
+                    "solution": "interface RepositorioDePedidos { salvar(pedido): Promise<void>; }\nclass PostgresPedidos implements RepositorioDePedidos {\n  async salvar(pedido) { /* SQL aqui */ }\n}",
+                    "solutionNote": "O domínio depende da porta, não do Postgres."
                   }
                 ]
               },
@@ -5440,6 +6184,18 @@ const CURRICULUM = [
                     },
                     solution: "// Problema: acoplamento por banco compartilhado.\n// Correção: cada serviço tem seu banco e expõe API.\n// servico-pedidos -> banco-pedidos\n// servico-estoque -> banco-estoque",
                     solutionNote: "Banco compartilhado = monólito disfarçado de microsserviços."
+                  },
+                  {
+                    "id": "s6-l3-e3",
+                    "title": "Monólito ou microsserviços?",
+                    "type": "concept",
+                    "statement": "Uma startup com 1 usuário deve usar monólito ou microsserviços? Justifique.",
+                    "hints": {
+                      "conceptual": "Microsserviços valem quando um módulo precisa escalar sozinho.",
+                      "structural": "Monólito modular primeiro: um deploy, um banco."
+                    },
+                    "solution": "Monólito modular: um deploy, um banco, fronteiras claras. Microsserviços só quando a dor justificar.",
+                    "solutionNote": "Complexidade é custo: pague só quando precisar."
                   }
                 ]
               },
@@ -5492,6 +6248,18 @@ const CURRICULUM = [
                     },
                     solution: "# ADR-002: Migrar de MySQL para PostgreSQL\n## Contexto\nPrecisávamos de JSON e índices parciais.\n## Decisão\nMigrar para PostgreSQL.\n## Consequências\n- Positivo: suporte a JSON nativo.\n- Negativo: equipe precisa aprender novas features.",
                     solutionNote: "ADR no repositório sobrevive a mudanças de time."
+                  },
+                  {
+                    "id": "s6-l4-e3",
+                    "title": "Escreva um ADR",
+                    "type": "code",
+                    "statement": "Escreva um ADR de 1 página decidindo usar Postgres.",
+                    "hints": {
+                      "conceptual": "ADR: contexto, decisão, consequências.",
+                      "structural": "# ADR-001: Usar Postgres\n## Contexto: precisamos de transações ACID.\n## Decisão: Postgres 16.\n## Consequências: +infra, -flexibilidade."
+                    },
+                    "solution": "# ADR-001: Usar Postgres\n## Contexto: precisamos de transações ACID e JSON.\n## Decisão: Postgres 16.\n## Consequências: +infra, -flexibilidade de schema.",
+                    "solutionNote": "Decisão documentada sobrevive ao esquecimento."
                   }
                 ]
               },
@@ -5544,6 +6312,18 @@ const CURRICULUM = [
                     },
                     solution: "name: CI\non: [push]  # gatilho: roda a cada push\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test",
                     solutionNote: "Sem gatilho, o workflow existe mas nunca dispara."
+                  },
+                  {
+                    "id": "s6-l5-e3",
+                    "title": "Pipeline CI/CD",
+                    "type": "code",
+                    "statement": "Escreva um workflow que rode os testes a cada push e pull request.",
+                    "hints": {
+                      "conceptual": "on: [push, pull_request] testa os dois eventos.",
+                      "structural": "on: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test"
+                    },
+                    "solution": "name: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test",
+                    "solutionNote": "CI: build → test → lint → deploy."
                   }
                 ]
               },
@@ -5596,6 +6376,18 @@ const CURRICULUM = [
                     },
                     solution: "steps:\n  - run: npm test\n    env:\n      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}",
                     solutionNote: "Secrets ficam criptografados no GitHub e não aparecem no código."
+                  },
+                  {
+                    "id": "s6-l6-e3",
+                    "title": "Debug: o workflow que não rodou",
+                    "type": "debug",
+                    "statement": "Um workflow só rodava em push e PRs sem teste passavam. Qual a correção?",
+                    "hints": {
+                      "conceptual": "O gatilho on só tinha push.",
+                      "structural": "on: [push, pull_request]"
+                    },
+                    "solution": "on: [push, pull_request]  # testa push E pull request",
+                    "solutionNote": "PR sem teste é deploy sem rede de segurança."
                   }
                 ]
               },
@@ -5732,6 +6524,18 @@ const CURRICULUM = [
                     },
                     solution: "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nCMD [\"node\", \"server.js\"]",
                     solutionNote: "Ordem importa: dependências primeiro, código depois."
+                  },
+                  {
+                    "id": "s6-l7-e3",
+                    "title": "Dockerfile básico",
+                    "type": "code",
+                    "statement": "Escreva um Dockerfile para uma app Node: imagem, dependências e comando de start.",
+                    "hints": {
+                      "conceptual": "FROM define a base; COPY + RUN instalam; CMD roda.",
+                      "structural": "FROM node:20-alpine\nCOPY package.json .\nRUN npm install\nCOPY . .\nCMD [\"node\", \"server.js\"]"
+                    },
+                    "solution": "FROM node:20-alpine\nCOPY package.json .\nRUN npm install\nCOPY . .\nCMD [\"node\", \"server.js\"]",
+                    "solutionNote": "Imagem é o ambiente: igual em todo lugar."
                   }
                 ]
               },
@@ -5784,6 +6588,18 @@ const CURRICULUM = [
                     },
                     solution: "services:\n  db:\n    image: postgres:16\n    volumes:\n      - pgdata:/var/lib/postgresql/data\nvolumes:\n  pgdata:",
                     solutionNote: "Volume separa dados do container: reiniciar não apaga nada."
+                  },
+                  {
+                    "id": "s6-l8-e3",
+                    "title": "Compose com volume",
+                    "type": "code",
+                    "statement": "Escreva um Compose com app e banco Postgres, com volume para os dados.",
+                    "hints": {
+                      "conceptual": "volumes: - pgdata:/var/lib/postgresql/data persiste os dados.",
+                      "structural": "services:\n  app:\n    build: .\n  db:\n    image: postgres:16\n    volumes: [\"pgdata:/var/lib/postgresql/data\"]\nvolumes:\n  pgdata:"
+                    },
+                    "solution": "services:\n  app:\n    build: .\n    ports: [\"3000:3000\"]\n  db:\n    image: postgres:16\n    volumes: [\"pgdata:/var/lib/postgresql/data\"]\nvolumes:\n  pgdata:",
+                    "solutionNote": "Volume nomeado persiste os dados do banco."
                   }
                 ]
               },
@@ -5926,6 +6742,18 @@ const CURRICULUM = [
                     },
                     solution: "// Checklist de review:\n// 1. Lógica correta? (array vazio -> undefined)\n// 2. Testes cobrem casos de borda?\n// 3. Nomes claros?\n// 4. Erros tratados?\n// Estilo fica com o linter.",
                     solutionNote: "Review bom prioriza correção sobre formatação."
+                  },
+                  {
+                    "id": "s6-l9-e3",
+                    "title": "O que olhar no review?",
+                    "type": "concept",
+                    "statement": "Liste 4 coisas que um bom code review deve verificar.",
+                    "hints": {
+                      "conceptual": "Lógica, testes, nomes, edge cases — não só estilo.",
+                      "structural": "Lógica, testes, nomes, edge cases."
+                    },
+                    "solution": "Lógica, testes, nomes, edge cases. Estilo é do linter.",
+                    "solutionNote": "Review é onde o conhecimento do time se multiplica."
                   }
                 ]
               },
@@ -6062,6 +6890,18 @@ const CURRICULUM = [
                     },
                     solution: "// Adicione testes unitários para as regras de negócio:\n// - calcularTotal com itens\n// - criarPedido com repositório falso\n// - casos de borda: array vazio, valor negativo",
                     solutionNote: "Teste é a prova de que o código funciona — sem ele, é só esperança."
+                  },
+                  {
+                    "id": "s6-l10-e3",
+                    "title": "Escopo do TCC",
+                    "type": "code",
+                    "statement": "Defina um escopo realista para um projeto final: 1 problema, resolvido de ponta a ponta.",
+                    "hints": {
+                      "conceptual": "Escopo pequeno e completo vale mais que escopo grande e incompleto.",
+                      "structural": "1 problema real, resolvido de ponta a ponta: código + testes + README + deploy."
+                    },
+                    "solution": "// escopo: 1 problema real, resolvido de ponta a ponta\n// entrega: código + testes + README + deploy funcionando",
+                    "solutionNote": "O TCC é a prova de que você constrói, não só estuda."
                   }
                 ]
               },
@@ -6114,6 +6954,18 @@ const CURRICULUM = [
                     },
                     solution: "// Revisão espaçada: 1 dia, 1 semana, 1 mês.\n// Use o caderno de anotações do app e revise os semestres anteriores.",
                     solutionNote: "Memória decai sem revisão. Espaçada, ela fixa."
+                  },
+                  {
+                    "id": "s6-l11-e3",
+                    "title": "Mapa dos 6 semestres",
+                    "type": "concept",
+                    "statement": "Liste os 6 semestres em ordem e o que cada um ensina.",
+                    "hints": {
+                      "conceptual": "Cada semestre é uma camada sobre a anterior.",
+                      "structural": "S1 fundamentos, S2 estruturas, S3 POO/testes, S4 backend, S5 distribuídos, S6 arquitetura."
+                    },
+                    "solution": "S1 fundamentos → S2 estruturas → S3 POO/testes → S4 backend → S5 distribuídos → S6 arquitetura.",
+                    "solutionNote": "Cada camada sustenta a próxima."
                   }
                 ]
               },
@@ -6166,6 +7018,18 @@ const CURRICULUM = [
                     },
                     solution: "// Semver: MAJOR.MINOR.PATCH\n// 1.0.1: correção de bug\n// 1.1.0: novo recurso compatível\n// 2.0.0: quebra de compatibilidade",
                     solutionNote: "Versão com significado facilita deploy e rollback."
+                  },
+                  {
+                    "id": "s6-l12-e3",
+                    "title": "Documente o legado",
+                    "type": "code",
+                    "statement": "Escreva o que um README de legado deve conter.",
+                    "hints": {
+                      "conceptual": "O que faz, como rodar, como testar, decisões importantes.",
+                      "structural": "# README: o que faz, como rodar, como testar\n# versionamento: commits pequenos e descritivos\n# testes: a rede de segurança de quem vem depois"
+                    },
+                    "solution": "# README: o que faz, como rodar, como testar\n# versionamento: commits pequenos e descritivos\n# testes: a rede de segurança de quem vem depois",
+                    "solutionNote": "Código legado é código que alguém vai ter que entender."
                   }
                 ]
               },
