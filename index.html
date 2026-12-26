@@ -373,6 +373,84 @@ const CURRICULUM = [
                     solutionNote: "Com ||, idade 15 + documento true já bastava. Com &&, as duas precisam valer."
                   }
                 ]
+              },
+              {
+                "id": "s1-l13",
+                "title": "Números: aritmética, formatação e precisão",
+                "duration": "16 min",
+                "objectives": [
+                  "Converter entre string e número sem surpresas",
+                  "Formatar números para exibição (moeda, decimais)",
+                  "Entender o erro de precisão de ponto flutuante"
+                ],
+                "theory": [
+                  {
+                    "h": "Conversão explícita evita o bug do \"105\"",
+                    "text": "Somar \"10\" + \"5\" dá \"105\" porque + concatena strings. Converta com Number(), parseInt() ou parseFloat() antes de operar. Number(\"10\") é 10; parseInt(\"10px\") é 10 (para no primeiro não-dígito); parseFloat(\"10.5\") é 10.5."
+                  },
+                  {
+                    "h": "Ponto flutuante não é exato",
+                    "text": "0.1 + 0.2 dá 0.30000000000000004, não 0.3. Binário não representa 0.1 exatamente. Para dinheiro, trabalhe em centavos (inteiros) ou use toFixed() só na exibição — nunca compare floats com ===."
+                  },
+                  {
+                    "h": "Formatar para o usuário",
+                    "text": "toFixed(2) arredonda para 2 casas. Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }) formata R$ 1.234,56 corretamente, com separador de milhar e vírgula decimal."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "const preco = Number(\"10.5\"); // 10.5\nconst total = preco * 2; // 21\nconst centavos = Math.round(preco * 100); // 1050 — dinheiro em inteiros\nconst fmt = new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" });\nconsole.log(fmt.format(total)); // R$ 21,00"
+                  }
+                ],
+                "pitfalls": [
+                  "Comparar floats com ===: 0.1 + 0.2 !== 0.3.",
+                  "Usar parseInt sem base: parseInt(\"08\") pode ser lido como octal em JS antigo — passe sempre a base 10.",
+                  "Guardar dinheiro em float: use centavos inteiros."
+                ],
+                "exercises": [
+                  {
+                    "id": "s1-l13-e1",
+                    "title": "Converta e some",
+                    "type": "code",
+                    "statement": "Dadas as strings \"10\" e \"5\", converta para número e some. Mostre o resultado e o tipo com typeof.",
+                    "hints": {
+                      "conceptual": "O problema é que + concatena strings. Converta antes de somar.",
+                      "structural": "const a = Number(\"10\"); const b = Number(\"5\"); console.log(a + b, typeof (a + b));"
+                    },
+                    "solution": "const a = Number(\"10\");\nconst b = Number(\"5\");\nconsole.log(a + b); // 15\nconsole.log(typeof (a + b)); // \"number\"",
+                    "solutionNote": "Converter antes de operar: + vira soma, não concatenação."
+                  },
+                  {
+                    "id": "s1-l13-e2",
+                    "title": "Debug: o total que explodiu",
+                    "type": "debug",
+                    "statement": "const total = \"10\" + \"5\"; // esperado 15, veio \"105\". Por que isso acontece e como corrigir?",
+                    "hints": {
+                      "conceptual": "O operador + tem dois papéis: soma números e concatena strings. Com strings, ele concatena.",
+                      "structural": "Converta as duas strings com Number() antes do +."
+                    },
+                    "solution": "const total = Number(\"10\") + Number(\"5\"); // 15",
+                    "solutionNote": "O tipo dos operandos decide o comportamento do +."
+                  },
+                  {
+                    "id": "s1-l13-e3",
+                    "title": "Formate como moeda",
+                    "type": "code",
+                    "statement": "Use Intl.NumberFormat para exibir 1234.5 como moeda brasileira (R$ 1.234,50).",
+                    "hints": {
+                      "conceptual": "Intl.NumberFormat entende locale e moeda. Passe \"pt-BR\" e style currency.",
+                      "structural": "new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(1234.5)"
+                    },
+                    "solution": "const fmt = new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" });\nconsole.log(fmt.format(1234.5)); // R$ 1.234,50",
+                    "solutionNote": "Formatação é apresentação: o valor interno continua 1234.5."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o preço que virou \"105\"",
+                  "text": "Um e-commerce somou o preço como string e o cliente pagou R$ 105,00 por dois itens de R$ 10 e R$ 5. A correção foi converter com Number() na entrada e guardar dinheiro em centavos inteiros. Tipo errado não dá erro — dá resultado errado e silencioso.",
+                  "code": "const preco = Number(input); // converte antes de somar\nconst centavos = Math.round(preco * 100); // dinheiro em inteiros"
+                }
               }
             ]
           },
@@ -535,6 +613,84 @@ const CURRICULUM = [
                     solutionNote: "Escopo de bloco: a variável nasce e morre dentro do {} onde foi declarada."
                   }
                 ]
+              },
+              {
+                "id": "s1-l14",
+                "title": "Funções avançadas: parâmetros padrão, rest e arrow functions",
+                "duration": "18 min",
+                "objectives": [
+                  "Usar parâmetros padrão para valores opcionais",
+                  "Coletar argumentos variáveis com rest (...args)",
+                  "Escrever arrow functions e saber quando preferir cada forma"
+                ],
+                "theory": [
+                  {
+                    "h": "Parâmetros padrão: valor quando falta",
+                    "text": "function saudacao(nome = \"visitante\") usa \"visitante\" quando nome não é passado. O padrão só vale para undefined — passar null ou \"\" não usa o padrão. É a forma limpa de tornar um parâmetro opcional."
+                  },
+                  {
+                    "h": "Rest: quantos argumentos quiser",
+                    "text": "function somar(...numeros) coleta todos os argumentos num array. É o opcional do outro lado: em vez de um valor fixo, você recebe uma lista de qualquer tamanho."
+                  },
+                  {
+                    "h": "Arrow functions: quando usar",
+                    "text": "Arrow functions são mais curtas e não têm seu próprio `this`. Use para callbacks e funções pequenas. Para métodos de objeto ou construtores, function tradicional continua melhor."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "function saudacao(nome = \"visitante\") {\n  return `Olá, ${nome}!`;\n}\nfunction somar(...numeros) {\n  return numeros.reduce((acc, n) => acc + n, 0);\n}\nconsole.log(saudacao()); // Olá, visitante!\nconsole.log(somar(1, 2, 3, 4)); // 10"
+                  }
+                ],
+                "pitfalls": [
+                  "Passar null esperando o padrão: null não é undefined, o padrão não vale.",
+                  "Usar rest no meio dos parâmetros: rest deve ser o último.",
+                  "Arrow function como construtor: arrow não pode ser usada com new."
+                ],
+                "exercises": [
+                  {
+                    "id": "s1-l14-e1",
+                    "title": "Parâmetro padrão",
+                    "type": "code",
+                    "statement": "Crie uma função `desconto(preco, percentual = 10)` que retorna o preço com desconto. Teste sem passar o percentual.",
+                    "hints": {
+                      "conceptual": "O valor padrão vale quando o argumento é undefined.",
+                      "structural": "function desconto(preco, percentual = 10) { return preco * (1 - percentual / 100); }"
+                    },
+                    "solution": "function desconto(preco, percentual = 10) {\n  return preco * (1 - percentual / 100);\n}\nconsole.log(desconto(100)); // 90\nconsole.log(desconto(100, 20)); // 80",
+                    "solutionNote": "Sem o segundo argumento, o padrão 10% entra automaticamente."
+                  },
+                  {
+                    "id": "s1-l14-e2",
+                    "title": "Rest: some quantos quiser",
+                    "type": "code",
+                    "statement": "Crie `media(...notas)` que retorna a média de qualquer quantidade de notas.",
+                    "hints": {
+                      "conceptual": "Rest coleta todos os argumentos num array. Depois é só somar e dividir pelo tamanho.",
+                      "structural": "function media(...notas) { return notas.reduce((acc, n) => acc + n, 0) / notas.length; }"
+                    },
+                    "solution": "function media(...notas) {\n  if (!notas.length) return 0;\n  return notas.reduce((acc, n) => acc + n, 0) / notas.length;\n}\nconsole.log(media(8, 9, 10)); // 9",
+                    "solutionNote": "Rest + reduce: funciona com 1, 3 ou 100 notas."
+                  },
+                  {
+                    "id": "s1-l14-e3",
+                    "title": "Debug: o padrão que não pegou",
+                    "type": "debug",
+                    "statement": "function f(x = 5) { return x; } f(null) retorna 5? Por quê?",
+                    "hints": {
+                      "conceptual": "O padrão só vale para undefined. null é um valor explícito.",
+                      "structural": "f(null) retorna null; f() retorna 5; f(undefined) retorna 5."
+                    },
+                    "solution": "function f(x = 5) { return x; }\nconsole.log(f()); // 5\nconsole.log(f(undefined)); // 5\nconsole.log(f(null)); // null — null não é undefined",
+                    "solutionNote": "Padrão = undefined. Se quiser tratar null também, use x ?? 5."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: a função que aceitava qualquer quantidade",
+                  "text": "Um relatório somava valores de 2 a 20 itens por vez. Com `...valores`, a função aceitou qualquer quantidade sem mudar a assinatura. Parâmetros padrão e rest transformam funções rígidas em funções que crescem com o problema — sem reescrever a chamada.",
+                  "code": "function somar(...valores) {\n  return valores.reduce((acc, v) => acc + v, 0);\n}\nsomar(1, 2); // 3\nsomar(1, 2, 3, 4, 5); // 15"
+                }
               }
             ]
           }
@@ -703,6 +859,84 @@ const CURRICULUM = [
                     solutionNote: "Sem return, a função executa e descarta o resultado. undefined é o sinal clássico de return esquecido."
                   }
                 ]
+              },
+              {
+                "id": "s1-l15",
+                "title": "Datas e horários: Date e Intl",
+                "duration": "16 min",
+                "objectives": [
+                  "Criar e ler datas com Date sem confusão de fuso",
+                  "Formatar datas para o usuário com Intl.DateTimeFormat",
+                  "Calcular diferenças de tempo de forma segura"
+                ],
+                "theory": [
+                  {
+                    "h": "Date é um timestamp, não um calendário",
+                    "text": "Internamente, Date guarda milissegundos desde 1970. new Date() é agora; new Date(\"2026-01-01\") interpreta como UTC. Comparar datas com === quase nunca funciona — compare com getTime() ou com operadores."
+                  },
+                  {
+                    "h": "Fuso horário: o bug silencioso",
+                    "text": "new Date(\"2026-01-01\") é meia-noite UTC, que pode ser 21h do dia anterior no Brasil. Para datas sem hora (aniversário, vencimento), guarde como string \"AAAA-MM-DD\" e formate sem converter para Date."
+                  },
+                  {
+                    "h": "Formatar com Intl",
+                    "text": "Intl.DateTimeFormat(\"pt-BR\", { dateStyle: \"full\" }) exibe \"sexta-feira, 25 de dezembro de 2026\" sem você montar a string à mão. É a forma correta de formatar datas para o usuário."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "const agora = new Date();\nconst fmt = new Intl.DateTimeFormat(\"pt-BR\", { dateStyle: \"full\" });\nconsole.log(fmt.format(agora)); // sexta-feira, 25 de dezembro de 2026\nconst vencimento = new Date(\"2026-12-31T23:59:59\");\nconsole.log(vencimento.getTime() > agora.getTime()); // ainda válido?"
+                  }
+                ],
+                "pitfalls": [
+                  "new Date(\"2026-01-01\") é UTC: pode virar o dia anterior no fuso local.",
+                  "Comparar datas com ===: dois objetos Date nunca são o mesmo objeto.",
+                  "Usar getHours() esperando UTC: getHours() é local; use getUTCHours() se precisar de UTC."
+                ],
+                "exercises": [
+                  {
+                    "id": "s1-l15-e1",
+                    "title": "Formate a data",
+                    "type": "code",
+                    "statement": "Use Intl.DateTimeFormat para exibir a data atual em português, com dia, mês e ano.",
+                    "hints": {
+                      "conceptual": "Intl.DateTimeFormat com locale \"pt-BR\" e dateStyle \"full\" faz o trabalho.",
+                      "structural": "new Intl.DateTimeFormat(\"pt-BR\", { dateStyle: \"full\" }).format(new Date())"
+                    },
+                    "solution": "const fmt = new Intl.DateTimeFormat(\"pt-BR\", { dateStyle: \"full\" });\nconsole.log(fmt.format(new Date()));",
+                    "solutionNote": "Formatação é apresentação: o Date interno continua em milissegundos."
+                  },
+                  {
+                    "id": "s1-l15-e2",
+                    "title": "Debug: o dia que sumiu",
+                    "type": "debug",
+                    "statement": "new Date(\"2026-01-01\") exibiu 31 de dezembro de 2025 no Brasil. Por quê?",
+                    "hints": {
+                      "conceptual": "A string sem fuso é interpretada como UTC. Meia-noite UTC é 21h do dia anterior em Brasília (UTC-3).",
+                      "structural": "Use new Date(2026, 0, 1) (mês 0-indexado) para data local, ou guarde como string."
+                    },
+                    "solution": "const d = new Date(2026, 0, 1); // 1º de janeiro, fuso local\nconsole.log(d.getDate()); // 1",
+                    "solutionNote": "Datas sem hora: prefira o construtor numérico ou string \"AAAA-MM-DD\"."
+                  },
+                  {
+                    "id": "s1-l15-e3",
+                    "title": "Verifique se expirou",
+                    "type": "code",
+                    "statement": "Crie uma função `expirou(dataLimite)` que retorna true se a data limite já passou.",
+                    "hints": {
+                      "conceptual": "Compare getTime() da data limite com a de agora.",
+                      "structural": "function expirou(dataLimite) { return dataLimite.getTime() < Date.now(); }"
+                    },
+                    "solution": "function expirou(dataLimite) {\n  return dataLimite.getTime() < Date.now();\n}\nconsole.log(expirou(new Date(\"2020-01-01\"))); // true",
+                    "solutionNote": "getTime() devolve milissegundos: comparável com < e >."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o cupom que expirou no dia errado",
+                  "text": "Um cupom valia até 31 de dezembro, mas expirou em 30 de dezembro no Brasil: a data sem fuso foi lida como UTC e virou o dia anterior. A correção foi guardar a data como string \"2026-12-31\" e comparar sem converter. Datas sem hora não são instantes — são rótulos de calendário.",
+                  "code": "// data sem hora: guarde como string e compare como string\nconst validoAte = \"2026-12-31\";\nconst hoje = new Date().toISOString().slice(0, 10); // \"2026-12-25\"\nconsole.log(hoje <= validoAte); // true"
+                }
               }
             ]
           }
@@ -871,6 +1105,84 @@ const CURRICULUM = [
                     solutionNote: "Boa nomenclatura é documentação viva. Se você precisa de um comentário para explicar o nome, o nome está ruim."
                   }
                 ]
+              },
+              {
+                "id": "s1-l16",
+                "title": "Comandos essenciais: arquivos, pastas e permissões",
+                "duration": "16 min",
+                "objectives": [
+                  "Criar, mover, copiar e remover arquivos e pastas",
+                  "Listar e inspecionar o conteúdo de diretórios",
+                  "Entender permissões básicas (rwx) e quando elas importam"
+                ],
+                "theory": [
+                  {
+                    "h": "Arquivos e pastas",
+                    "text": "mkdir cria pasta, touch cria arquivo vazio, cp copia, mv move (ou renomeia), rm remove. rm -r apaga pastas recursivamente — sem confirmação. Antes de rm -r, confira o caminho com pwd e ls."
+                  },
+                  {
+                    "h": "Inspecionar conteúdo",
+                    "text": "cat mostra o arquivo, head/tail mostram o começo/fim, grep procura texto dentro de arquivos. grep -r \"TODO\" . acha todos os TODOs do projeto em segundos."
+                  },
+                  {
+                    "h": "Permissões rwx",
+                    "text": "Cada arquivo tem permissão para dono, grupo e outros: r (ler), w (escrever), x (executar). chmod 755 torna um script executável por todos. Sem x, o script não roda — mesmo existindo."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "bash",
+                    "code": "mkdir -p projeto/src\ntouch projeto/src/index.js\ncp projeto/src/index.js projeto/src/index.bak\nls -la projeto/src/        # lista com detalhes\ngrep -rn \"TODO\" projeto/     # procura TODOs\nchmod +x script.sh           # torna executável"
+                  }
+                ],
+                "pitfalls": [
+                  "rm -r sem conferir o caminho: apaga a pasta errada sem confirmação.",
+                  "chmod 777 em tudo: funciona, mas é permissivo demais para produção.",
+                  "Esquecer o +x: o script existe, mas não executa."
+                ],
+                "exercises": [
+                  {
+                    "id": "s1-l16-e1",
+                    "title": "Crie a estrutura",
+                    "type": "code",
+                    "statement": "Escreva os comandos para criar a pasta `projeto/src`, criar o arquivo `index.js` dentro dela e listar o conteúdo de `projeto/`.",
+                    "hints": {
+                      "conceptual": "mkdir -p cria pastas aninhadas; touch cria arquivo vazio; ls lista.",
+                      "structural": "mkdir -p projeto/src && touch projeto/src/index.js && ls projeto/"
+                    },
+                    "solution": "mkdir -p projeto/src\ntouch projeto/src/index.js\nls projeto/",
+                    "solutionNote": "mkdir -p não falha se a pasta já existir."
+                  },
+                  {
+                    "id": "s1-l16-e2",
+                    "title": "Debug: o script não executa",
+                    "type": "debug",
+                    "statement": "Você criou `deploy.sh` mas `./deploy.sh` dá \"Permission denied\". Qual comando resolve?",
+                    "hints": {
+                      "conceptual": "O arquivo existe, mas falta a permissão de execução (x).",
+                      "structural": "chmod +x deploy.sh"
+                    },
+                    "solution": "chmod +x deploy.sh\n./deploy.sh",
+                    "solutionNote": "Sem x, o shell não sabe que o arquivo é um programa."
+                  },
+                  {
+                    "id": "s1-l16-e3",
+                    "title": "Procure um texto",
+                    "type": "code",
+                    "statement": "Escreva o comando para procurar todas as ocorrências de \"TODO\" em todos os arquivos do projeto, mostrando o arquivo e a linha.",
+                    "hints": {
+                      "conceptual": "grep -r procura recursivamente; -n mostra o número da linha.",
+                      "structural": "grep -rn \"TODO\" ."
+                    },
+                    "solution": "grep -rn \"TODO\" .",
+                    "solutionNote": "-r recursivo, -n com número da linha."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o rm -r que apagou o projeto",
+                  "text": "Um dev digitou `rm -r *` na pasta errada e apagou o projeto inteiro — sem lixeira, sem confirmação. A lição: `pwd` e `ls` antes de qualquer comando destrutivo, e Git como rede de segurança. Com commits, apagar é só um `git checkout`.",
+                  "code": "pwd   # onde estou?\nls    # o que tem aqui?\nrm -r pasta  # só depois de confirmar"
+                }
               }
             ]
           }
@@ -1233,6 +1545,84 @@ const CURRICULUM = [
                     solutionNote: "Map não tem propriedades herdadas — a chave 'toString' começa limpa."
                   }
                 ]
+              },
+              {
+                "id": "s2-l13",
+                "title": "Filas de prioridade: heap e o problema do atendimento",
+                "duration": "18 min",
+                "objectives": [
+                  "Entender quando a ordem de chegada não é a ordem de atendimento",
+                  "Usar um heap (fila de prioridade) para extrair o maior/menor em O(log n)",
+                  "Distinguir fila comum de fila de prioridade"
+                ],
+                "theory": [
+                  {
+                    "h": "Nem tudo é FIFO",
+                    "text": "Uma fila de banco atende por ordem de chegada — mas uma fila de tarefas de sistema atende a mais urgente primeiro. Quando a prioridade importa, a fila comum perde: o item urgente espera atrás de 100 itens triviais."
+                  },
+                  {
+                    "h": "Heap: árvore que sempre tem o extremo na raiz",
+                    "text": "Um heap (min-heap) é uma árvore onde o pai é sempre menor que os filhos. Extrair o menor é O(log n): remove a raiz e reordena. Inserir também é O(log n). É a estrutura por trás de filas de prioridade, schedulers e Dijkstra."
+                  },
+                  {
+                    "h": "Quando usar",
+                    "text": "Use fila de prioridade quando a ordem depende de um critério (urgência, preço, distância) e não da chegada. Se a ordem é só chegada, a fila comum é mais simples e suficiente."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "// Min-heap simples: o menor sempre na raiz\nclass MinHeap {\n  constructor() { this.a = []; }\n  push(v) { this.a.push(v); this._subir(this.a.length - 1); }\n  pop() { const top = this.a[0]; const last = this.a.pop(); if (this.a.length) { this.a[0] = last; this._descer(0); } return top; }\n  _subir(i) { while (i > 0) { const p = Math.floor((i - 1) / 2); if (this.a[i] < this.a[p]) { [this.a[i], this.a[p]] = [this.a[p], this.a[i]]; i = p; } else break; } }\n  _descer(i) { while (true) { const l = 2 * i + 1, r = 2 * i + 2; let s = i; if (l < this.a.length && this.a[l] < this.a[s]) s = l; if (r < this.a.length && this.a[r] < this.a[s]) s = r; if (s === i) break; [this.a[i], this.a[s]] = [this.a[s], this.a[i]]; i = s; } }\n}"
+                  }
+                ],
+                "pitfalls": [
+                  "Usar array com sort() a cada inserção: O(n log n) por operação, quando heap é O(log n).",
+                  "Confundir min-heap com max-heap: a raiz é o menor (min) ou o maior (max) — escolha antes de codar.",
+                  "Heap não é ordenado: só a raiz é garantida; percorrer o array não dá ordem."
+                ],
+                "exercises": [
+                  {
+                    "id": "s2-l13-e1",
+                    "title": "Prioridade na fila",
+                    "type": "concept",
+                    "statement": "Uma fila de atendimento tem clientes normais e urgentes. Qual estrutura serve melhor e por quê?",
+                    "hints": {
+                      "conceptual": "A ordem depende da urgência, não da chegada. Fila comum (FIFO) não prioriza.",
+                      "structural": "Min-heap com prioridade: urgentes (prioridade menor) saem primeiro."
+                    },
+                    "solution": "Fila de prioridade (min-heap): cada item tem uma prioridade; o menor valor sai primeiro. Inserir e extrair custam O(log n).",
+                    "solutionNote": "Quando a ordem é por critério, não por chegada, heap vence a fila comum."
+                  },
+                  {
+                    "id": "s2-l13-e2",
+                    "title": "Debug: o heap que não subia",
+                    "type": "debug",
+                    "statement": "Um heap inseriu 5, 3, 8 e a raiz ficou 5 em vez de 3. Qual passo do algoritmo foi esquecido?",
+                    "hints": {
+                      "conceptual": "Após inserir no fim, o elemento precisa subir até a posição correta.",
+                      "structural": "Faltou chamar _subir() após o push."
+                    },
+                    "solution": "push(v) { this.a.push(v); this._subir(this.a.length - 1); } // sem _subir, a raiz não é o menor",
+                    "solutionNote": "Inserir no fim e subir: sem o subir, o heap não é heap."
+                  },
+                  {
+                    "id": "s2-l13-e3",
+                    "title": "Extraia o menor",
+                    "type": "code",
+                    "statement": "Dado um array [5, 3, 8, 1, 9], use um heap para extrair os 3 menores em ordem.",
+                    "hints": {
+                      "conceptual": "Insira tudo no heap e faça pop 3 vezes — cada pop devolve o menor.",
+                      "structural": "const h = new MinHeap(); [5,3,8,1,9].forEach(v => h.push(v)); h.pop(); h.pop(); h.pop();"
+                    },
+                    "solution": "const h = new MinHeap();\n[5, 3, 8, 1, 9].forEach(v => h.push(v));\nconsole.log(h.pop(), h.pop(), h.pop()); // 1 3 5",
+                    "solutionNote": "Pop repetido devolve os menores em ordem crescente."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o scheduler que atendia o urgente primeiro",
+                  "text": "Um sistema de tarefas processava por ordem de chegada: um relatório de 10 minutos atrasava 100 tarefas de 1 segundo. Com heap de prioridade, as tarefas urgentes saíam primeiro e o sistema respondeu em segundos. A ordem certa não é a de chegada — é a de importância.",
+                  "code": "const fila = new MinHeap();\nfila.push({ prioridade: 1, tarefa: \"urgente\" });\nfila.push({ prioridade: 5, tarefa: \"relatório\" });\nconsole.log(fila.pop()); // urgente sai primeiro"
+                }
               }
             ]
           }
@@ -1349,6 +1739,84 @@ const CURRICULUM = [
                     solutionNote: "O conjunto de visitados é o que transforma um grafo cíclico em travessia finita."
                   }
                 ]
+              },
+              {
+                "id": "s2-l14",
+                "title": "Árvores balanceadas: AVL e o custo do desbalanceamento",
+                "duration": "18 min",
+                "objectives": [
+                  "Entender por que uma BST pode degenerar em lista",
+                  "Explicar rotações de AVL e o fator de balanceamento",
+                  "Escolher entre BST simples, AVL e Map conforme o caso"
+                ],
+                "theory": [
+                  {
+                    "h": "BST pode virar lista",
+                    "text": "Inserir valores já ordenados numa BST simples cria uma cadeia: cada nó tem só um filho. A busca vira O(n) — pior que uma lista. A árvore degenerou porque não há balanceamento."
+                  },
+                  {
+                    "h": "AVL: rotações mantêm o equilíbrio",
+                    "text": "AVL calcula o fator de balanceamento (altura esquerda - direita). Se passar de 1, rotaciona: rotação simples (LL/RR) ou dupla (LR/RL). O custo de inserção sobe para O(log n) com rotações, mas a busca fica sempre O(log n)."
+                  },
+                  {
+                    "h": "Na prática",
+                    "text": "Em JavaScript, Map já é balanceado internamente (hash). AVL importa quando você precisa de ordem (percorrer em ordem) com busca rápida — como em um dicionário ordenado."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "// fator de balanceamento: altura(esq) - altura(dir)\n// |fator| > 1 => rotacionar para reequilibrar\nfunction fator(no) {\n  if (!no) return 0;\n  return altura(no.esquerda) - altura(no.direita);\n}\n// fator 2 => rotação simples à direita; fator -2 => à esquerda"
+                  }
+                ],
+                "pitfalls": [
+                  "Inserir em ordem sem balancear: a BST vira lista e a busca vira O(n).",
+                  "Rotacionar sem atualizar os ponteiros dos filhos: a árvore perde nós.",
+                  "Usar AVL quando Map bastaria: complexidade sem benefício."
+                ],
+                "exercises": [
+                  {
+                    "id": "s2-l14-e1",
+                    "title": "O que é fator de balanceamento?",
+                    "type": "concept",
+                    "statement": "Defina fator de balanceamento e diga quando uma árvore AVL precisa rotacionar.",
+                    "hints": {
+                      "conceptual": "É a diferença de altura entre subárvores esquerda e direita.",
+                      "structural": "Quando |fator| > 1, a árvore está desbalanceada e precisa de rotação."
+                    },
+                    "solution": "Fator = altura(esquerda) - altura(direita). Se |fator| > 1, rotaciona: simples (LL/RR) ou dupla (LR/RL).",
+                    "solutionNote": "O fator mede o desequilíbrio; a rotação o corrige."
+                  },
+                  {
+                    "id": "s2-l14-e2",
+                    "title": "Debug: a árvore que virou lista",
+                    "type": "debug",
+                    "statement": "Inseriu 1, 2, 3, 4, 5 numa BST simples e a busca ficou O(n). Por quê?",
+                    "hints": {
+                      "conceptual": "Cada inserção foi maior que a anterior: cada nó só ganhou filho à direita.",
+                      "structural": "A árvore degenerou em lista ligada — sem balanceamento, não há garantia de log n."
+                    },
+                    "solution": "Inserir em ordem numa BST sem balanceamento cria uma cadeia. Use AVL (ou Map) para manter O(log n).",
+                    "solutionNote": "A ordem de inserção decide a forma da árvore."
+                  },
+                  {
+                    "id": "s2-l14-e3",
+                    "title": "Calcule o fator",
+                    "type": "code",
+                    "statement": "Escreva `fator(no)` que retorna a diferença de altura entre as subárvores esquerda e direita (0 se nó nulo).",
+                    "hints": {
+                      "conceptual": "Altura de nó nulo é 0; de folha é 1.",
+                      "structural": "function altura(no) { return no ? 1 + Math.max(altura(no.esquerda), altura(no.direita)) : 0; }"
+                    },
+                    "solution": "function altura(no) { return no ? 1 + Math.max(altura(no.esquerda), altura(no.direita)) : 0; }\nfunction fator(no) { return no ? altura(no.esquerda) - altura(no.direita) : 0; }",
+                    "solutionNote": "Fator fora de [-1, 1] indica desequilíbrio."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o índice que degenerou",
+                  "text": "Um índice de busca inseria chaves em ordem crescente e a busca ficou O(n) — pior que varrer o array. A troca por árvore balanceada fez a busca voltar a O(log n). A lição: estrutura boa depende da ordem de inserção; balanceamento é o seguro contra o pior caso.",
+                  "code": "// BST simples com inserções ordenadas: degenera em lista (O(n))\n// AVL: rotações mantêm O(log n) sempre"
+                }
               }
             ]
           },
@@ -1523,6 +1991,84 @@ const CURRICULUM = [
                     solutionNote: "Sem o concat final, os elementos restantes de uma metade são descartados."
                   }
                 ]
+              },
+              {
+                "id": "s2-l15",
+                "title": "Quick Sort e Heap Sort: os algoritmos que vencem",
+                "duration": "20 min",
+                "objectives": [
+                  "Explicar o particionamento do Quick Sort e seu pior caso",
+                  "Usar Heap Sort como alternativa estável de O(n log n)",
+                  "Escolher o algoritmo certo para o tamanho e o dado"
+                ],
+                "theory": [
+                  {
+                    "h": "Quick Sort: dividir e conquistar",
+                    "text": "Escolhe um pivô, particiona o array em menores e maiores, e ordena cada metade recursivamente. Na média é O(n log n) e rápido na prática. O pior caso (pivô sempre o menor) é O(n²) — escolha o pivô aleatório ou a mediana para evitar."
+                  },
+                  {
+                    "h": "Heap Sort: construir o heap, extrair o maior",
+                    "text": "Constrói um max-heap em O(n), extrai o maior (raiz) e coloca no fim, repetindo. Sempre O(n log n), sem pior caso ruim. Usa menos memória que o merge sort (in-place)."
+                  },
+                  {
+                    "h": "Na prática",
+                    "text": "Em JavaScript, arr.sort() já usa um algoritmo otimizado (TimSort no V8). Aprenda quick/heap para entender o custo — e para quando precisar implementar do zero."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "function quickSort(a, lo = 0, hi = a.length - 1) {\n  if (lo >= hi) return a;\n  const p = particionar(a, lo, hi);\n  quickSort(a, lo, p - 1);\n  quickSort(a, p + 1, hi);\n  return a;\n}\n// particionar: escolhe pivô, move menores para a esquerda, maiores para a direita"
+                  }
+                ],
+                "pitfalls": [
+                  "Pivô sempre o primeiro elemento com dados ordenados: pior caso O(n²).",
+                  "Heap sort sem construir o heap primeiro: extrair sem heap não ordena.",
+                  "Esquecer o caso base da recursão: lo >= hi retorna."
+                ],
+                "exercises": [
+                  {
+                    "id": "s2-l15-e1",
+                    "title": "Qual é o pior caso do Quick Sort?",
+                    "type": "concept",
+                    "statement": "Quando o Quick Sort vira O(n²)? Como evitar?",
+                    "hints": {
+                      "conceptual": "Quando o pivô divide mal: sempre o menor ou o maior.",
+                      "structural": "Escolha o pivô aleatório ou a mediana de três."
+                    },
+                    "solution": "Pior caso: pivô sempre extremo (dados ordenados). Evite com pivô aleatório ou mediana.",
+                    "solutionNote": "A qualidade do pivô decide o custo médio."
+                  },
+                  {
+                    "id": "s2-l15-e2",
+                    "title": "Debug: o particionamento errado",
+                    "type": "debug",
+                    "statement": "Um quick sort colocou o pivô no lugar errado e o array ficou desordenado. O que verificar no particionamento?",
+                    "hints": {
+                      "conceptual": "Após particionar, todos os elementos à esquerda do pivô devem ser menores e os da direita, maiores.",
+                      "structural": "Verifique o loop de varredura e a troca do pivô para o meio."
+                    },
+                    "solution": "Após particionar, pivô no índice p: a[0..p-1] < pivô e a[p+1..] > pivô. Se não, o particionamento trocou errado.",
+                    "solutionNote": "Particionar é o coração do quick sort."
+                  },
+                  {
+                    "id": "s2-l15-e3",
+                    "title": "Ordene com quick sort",
+                    "type": "code",
+                    "statement": "Implemente `quickSort(arr)` que ordena um array de números (in-place).",
+                    "hints": {
+                      "conceptual": "Escolha um pivô, particione, ordene as metades recursivamente.",
+                      "structural": "function quickSort(a, lo, hi) { if (lo >= hi) return; const p = particionar(a, lo, hi); quickSort(a, lo, p-1); quickSort(a, p+1, hi); }"
+                    },
+                    "solution": "function particionar(a, lo, hi) {\n  const pivô = a[hi]; let i = lo;\n  for (let j = lo; j < hi; j++) if (a[j] < pivô) [a[i++], a[j]] = [a[j], a[i]];\n  [a[i], a[hi]] = [a[hi], a[i]];\n  return i;\n}\nfunction quickSort(a, lo = 0, hi = a.length - 1) {\n  if (lo >= hi) return a;\n  const p = particionar(a, lo, hi);\n  quickSort(a, lo, p - 1); quickSort(a, p + 1, hi);\n  return a;\n}",
+                    "solutionNote": "Particionar + recursão nas metades = ordenação."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o relatório de 1 milhão de linhas",
+                  "text": "Um relatório ordenava 1 milhão de linhas com bubble sort: 500 bilhões de comparações. Quick sort fez a mesma ordenação em ~20 milhões de comparações — 25 mil vezes mais rápido. Escolher o algoritmo certo importa mais que micro-otimizar o código errado.",
+                  "code": "// bubble sort: O(n²) — 1 milhão de itens = ~500 bi de comparações\n// quick sort: O(n log n) — 1 milhão de itens = ~20 mi de comparações"
+                }
               }
             ]
           },
@@ -1581,6 +2127,84 @@ const CURRICULUM = [
                     solutionNote: "Soma menor que o alvo: preciso de valores maiores -> avança lo. Soma maior: preciso de menores -> recua hi."
                   }
                 ]
+              },
+              {
+                "id": "s2-l16",
+                "title": "Grafos ponderados: Dijkstra e o caminho mais curto",
+                "duration": "20 min",
+                "objectives": [
+                  "Distinguir grafos não ponderados (BFS) de ponderados (Dijkstra)",
+                  "Aplicar Dijkstra com fila de prioridade",
+                  "Entender por que Dijkstra não funciona com pesos negativos"
+                ],
+                "theory": [
+                  {
+                    "h": "BFS vs Dijkstra",
+                    "text": "BFS assume que cada aresta custa 1. Quando as arestas têm pesos (distância, tempo, custo), BFS falha: o caminho mais curto em passos pode não ser o mais barato. Dijkstra usa uma fila de prioridade para sempre expandir o nó mais próximo não visitado."
+                  },
+                  {
+                    "h": "Como Dijkstra funciona",
+                    "text": "Começa no vértice inicial com distância 0 e todos os outros com infinito. Repete: tira o vértice de menor distância da fila, relaxa as arestas (atualiza distâncias dos vizinhos) e marca como visitado. Cada relaxamento só melhora a distância."
+                  },
+                  {
+                    "h": "Limitação: pesos negativos",
+                    "text": "Dijkstra assume pesos não negativos. Com peso negativo, um vértice já visitado pode receber uma distância menor depois — e o algoritmo não volta. Para pesos negativos, use Bellman-Ford."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "function dijkstra(grafo, inicio) {\n  const dist = {}; for (const v in grafo) dist[v] = Infinity;\n  dist[inicio] = 0;\n  const fila = [[0, inicio]]; // [distancia, vertice]\n  while (fila.length) {\n    fila.sort((a, b) => a[0] - b[0]);\n    const [d, v] = fila.shift();\n    if (d > dist[v]) continue;\n    for (const [viz, peso] of grafo[v]) {\n      if (dist[v] + peso < dist[viz]) { dist[viz] = dist[v] + peso; fila.push([dist[viz], viz]); }\n    }\n  }\n  return dist;\n}"
+                  }
+                ],
+                "pitfalls": [
+                  "Usar BFS em grafo ponderado: o caminho mais curto em passos não é o mais barato.",
+                  "Esquecer de pular vértices já visitados com distância maior: o algoritmo revisita à toa.",
+                  "Dijkstra com peso negativo: o resultado pode estar errado sem aviso."
+                ],
+                "exercises": [
+                  {
+                    "id": "s2-l16-e1",
+                    "title": "BFS ou Dijkstra?",
+                    "type": "concept",
+                    "statement": "Um mapa tem estradas com distâncias diferentes. Qual algoritmo usar e por quê?",
+                    "hints": {
+                      "conceptual": "BFS assume custo 1 por aresta. Com pesos diferentes, o caminho mais curto em passos não é o mais barato.",
+                      "structural": "Dijkstra: fila de prioridade por distância acumulada."
+                    },
+                    "solution": "Dijkstra — porque as arestas têm pesos (distâncias). BFS só serve quando todo passo custa o mesmo.",
+                    "solutionNote": "Peso diferente de 1 => Dijkstra."
+                  },
+                  {
+                    "id": "s2-l16-e2",
+                    "title": "Debug: o relaxamento errado",
+                    "type": "debug",
+                    "statement": "Um Dijkstra atualizou a distância de um vizinho mesmo quando a nova distância era maior. O que faltou?",
+                    "hints": {
+                      "conceptual": "Relaxar só melhora a distância: atualize apenas se a nova for menor.",
+                      "structural": "if (dist[v] + peso < dist[viz]) { dist[viz] = dist[v] + peso; }"
+                    },
+                    "solution": "if (dist[v] + peso < dist[viz]) { dist[viz] = dist[v] + peso; fila.push([dist[viz], viz]); }",
+                    "solutionNote": "Relaxamento é \"só se melhorar\"."
+                  },
+                  {
+                    "id": "s2-l16-e3",
+                    "title": "Distância do início",
+                    "type": "code",
+                    "statement": "Dado um grafo ponderado simples, calcule a distância do vértice \"A\" para todos os outros com Dijkstra.",
+                    "hints": {
+                      "conceptual": "Comece com dist[A] = 0 e os demais em infinito; expanda sempre o menor.",
+                      "structural": "Use a estrutura da aula: fila de [distancia, vertice] ordenada."
+                    },
+                    "solution": "const grafo = { A: [[\"B\", 1], [\"C\", 4]], B: [[\"C\", 2]], C: [] };\n// dijkstra(grafo, \"A\") => { A: 0, B: 1, C: 3 } (A->B->C é mais barato que A->C direto)",
+                    "solutionNote": "O caminho mais barato nem sempre é o direto."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o GPS que escolhe o caminho mais barato",
+                  "text": "Um GPS não escolhe o caminho com menos curvas — escolhe o mais rápido. Cada estrada tem um peso (tempo estimado) e Dijkstra encontra a rota de menor tempo total. É o mesmo algoritmo que roteia pacotes na internet e calcula o caminho mais barato entre cidades.",
+                  "code": "// Dijkstra: sempre expandir o vértice de menor distância acumulada\n// BFS seria errado: uma estrada de 10 min não custa o mesmo que uma de 1 min"
+                }
               }
             ]
           }
@@ -1729,6 +2353,84 @@ const CURRICULUM = [
                     solutionNote: "Com #saldo, ninguém faz conta.saldo = -10 por acidente."
                   }
                 ]
+              },
+              {
+                "id": "s3-l13",
+                "title": "Herança e polimorfismo na prática",
+                "duration": "18 min",
+                "objectives": [
+                  "Usar super() e sobrescrever métodos com segurança",
+                  "Aplicar polimorfismo para tratar tipos diferentes com a mesma interface",
+                  "Reconhecer quando herança vira problema e composição resolve"
+                ],
+                "theory": [
+                  {
+                    "h": "Herança: reutilizar com super()",
+                    "text": "class Cachorro extends Animal herda métodos e pode sobrescrever. super() chama o construtor/método da classe pai. Herança expressa \"é um\": Cachorro é um Animal. Se a relação não for \"é um\", herança provavelmente está errada."
+                  },
+                  {
+                    "h": "Polimorfismo: mesmo método, comportamento diferente",
+                    "text": "Um array de Animais pode chamar .falar() em todos — cada subclasse responde de um jeito. O chamador não precisa saber o tipo exato: só que todos têm falar(). É a base de interfaces e de código que aceita novos tipos sem mudar."
+                  },
+                  {
+                    "h": "Quando herança vira problema",
+                    "text": "Hierarquias profundas (Animal → Mamífero → Cachorro → ViraLata) quebram com uma mudança no pai. Se a relação for \"tem um\" (um cachorro tem patas), composição é mais flexível que herança."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "class Animal {\n  constructor(nome) { this.nome = nome; }\n  falar() { return \"...\"; }\n}\nclass Cachorro extends Animal {\n  falar() { return \"Au au!\"; }\n}\nclass Gato extends Animal {\n  falar() { return \"Miau!\"; }\n}\nconst animais = [new Cachorro(\"Rex\"), new Gato(\"Mimi\")];\nanimais.forEach(a => console.log(a.falar())); // Au au! / Miau!"
+                  }
+                ],
+                "pitfalls": [
+                  "Esquecer super() no construtor: this não inicializado.",
+                  "Sobrescrever sem chamar super.falar(): perde o comportamento base.",
+                  "Herança para reutilizar código: prefira composição quando a relação não for \"é um\"."
+                ],
+                "exercises": [
+                  {
+                    "id": "s3-l13-e1",
+                    "title": "Polimorfismo na prática",
+                    "type": "code",
+                    "statement": "Crie classes Cachorro e Gato estendendo Animal, com falar() diferente. Percorra um array de ambos chamando falar().",
+                    "hints": {
+                      "conceptual": "O chamador só precisa de falar(); cada subclasse define o comportamento.",
+                      "structural": "class Cachorro extends Animal { falar() { return \"Au au!\"; } }"
+                    },
+                    "solution": "class Animal { constructor(nome) { this.nome = nome; } falar() { return \"...\"; } }\nclass Cachorro extends Animal { falar() { return \"Au au!\"; } }\nclass Gato extends Animal { falar() { return \"Miau!\"; } }\n[new Cachorro(\"Rex\"), new Gato(\"Mimi\")].forEach(a => console.log(a.falar()));",
+                    "solutionNote": "Mesmo método, comportamento por tipo: polimorfismo."
+                  },
+                  {
+                    "id": "s3-l13-e2",
+                    "title": "Debug: o super() esquecido",
+                    "type": "debug",
+                    "statement": "class Cachorro extends Animal { constructor(nome) { this.nome = nome; } } lança erro. Por quê?",
+                    "hints": {
+                      "conceptual": "Em classes que estendem, this só existe depois de super().",
+                      "structural": "constructor(nome) { super(nome); }"
+                    },
+                    "solution": "class Cachorro extends Animal {\n  constructor(nome) { super(nome); this.raca = \"SRD\"; }\n}",
+                    "solutionNote": "Sem super(), this não existe ainda."
+                  },
+                  {
+                    "id": "s3-l13-e3",
+                    "title": "Herança ou composição?",
+                    "type": "concept",
+                    "statement": "Um Carro \"tem\" um Motor. Herança ou composição? Justifique.",
+                    "hints": {
+                      "conceptual": "Herança é \"é um\"; composição é \"tem um\".",
+                      "structural": "Carro tem Motor => composição: const carro = { motor: new Motor() }."
+                    },
+                    "solution": "Composição: Carro tem Motor (não é um Motor). Herança seria para \"Carro é um Veículo\".",
+                    "solutionNote": "\"É um\" => herança. \"Tem um\" => composição."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o polimorfismo que aceitou um novo animal",
+                  "text": "Um sistema de somava os sons de um array de animais. Quando chegou o Papagaio, bastou criar a classe — o loop não mudou. Sem polimorfismo, cada novo animal exigia um if novo no chamador. Com ele, o código aceita tipos futuros sem tocar no que já funciona.",
+                  "code": "class Papagaio extends Animal { falar() { return \"Olá!\"; } }\n// o loop continua o mesmo: animais.forEach(a => console.log(a.falar()));"
+                }
               }
             ]
           },
@@ -2066,6 +2768,84 @@ const CURRICULUM = [
                     solutionNote: "Import só funciona se o módulo exportou o nome. Sem export, o nome não existe fora do arquivo."
                   }
                 ]
+              },
+              {
+                "id": "s3-l14",
+                "title": "Erros assíncronos: Promise rejection e async/await",
+                "duration": "18 min",
+                "objectives": [
+                  "Tratar rejeições de Promise com catch e try/catch",
+                  "Evitar unhandled rejection em código assíncrono",
+                  "Distinguir erro síncrono de erro assíncrono"
+                ],
+                "theory": [
+                  {
+                    "h": "Erro assíncrono não é exceção síncrona",
+                    "text": "Em código síncrono, um erro lança e try/catch captura. Em Promise, o erro vira rejeição: precisa de .catch() ou try/catch ao redor do await. Esquecer o catch deixa unhandled rejection — o erro aparece no log, mas o programa continua como se nada tivesse acontecido."
+                  },
+                  {
+                    "h": "try/catch com await",
+                    "text": "async function com try/catch ao redor do await captura a rejeição como exceção. É a forma mais legível de tratar erros assíncronos: o fluxo parece síncrono, mas o erro é tratado no mesmo lugar."
+                  },
+                  {
+                    "h": "Unhandled rejection: o erro silencioso",
+                    "text": "Uma Promise rejeitada sem catch não quebra o programa — só avisa no console. Em Node, pode até derrubar o processo com --unhandled-rejections=strict. Regra: toda Promise que pode rejeitar precisa de um catch ou de await dentro de try."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "async function buscarUsuario(id) {\n  try {\n    const res = await fetch(`/usuarios/${id}`);\n    if (!res.ok) throw new Error(\"Usuário não encontrado\");\n    return await res.json();\n  } catch (e) {\n    console.error(\"Falhou:\", e.message);\n    return null;\n  }\n}"
+                  }
+                ],
+                "pitfalls": [
+                  "Esquecer catch em Promise: unhandled rejection silenciosa.",
+                  "try/catch ao redor de código que não usa await: o erro assíncrono escapa.",
+                  "Retornar Promise sem await dentro de try: o catch não vê a rejeição."
+                ],
+                "exercises": [
+                  {
+                    "id": "s3-l14-e1",
+                    "title": "Trate a rejeição",
+                    "type": "code",
+                    "statement": "Crie uma função assíncrona que busca um usuário e, se falhar, retorna null em vez de quebrar.",
+                    "hints": {
+                      "conceptual": "try/catch ao redor do await captura a rejeição como exceção.",
+                      "structural": "try { return await buscar(id); } catch (e) { return null; }"
+                    },
+                    "solution": "async function buscarSeguro(id) {\n  try { return await buscarUsuario(id); }\n  catch (e) { console.error(e.message); return null; }\n}",
+                    "solutionNote": "O catch transforma rejeição em valor de retorno."
+                  },
+                  {
+                    "id": "s3-l14-e2",
+                    "title": "Debug: o erro que sumiu",
+                    "type": "debug",
+                    "statement": "buscarUsuario(1) rejeitou, mas o programa continuou como se nada tivesse acontecido. Por quê?",
+                    "hints": {
+                      "conceptual": "A Promise rejeitou sem nenhum catch.",
+                      "structural": "Adicione .catch() ou await dentro de try/catch."
+                    },
+                    "solution": "buscarUsuario(1).catch(e => console.error(e.message));\n// ou: try { await buscarUsuario(1); } catch (e) { ... }",
+                    "solutionNote": "Sem catch, a rejeição é unhandled: só aparece no log."
+                  },
+                  {
+                    "id": "s3-l14-e3",
+                    "title": "Unhandled rejection",
+                    "type": "concept",
+                    "statement": "O que é unhandled rejection e como evitá-la?",
+                    "hints": {
+                      "conceptual": "É uma Promise rejeitada sem catch.",
+                      "structural": "Sempre pareie cada Promise com catch ou await em try."
+                    },
+                    "solution": "Unhandled rejection: Promise rejeitada sem .catch(). Evite com try/catch ao redor do await ou .catch() explícito.",
+                    "solutionNote": "Toda Promise que pode falhar precisa de um destino para o erro."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o erro que só apareceu no log",
+                  "text": "Uma busca de usuário falhou e o programa continuou com undefined — o erro só apareceu no console, dias depois. Sem catch, a rejeição não quebra nada: o código segue como se o dado existisse. Com try/catch ao redor do await, o erro vira valor tratado, não surpresa.",
+                  "code": "try { const u = await buscarUsuario(1); } catch (e) { console.error(\"Falhou:\", e.message); }"
+                }
               }
             ]
           }
@@ -2182,6 +2962,84 @@ const CURRICULUM = [
                     solutionNote: "Unitários rodam em milissegundos e localizam o erro na hora."
                   }
                 ]
+              },
+              {
+                "id": "s3-l15",
+                "title": "Mocks, stubs e spies: dublês de teste",
+                "duration": "18 min",
+                "objectives": [
+                  "Distinguir stub, mock e spy",
+                  "Usar dublês para isolar a unidade sob teste",
+                  "Evitar excesso de mocks que esconde bugs reais"
+                ],
+                "theory": [
+                  {
+                    "h": "Stub: responde com dado fixo",
+                    "text": "Um stub substitui uma dependência e retorna um valor pré-definido. Não verifica nada: só alimenta a unidade sob teste. É o dublê mais simples."
+                  },
+                  {
+                    "h": "Mock: verifica o comportamento",
+                    "text": "Um mock não só responde: verifica se foi chamado com os argumentos certos. É útil quando o comportamento da dependência importa (ex.: \"o repositório foi chamado com o pedido certo?\")."
+                  },
+                  {
+                    "h": "Spy: observa sem substituir",
+                    "text": "Um spy envolve a função real e registra chamadas, sem mudar o comportamento. Útil para confirmar que algo foi chamado sem precisar de um dublê completo."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "// stub: responde fixo\nconst repoStub = { buscar: () => ({ id: 1, nome: \"Ana\" }) };\n// mock: verifica a chamada\nconst repoMock = { buscar: jest.fn(() => ({ id: 1 })), assert: () => {} };\n// spy: observa a função real\nconst original = Math.random; Math.random = jest.fn(() => 0.5);"
+                  }
+                ],
+                "pitfalls": [
+                  "Mockar tudo: o teste passa, mas o bug está na integração que ninguém testou.",
+                  "Stub que retorna sempre o mesmo valor: esconde o caso de erro.",
+                  "Spy sem restaurar: a função mockada vaza para outros testes."
+                ],
+                "exercises": [
+                  {
+                    "id": "s3-l15-e1",
+                    "title": "Stub ou mock?",
+                    "type": "concept",
+                    "statement": "Você quer testar `criarPedido` sem banco de verdade. Stub ou mock — e por quê?",
+                    "hints": {
+                      "conceptual": "Se só precisa de um valor fixo, stub basta. Se precisa verificar a chamada, mock.",
+                      "structural": "Stub: repo.buscar() => { id: 1 }. Mock: verifica que repo.salvar foi chamado com o pedido."
+                    },
+                    "solution": "Stub para alimentar a unidade; mock quando a chamada em si é o que importa.",
+                    "solutionNote": "Stub responde; mock verifica."
+                  },
+                  {
+                    "id": "s3-l15-e2",
+                    "title": "Debug: o teste que passou sem testar",
+                    "type": "debug",
+                    "statement": "Um teste passou, mas a função real nunca foi chamada. O que aconteceu?",
+                    "hints": {
+                      "conceptual": "O mock respondeu, mas ninguém verificou se a função chamou o mock.",
+                      "structural": "Adicione expect(mock).toHaveBeenCalledWith(...)."
+                    },
+                    "solution": "expect(repoMock.salvar).toHaveBeenCalledWith(pedido); // verifica a chamada",
+                    "solutionNote": "Mock sem verificação só alimenta; não garante comportamento."
+                  },
+                  {
+                    "id": "s3-l15-e3",
+                    "title": "Crie um stub",
+                    "type": "code",
+                    "statement": "Crie um stub de `buscarUsuario` que sempre retorna `{ id: 1, nome: \"Ana\" }` e use-o num teste de saudação.",
+                    "hints": {
+                      "conceptual": "Stub é um objeto com a mesma interface, retornando valor fixo.",
+                      "structural": "const stub = { buscarUsuario: () => ({ id: 1, nome: \"Ana\" }) };"
+                    },
+                    "solution": "const stub = { buscarUsuario: () => ({ id: 1, nome: \"Ana\" }) };\ntest(\"saudação usa o nome\", () => {\n  expect(saudar(stub.buscarUsuario())).toBe(\"Olá, Ana!\");\n});",
+                    "solutionNote": "O stub isola a unidade: sem banco, sem rede."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o teste que não tocava no banco",
+                  "text": "Um teste de `criarPedido` demorava 2 segundos porque chamava o banco de verdade. Com um stub, o teste virou instantâneo e isolado: se o banco caísse, o teste continuava passando. Dublês trocam dependência real por dependência controlada — e o teste passa a testar a unidade, não o sistema.",
+                  "code": "const repoStub = { buscar: () => ({ id: 1, nome: \"Ana\" }) };\n// teste rápido, sem banco, sem rede"
+                }
               }
             ]
           },
@@ -2292,6 +3150,84 @@ const CURRICULUM = [
                     solutionNote: "Refatoração é mudança mecânica + testes verdes. Sem testes, renomear é aposta."
                   }
                 ]
+              },
+              {
+                "id": "s3-l16",
+                "title": "Refatoração avançada: extrair classe e mover método",
+                "duration": "18 min",
+                "objectives": [
+                  "Extrair uma classe de um objeto que faz demais",
+                  "Mover métodos entre classes sem quebrar o comportamento",
+                  "Refatorar com testes verdes como rede de segurança"
+                ],
+                "theory": [
+                  {
+                    "h": "Extrair classe: um objeto, uma responsabilidade",
+                    "text": "Quando um objeto acumula responsabilidades (Pedido calcula preço, envia email e grava no banco), extraia uma classe nova para cada uma. O objeto original fica enxuto e cada classe nova é testável isoladamente."
+                  },
+                  {
+                    "h": "Mover método: o comportamento vai com a classe",
+                    "text": "Se um método usa mais dados de outra classe do que da sua, ele pertence à outra. Mover o método (e seus dados) mantém a coesão: cada classe cuida do que é dela."
+                  },
+                  {
+                    "h": "Rede de segurança",
+                    "text": "Refatorar sem testes é arriscar. Com testes verdes, você muda a estrutura e sabe na hora se quebrou algo. Refatoração é estrutura, não lógica: o comportamento externo não muda."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "// antes: Pedido faz tudo\nclass Pedido {\n  calcularTotal() { /* ... */ }\n  enviarEmail() { /* ... */ }\n  salvar() { /* ... */ }\n}\n// depois: uma classe por responsabilidade\nclass CalculadoraDePreco { calcular(pedido) { /* ... */ } }\nclass EnviadorDeEmail { enviar(email) { /* ... */ } }\nclass RepositorioDePedidos { salvar(pedido) { /* ... */ } }"
+                  }
+                ],
+                "pitfalls": [
+                  "Extrair classe sem testes: você não sabe se quebrou nada.",
+                  "Mover método e esquecer de atualizar as chamadas: referência quebrada.",
+                  "Refatorar e mudar comportamento ao mesmo tempo: dois problemas de uma vez."
+                ],
+                "exercises": [
+                  {
+                    "id": "s3-l16-e1",
+                    "title": "Extraia a classe",
+                    "type": "code",
+                    "statement": "Um `Pedido` calcula preço e envia email. Extraia `CalculadoraDePreco` e `EnviadorDeEmail`.",
+                    "hints": {
+                      "conceptual": "Cada responsabilidade vira uma classe própria.",
+                      "structural": "class CalculadoraDePreco { calcular(pedido) {...} } class EnviadorDeEmail { enviar(email) {...} }"
+                    },
+                    "solution": "class CalculadoraDePreco { calcular(pedido) { return pedido.itens.reduce((acc, i) => acc + i.preco, 0); } }\nclass EnviadorDeEmail { enviar(email) { /* ... */ } }",
+                    "solutionNote": "Uma classe, um motivo para mudar."
+                  },
+                  {
+                    "id": "s3-l16-e2",
+                    "title": "Debug: o método que ficou no lugar errado",
+                    "type": "debug",
+                    "statement": "O método `calcularFrete` usa dados de `Endereco` mais que de `Pedido`. Onde ele pertence?",
+                    "hints": {
+                      "conceptual": "O método pertence à classe cujos dados ele mais usa.",
+                      "structural": "Mova calcularFrete para Endereco."
+                    },
+                    "solution": "class Endereco { calcularFrete() { /* usa cep e cidade */ } }",
+                    "solutionNote": "Coesão: o método vai para onde seus dados vivem."
+                  },
+                  {
+                    "id": "s3-l16-e3",
+                    "title": "Refatore com segurança",
+                    "type": "concept",
+                    "statement": "Por que refatorar com testes verdes é seguro?",
+                    "hints": {
+                      "conceptual": "Os testes provam que o comportamento externo não mudou.",
+                      "structural": "Se os testes passam antes e depois, a refatoração só mudou a forma."
+                    },
+                    "solution": "Testes verdes antes e depois provam que o comportamento externo não mudou — só a estrutura interna.",
+                    "solutionNote": "Refatorar é estrutura; testes provam que a lógica ficou."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o Pedido que fazia tudo",
+                  "text": "Uma classe Pedido calculava preço, enviava email, gravava no banco e imprimia relatório. Quando o email mudou de provedor, o cálculo de preço quebrou junto. Extrair uma classe por responsabilidade separou as mudanças: cada uma virou um arquivo pequeno, testável e fácil de mudar.",
+                  "code": "// antes: Pedido faz tudo\n// depois: CalculadoraDePreco, EnviadorDeEmail, RepositorioDePedidos"
+                }
               }
             ]
           }
@@ -2706,6 +3642,84 @@ const CURRICULUM = [
                     solutionNote: "Idempotência por chave resolve o problema de retry sem duplicar."
                   }
                 ]
+              },
+              {
+                "id": "s4-l14",
+                "title": "Joins avançados: self-join e subqueries correlacionadas",
+                "duration": "18 min",
+                "objectives": [
+                  "Usar self-join para relacionar uma tabela consigo mesma",
+                  "Escrever subqueries correlacionadas com segurança",
+                  "Escolher entre subquery e JOIN conforme o caso"
+                ],
+                "theory": [
+                  {
+                    "h": "Self-join: a tabela conversa com ela mesma",
+                    "text": "Para achar o gerente de um funcionário, a tabela funcionarios se junta a si mesma: f1 é o funcionário, f2 é o gerente (f1.gerente_id = f2.id). O mesmo truque serve para categorias pai/filho e comentários aninhados."
+                  },
+                  {
+                    "h": "Subquery correlacionada",
+                    "text": "Uma subquery correlacionada referencia a linha externa: SELECT * FROM pedidos WHERE valor > (SELECT AVG(valor) FROM pedidos). Ela roda uma vez por linha externa — mais lenta que um JOIN, mas expressa condições que o JOIN não alcança."
+                  },
+                  {
+                    "h": "JOIN vs subquery",
+                    "text": "JOIN é melhor para combinar tabelas. Subquery é melhor para filtrar por um valor calculado (média, máximo) ou quando o JOIN duplicaria linhas. Se a subquery não depende da linha externa, ela é independente e pode ser pré-calculada."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "sql",
+                    "code": "-- self-join: funcionário e seu gerente\nSELECT f1.nome AS funcionario, f2.nome AS gerente\nFROM funcionarios f1\nJOIN funcionarios f2 ON f1.gerente_id = f2.id;\n\n-- subquery correlacionada: pedidos acima da média do cliente\nSELECT * FROM pedidos p\nWHERE valor > (SELECT AVG(valor) FROM pedidos WHERE cliente_id = p.cliente_id);"
+                  }
+                ],
+                "pitfalls": [
+                  "Self-join sem alias: a tabela aparece duas vezes sem nome — confusão garantida.",
+                  "Subquery correlacionada em tabela gigante: roda uma vez por linha externa.",
+                  "JOIN quando queria subquery: o JOIN duplica linhas e infla o resultado."
+                ],
+                "exercises": [
+                  {
+                    "id": "s4-l14-e1",
+                    "title": "Self-join de categorias",
+                    "type": "code",
+                    "statement": "Dada a tabela categorias(id, nome, pai_id), liste cada categoria com o nome da categoria-pai.",
+                    "hints": {
+                      "conceptual": "A tabela se junta a si mesma: filho.pai_id = pai.id.",
+                      "structural": "SELECT c.nome, p.nome FROM categorias c LEFT JOIN categorias p ON c.pai_id = p.id;"
+                    },
+                    "solution": "SELECT c.nome AS categoria, p.nome AS pai\nFROM categorias c\nLEFT JOIN categorias p ON c.pai_id = p.id;",
+                    "solutionNote": "LEFT JOIN mantém categorias sem pai (pai = NULL)."
+                  },
+                  {
+                    "id": "s4-l14-e2",
+                    "title": "Debug: o JOIN que duplicou",
+                    "type": "debug",
+                    "statement": "Um JOIN entre pedidos e itens retornou 3 linhas para um pedido de 1 item. Por quê?",
+                    "hints": {
+                      "conceptual": "O JOIN multiplicou as linhas: um pedido com 1 item gerou 3 porque o item aparece em 3 tabelas ligadas.",
+                      "structural": "Use subquery ou GROUP BY para agregar antes de somar."
+                    },
+                    "solution": "SELECT p.id, SUM(i.quantidade) FROM pedidos p JOIN itens i ON i.pedido_id = p.id GROUP BY p.id;",
+                    "solutionNote": "JOIN multiplica linhas; GROUP BY agrega de volta."
+                  },
+                  {
+                    "id": "s4-l14-e3",
+                    "title": "Subquery correlacionada",
+                    "type": "code",
+                    "statement": "Liste os pedidos cujo valor é maior que a média dos pedidos do mesmo cliente.",
+                    "hints": {
+                      "conceptual": "A subquery usa p.cliente_id da linha externa — por isso é correlacionada.",
+                      "structural": "WHERE valor > (SELECT AVG(valor) FROM pedidos WHERE cliente_id = p.cliente_id)"
+                    },
+                    "solution": "SELECT * FROM pedidos p\nWHERE valor > (SELECT AVG(valor) FROM pedidos WHERE cliente_id = p.cliente_id);",
+                    "solutionNote": "Correlacionada: depende da linha externa."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o gerente que era ele mesmo",
+                  "text": "Um organograma guardava gerente_id na própria tabela de funcionários. Sem self-join, o relatório listava só o funcionário — sem o gerente. Com o self-join, cada linha mostra funcionário e gerente numa consulta só. A tabela conversa com ela mesma quando a relação é consigo.",
+                  "code": "SELECT f1.nome, f2.nome AS gerente FROM funcionarios f1 JOIN funcionarios f2 ON f1.gerente_id = f2.id;"
+                }
               }
             ]
           },
@@ -2816,6 +3830,84 @@ const CURRICULUM = [
                     solutionNote: "finally é o lugar certo para liberar recursos: roda sempre."
                   }
                 ]
+              },
+              {
+                "id": "s4-l15",
+                "title": "Versionamento de API e breaking changes",
+                "duration": "16 min",
+                "objectives": [
+                  "Versionar a API sem quebrar clientes existentes",
+                  "Identificar o que é breaking change e o que não é",
+                  "Planejar migrações quando a API muda"
+                ],
+                "theory": [
+                  {
+                    "h": "Versionamento: /v1, /v2 ou header?",
+                    "text": "A forma mais comum é versionar na URL (/v1/usuarios). Header (Accept: application/vnd.api+json;version=1) é mais limpo, mas menos visível. O que importa: clientes antigos continuam usando a versão que conhecem enquanto a nova evolui."
+                  },
+                  {
+                    "h": "Breaking change: o que quebra",
+                    "text": "Renomear um campo, mudar o tipo, remover um endpoint ou mudar o formato da resposta quebra clientes. Adicionar um campo opcional não quebra. Regra: se o cliente antigo ainda funciona, não é breaking."
+                  },
+                  {
+                    "h": "Migração planejada",
+                    "text": "Anuncie a nova versão, mantenha a antiga por um período, e só retire quando os clientes migrarem. Deprecar com aviso é profissional; remover de surpresa é bug de produto."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "// v1: campo \"nome\" (string)\n// v2: campo \"nome_completo\" (objeto) — breaking change!\n// manter /v1 e /v2 até todos migrarem\napp.get(\"/v1/usuarios/:id\", handlerV1);\napp.get(\"/v2/usuarios/:id\", handlerV2);"
+                  }
+                ],
+                "pitfalls": [
+                  "Mudar o formato da resposta sem versionar: clientes antigos quebram.",
+                  "Remover um campo \"porque ninguém usa\": alguém usa, e o erro aparece em produção.",
+                  "Versionar só no header sem documentar: ninguém sabe qual versão está usando."
+                ],
+                "exercises": [
+                  {
+                    "id": "s4-l15-e1",
+                    "title": "Breaking ou não?",
+                    "type": "concept",
+                    "statement": "Adicionar um campo opcional `apelido` à resposta é breaking change?",
+                    "hints": {
+                      "conceptual": "Breaking quebra clientes que já funcionam.",
+                      "structural": "Adicionar campo opcional não quebra: clientes antigos ignoram o campo novo."
+                    },
+                    "solution": "Não. Adicionar campo opcional é compatível: clientes antigos continuam funcionando.",
+                    "solutionNote": "Breaking = cliente antigo quebra."
+                  },
+                  {
+                    "id": "s4-l15-e2",
+                    "title": "Debug: a v2 que quebrou a v1",
+                    "type": "debug",
+                    "statement": "Ao lançar /v2, o /v1 parou de responder. Por quê?",
+                    "hints": {
+                      "conceptual": "A rota /v1 foi sobrescrita ou o handler compartilhado mudou.",
+                      "structural": "Mantenha handlers separados por versão: handlerV1 e handlerV2."
+                    },
+                    "solution": "app.get(\"/v1/usuarios/:id\", handlerV1);\napp.get(\"/v2/usuarios/:id\", handlerV2); // handlers separados",
+                    "solutionNote": "Versões diferentes, handlers diferentes."
+                  },
+                  {
+                    "id": "s4-l15-e3",
+                    "title": "Planeje a migração",
+                    "type": "code",
+                    "statement": "Escreva o plano de migração de /v1 para /v2: o que manter, por quanto tempo, e como avisar os clientes.",
+                    "hints": {
+                      "conceptual": "Mantenha /v1 ativo, anuncie /v2, retire /v1 só após a migração.",
+                      "structural": "1) Lançar /v2. 2) Manter /v1 por 6 meses. 3) Avisar clientes. 4) Retirar /v1."
+                    },
+                    "solution": "// 1) Lançar /v2 com os novos campos\n// 2) Manter /v1 por 6 meses (deprecado, mas funcional)\n// 3) Avisar clientes no header: Deprecation: 2027-01-01\n// 4) Retirar /v1 só quando nenhum cliente usar",
+                    "solutionNote": "Deprecar com aviso é profissional."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: a v2 que quebrou o app mobile",
+                  "text": "Uma API mudou o campo \"nome\" para \"nome_completo\" sem versionar. O app mobile, que lia \"nome\", quebrou para todos os usuários. Com /v1 e /v2 separados, a v1 continua funcionando enquanto o app migra. Versionar é prometer que o passado não quebra.",
+                  "code": "app.get(\"/v1/usuarios/:id\", handlerV1);\napp.get(\"/v2/usuarios/:id\", handlerV2);"
+                }
               }
             ]
           }
@@ -2880,6 +3972,84 @@ const CURRICULUM = [
                     solutionNote: "Hash é irreversível: não dá para recuperar a senha, só comparar."
                   }
                 ]
+              },
+              {
+                "id": "s4-l13",
+                "title": "JWT na prática: payload, assinatura e expiração",
+                "duration": "18 min",
+                "objectives": [
+                  "Entender a estrutura de um JWT (header, payload, assinatura)",
+                  "Decidir o que vai no payload (e o que não vai)",
+                  "Configurar expiração e validação de assinatura"
+                ],
+                "theory": [
+                  {
+                    "h": "JWT: três partes separadas por ponto",
+                    "text": "Um JWT é header.payload.assinatura, codificado em base64url. O header diz o algoritmo (HS256); o payload carrega as claims (sub, exp, iat); a assinatura garante que ninguém alterou o payload sem a chave secreta."
+                  },
+                  {
+                    "h": "Payload não é criptografia",
+                    "text": "O payload é só codificado, não criptografado: qualquer um lê. Nunca coloque senha ou dado sensível no payload. A assinatura prova integridade, não sigilo."
+                  },
+                  {
+                    "h": "Expiração é obrigatória",
+                    "text": "Sem exp, um token vazado vale para sempre. Use exp curto (15 minutos) + refresh token longo. Valide assinatura e exp em todo request — confiar no payload sem validar é aceitar qualquer texto."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "const token = jwt.sign({ sub: user.id, role: \"admin\" }, SECRET, { expiresIn: \"15m\" });\n// header.payload.assinatura — payload legível por qualquer um\nconst decoded = jwt.verify(token, SECRET); // valida assinatura e exp\nconsole.log(decoded.sub, decoded.exp);"
+                  }
+                ],
+                "pitfalls": [
+                  "Colocar senha no payload: qualquer um lê o token.",
+                  "Confiar no payload sem validar a assinatura: qualquer um forja um token.",
+                  "Token sem exp: vale para sempre, mesmo vazado."
+                ],
+                "exercises": [
+                  {
+                    "id": "s4-l13-e1",
+                    "title": "O que vai no payload?",
+                    "type": "concept",
+                    "statement": "Quais dados são seguros para o payload de um JWT?",
+                    "hints": {
+                      "conceptual": "O payload é legível por qualquer um: só dados não sensíveis.",
+                      "structural": "sub (id do usuário), role, exp, iat. Nunca senha ou cartão."
+                    },
+                    "solution": "sub, role, exp, iat. Nunca senha, cartão ou dado secreto — o payload é só codificado.",
+                    "solutionNote": "Assinatura prova integridade, não sigilo."
+                  },
+                  {
+                    "id": "s4-l13-e2",
+                    "title": "Debug: o token que nunca expirava",
+                    "type": "debug",
+                    "statement": "Um token vazado continuou válido por 2 anos. Qual configuração faltou?",
+                    "hints": {
+                      "conceptual": "Sem exp, o token não tem validade.",
+                      "structural": "jwt.sign(payload, SECRET, { expiresIn: \"15m\" })"
+                    },
+                    "solution": "Faltou expiresIn. Com exp de 15 minutos, o token vazado expira sozinho.",
+                    "solutionNote": "Expiração curta + refresh token longo é o padrão."
+                  },
+                  {
+                    "id": "s4-l13-e3",
+                    "title": "Crie e valide um JWT",
+                    "type": "code",
+                    "statement": "Crie um token com sub e exp de 15 minutos, e valide-o com jwt.verify.",
+                    "hints": {
+                      "conceptual": "sign gera; verify valida assinatura e exp.",
+                      "structural": "jwt.sign({ sub: 42 }, SECRET, { expiresIn: \"15m\" }); jwt.verify(token, SECRET)"
+                    },
+                    "solution": "const token = jwt.sign({ sub: 42 }, SECRET, { expiresIn: \"15m\" });\nconst decoded = jwt.verify(token, SECRET);\nconsole.log(decoded.sub); // 42",
+                    "solutionNote": "Verify lança erro se a assinatura ou o exp falharem."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o token que valia para sempre",
+                  "text": "Um sistema usava JWT sem exp: um token vazado em 2024 ainda era válido em 2026. A correção foi exp de 15 minutos + refresh token. O token curto expira sozinho; o refresh renova sem pedir login de novo. Segurança é prazo, não só senha.",
+                  "code": "const token = jwt.sign({ sub: user.id }, SECRET, { expiresIn: \"15m\" });"
+                }
               }
             ]
           },
@@ -2990,6 +4160,84 @@ const CURRICULUM = [
                     solutionNote: "Detalhe completo no log do servidor; mensagem simples para o cliente."
                   }
                 ]
+              },
+              {
+                "id": "s4-l16",
+                "title": "Rate limiting, CORS e headers de segurança",
+                "duration": "16 min",
+                "objectives": [
+                  "Limitar requisições por cliente com rate limiting",
+                  "Configurar CORS sem abrir tudo para qualquer origem",
+                  "Aplicar headers de segurança essenciais"
+                ],
+                "theory": [
+                  {
+                    "h": "Rate limiting: quantas requisições por minuto?",
+                    "text": "Sem limite, um cliente pode fazer 10 mil requisições por segundo e derrubar o servidor. Rate limiting (ex.: 100/min por IP) protege o backend e é a base do controle de abuso. Retorne 429 quando passar do limite."
+                  },
+                  {
+                    "h": "CORS: quem pode chamar a API?",
+                    "text": "CORS controla quais origens (domínios) podem chamar a API do navegador. Access-Control-Allow-Origin: * abre para qualquer um — conveniente, mas inseguro. Prefira listar as origens permitidas."
+                  },
+                  {
+                    "h": "Headers de segurança",
+                    "text": "X-Content-Type-Options: nosniff impede o navegador de adivinhar o tipo. X-Frame-Options: DENY impede embutir a página em iframe (anti-clickjacking). Content-Security-Policy controla de onde o navegador pode carregar recursos. São camadas baratas de defesa."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "app.use(rateLimit({ windowMs: 60 * 1000, max: 100 })); // 100/min por IP\napp.use(cors({ origin: [\"https://meusite.com\"] })); // só essa origem\napp.use((req, res, next) => {\n  res.set(\"X-Content-Type-Options\", \"nosniff\");\n  res.set(\"X-Frame-Options\", \"DENY\");\n  next();\n});"
+                  }
+                ],
+                "pitfalls": [
+                  "CORS com * em produção: qualquer site chama sua API.",
+                  "Rate limit sem 429: o cliente não sabe que passou do limite.",
+                  "Headers de segurança só no frontend: o backend também precisa."
+                ],
+                "exercises": [
+                  {
+                    "id": "s4-l16-e1",
+                    "title": "Rate limit de 100/min",
+                    "type": "code",
+                    "statement": "Configure um rate limit de 100 requisições por minuto por IP.",
+                    "hints": {
+                      "conceptual": "windowMs define a janela; max define o teto.",
+                      "structural": "rateLimit({ windowMs: 60 * 1000, max: 100 })"
+                    },
+                    "solution": "app.use(rateLimit({ windowMs: 60 * 1000, max: 100 })); // 100/min por IP",
+                    "solutionNote": "Janela de 1 minuto, teto de 100."
+                  },
+                  {
+                    "id": "s4-l16-e2",
+                    "title": "Debug: o CORS que bloqueou tudo",
+                    "type": "debug",
+                    "statement": "O navegador bloqueou a chamada com \"CORS policy\". Qual header falta?",
+                    "hints": {
+                      "conceptual": "O navegador exige Access-Control-Allow-Origin com a origem do chamador.",
+                      "structural": "app.use(cors({ origin: \"https://meusite.com\" }));"
+                    },
+                    "solution": "app.use(cors({ origin: \"https://meusite.com\" })); // permite a origem",
+                    "solutionNote": "Sem o header, o navegador bloqueia a resposta."
+                  },
+                  {
+                    "id": "s4-l16-e3",
+                    "title": "Headers de segurança",
+                    "type": "code",
+                    "statement": "Aplique X-Content-Type-Options e X-Frame-Options em todas as respostas.",
+                    "hints": {
+                      "conceptual": "Use um middleware que define os headers antes de next().",
+                      "structural": "res.set(\"X-Content-Type-Options\", \"nosniff\"); res.set(\"X-Frame-Options\", \"DENY\");"
+                    },
+                    "solution": "app.use((req, res, next) => {\n  res.set(\"X-Content-Type-Options\", \"nosniff\");\n  res.set(\"X-Frame-Options\", \"DENY\");\n  next();\n});",
+                    "solutionNote": "Camadas baratas de defesa em toda resposta."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o bot que derrubou o servidor",
+                  "text": "Um bot fez 50 mil requisições por minuto e o servidor caiu. Rate limit de 100/min por IP resolveu: o bot foi limitado, os usuários reais nem perceberam. CORS restrito impediu que qualquer site chamasse a API. Segurança é limite, não só senha.",
+                  "code": "app.use(rateLimit({ windowMs: 60 * 1000, max: 100 }));"
+                }
               }
             ]
           }
@@ -3242,6 +4490,84 @@ const CURRICULUM = [
                     solutionNote: "Em async/await, try/catch é o .catch() das Promises."
                   }
                 ]
+              },
+              {
+                "id": "s5-l13",
+                "title": "Streams: processando grandes volumes sem travar",
+                "duration": "18 min",
+                "objectives": [
+                  "Entender por que carregar tudo na memória falha",
+                  "Usar streams para processar dados em pedaços",
+                  "Distinguir stream de array completo"
+                ],
+                "theory": [
+                  {
+                    "h": "O problema da memória",
+                    "text": "Ler um arquivo de 2 GB com readFile carrega tudo na memória de uma vez. Se o servidor tem 1 GB, ele cai. Streams processam em pedaços (chunks) de 64 KB: a memória fica constante, não importa o tamanho do arquivo."
+                  },
+                  {
+                    "h": "Readable e Writable",
+                    "text": "Readable produz dados (arquivo, rede); Writable consome (arquivo, rede). pipe() conecta os dois: o readable empurra chunks para o writable sem você guardar tudo. É a base de upload/download eficiente."
+                  },
+                  {
+                    "h": "Quando usar",
+                    "text": "Use streams para arquivos grandes, uploads, downloads e logs. Para dados pequenos (um JSON de 10 KB), readFile é mais simples. A regra: se o dado não cabe na memória, use stream."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "const fs = require(\"fs\");\n// ruim: carrega tudo na memória\nconst dados = fs.readFileSync(\"grande.log\", \"utf8\"); // 2 GB!\n// bom: processa em pedaços\nconst stream = fs.createReadStream(\"grande.log\", { highWaterMark: 64 * 1024 });\nstream.on(\"data\", (chunk) => processar(chunk)); // chunk de 64 KB"
+                  }
+                ],
+                "pitfalls": [
+                  "readFile em arquivo gigante: estoura a memória.",
+                  "Guardar todos os chunks num array: perde a vantagem do stream.",
+                  "Usar stream para dado pequeno: complexidade sem benefício."
+                ],
+                "exercises": [
+                  {
+                    "id": "s5-l13-e1",
+                    "title": "Por que stream?",
+                    "type": "concept",
+                    "statement": "Por que ler um arquivo de 2 GB com readFile é arriscado?",
+                    "hints": {
+                      "conceptual": "readFile carrega tudo na memória de uma vez.",
+                      "structural": "Se o arquivo é maior que a RAM, o processo cai."
+                    },
+                    "solution": "readFile carrega tudo na memória: arquivo maior que a RAM derruba o processo. Stream processa em pedaços de 64 KB.",
+                    "solutionNote": "Memória constante, não importa o tamanho."
+                  },
+                  {
+                    "id": "s5-l13-e2",
+                    "title": "Debug: o upload que travou",
+                    "type": "debug",
+                    "statement": "Um upload de vídeo de 500 MB travou o servidor. Qual a causa provável?",
+                    "hints": {
+                      "conceptual": "O arquivo foi carregado inteiro na memória antes de enviar.",
+                      "structural": "Use stream de leitura para enviar em pedaços."
+                    },
+                    "solution": "const stream = fs.createReadStream(\"video.mp4\");\nstream.pipe(res); // envia em chunks, sem carregar tudo",
+                    "solutionNote": "Stream envia sem guardar tudo na memória."
+                  },
+                  {
+                    "id": "s5-l13-e3",
+                    "title": "Processe em chunks",
+                    "type": "code",
+                    "statement": "Escreva um stream que processa cada chunk de um arquivo sem carregá-lo inteiro.",
+                    "hints": {
+                      "conceptual": "createReadStream emite \"data\" por chunk.",
+                      "structural": "stream.on(\"data\", chunk => processar(chunk));"
+                    },
+                    "solution": "const stream = fs.createReadStream(\"grande.log\");\nstream.on(\"data\", (chunk) => processar(chunk));\nstream.on(\"end\", () => console.log(\"fim\"));",
+                    "solutionNote": "Cada chunk é processado e liberado: memória constante."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o log de 2 GB que derrubou o servidor",
+                  "text": "Um relatório lia um log de 2 GB com readFile e o servidor caiu: a RAM tinha 1 GB. Com stream, o mesmo relatório processou o arquivo em pedaços de 64 KB e a memória ficou constante. O dado não cabe na memória? Processe em pedaços, não em bloco.",
+                  "code": "const stream = fs.createReadStream(\"grande.log\");\nstream.on(\"data\", (chunk) => processar(chunk));"
+                }
               }
             ]
           },
@@ -3352,6 +4678,84 @@ const CURRICULUM = [
                     solutionNote: "finally é o lugar certo para liberar recursos: roda sempre."
                   }
                 ]
+              },
+              {
+                "id": "s5-l14",
+                "title": "Threads e workers: paralelismo de verdade",
+                "duration": "18 min",
+                "objectives": [
+                  "Distinguir concorrência (event loop) de paralelismo (threads)",
+                  "Usar Web Workers / worker_threads para tarefas pesadas",
+                  "Entender o custo de comunicação entre threads"
+                ],
+                "theory": [
+                  {
+                    "h": "Concorrência não é paralelismo",
+                    "text": "O event loop é concorrente: atende várias requisições, mas executa uma de cada vez. Paralelismo é executar várias coisas ao mesmo tempo em núcleos diferentes — isso exige threads."
+                  },
+                  {
+                    "h": "Web Workers e worker_threads",
+                    "text": "Web Workers (navegador) e worker_threads (Node) rodam em threads separadas com memória própria. São ideais para tarefas pesadas (criptografia, cálculo) que travaria a thread principal. A comunicação é por mensagens, não por variáveis compartilhadas."
+                  },
+                  {
+                    "h": "O custo da comunicação",
+                    "text": "Threads não compartilham memória: enviar dados custa cópia (structured clone). Para tarefas curtas, o custo de criar a thread supera o ganho. Use workers para tarefas longas e pesadas."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "// worker_threads (Node): tarefa pesada fora da thread principal\nconst { Worker, isMainThread, parentPort } = require(\"worker_threads\");\nif (isMainThread) {\n  const w = new Worker(__filename);\n  w.postMessage({ numeros: [1, 2, 3] });\n  w.on(\"message\", (r) => console.log(\"resultado:\", r));\n} else {\n  parentPort.on(\"message\", (d) => parentPort.postMessage(d.numeros.reduce((a, n) => a + n, 0)));\n}"
+                  }
+                ],
+                "pitfalls": [
+                  "Usar worker para tarefa de 1 ms: o custo de criar a thread é maior que o ganho.",
+                  "Esperar compartilhar variáveis entre threads: cada thread tem sua memória.",
+                  "Bloquear a thread principal com cálculo pesado: o UI trava."
+                ],
+                "exercises": [
+                  {
+                    "id": "s5-l14-e1",
+                    "title": "Concorrência vs paralelismo",
+                    "type": "concept",
+                    "statement": "O event loop é concorrente ou paralelo? Explique.",
+                    "hints": {
+                      "conceptual": "Concorrência: várias tarefas intercaladas. Paralelismo: várias ao mesmo tempo.",
+                      "structural": "Event loop: uma thread, várias tarefas intercaladas. Paralelismo precisa de threads."
+                    },
+                    "solution": "Event loop é concorrente (uma thread intercala tarefas), não paralelo (não executa ao mesmo tempo).",
+                    "solutionNote": "Intercalar ≠ executar ao mesmo tempo."
+                  },
+                  {
+                    "id": "s5-l14-e2",
+                    "title": "Debug: o UI que travou",
+                    "type": "debug",
+                    "statement": "Um cálculo de 5 segundos travou a interface inteira. Qual a solução?",
+                    "hints": {
+                      "conceptual": "A thread principal ficou ocupada com o cálculo.",
+                      "structural": "Mova o cálculo para um Web Worker."
+                    },
+                    "solution": "const worker = new Worker(\"calc.js\");\nworker.postMessage(dados); // thread principal livre\nworker.onmessage = (e) => mostrar(e.data);",
+                    "solutionNote": "Worker roda em thread separada: o UI não trava."
+                  },
+                  {
+                    "id": "s5-l14-e3",
+                    "title": "Quando usar worker?",
+                    "type": "code",
+                    "statement": "Liste 3 tarefas que valem um worker e 3 que não valem.",
+                    "hints": {
+                      "conceptual": "Worker vale para tarefas longas e pesadas.",
+                      "structural": "Valem: criptografia, cálculo, processamento de imagem. Não valem: clique, requisição rápida, render."
+                    },
+                    "solution": "Valem: criptografia, cálculo pesado, processamento de imagem.\nNão valem: clique, requisição rápida, render de UI.",
+                    "solutionNote": "O custo de criar a thread só compensa em tarefas longas."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o cálculo que travou a página",
+                  "text": "Um cálculo de 5 segundos travou a interface inteira: o usuário não clicava em nada. Movido para um Web Worker, o cálculo rodou em thread separada e o UI ficou responsivo. Concorrência intercala; paralelismo executa ao mesmo tempo — e o worker é o que separa os dois.",
+                  "code": "const worker = new Worker(\"calc.js\");\nworker.postMessage(dados); // thread principal livre"
+                }
               }
             ]
           }
@@ -3468,6 +4872,84 @@ const CURRICULUM = [
                     solutionNote: "Cache sem TTL é um bug esperando acontecer."
                   }
                 ]
+              },
+              {
+                "id": "s5-l15",
+                "title": "Dead letter queues e retry com backoff exponencial",
+                "duration": "18 min",
+                "objectives": [
+                  "Usar DLQ para mensagens que falham repetidamente",
+                  "Aplicar backoff exponencial no retry",
+                  "Evitar retry infinito e tempestade de retentativas"
+                ],
+                "theory": [
+                  {
+                    "h": "DLQ: a fila das mensagens difíceis",
+                    "text": "Quando uma mensagem falha 3 vezes, ela vai para a dead letter queue (DLQ) em vez de voltar para a fila principal. A DLQ é o estacionamento das mensagens problemáticas: você inspeciona e decide o que fazer, sem travar o processamento das outras."
+                  },
+                  {
+                    "h": "Backoff exponencial",
+                    "text": "Retry imediato pode sobrecarregar o serviço que já está caído. Backoff exponencial espera 1s, 2s, 4s, 8s... — cada tentativa espera o dobro. O serviço tem tempo de se recuperar entre as tentativas."
+                  },
+                  {
+                    "h": "Limite de tentativas",
+                    "text": "Retry sem limite vira tempestade: 100 mensagens falhando geram 100 retentativas por segundo. Limite (ex.: 3 tentativas) + DLQ resolve: depois do limite, a mensagem estaciona."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "async function processarComRetry(mensagem, tentativas = 3) {\n  for (let i = 0; i < tentativas; i++) {\n    try { return await processar(mensagem); }\n    catch (e) {\n      if (i === tentativas - 1) { await filaDLQ.enviar(mensagem); return; }\n      await dormir(1000 * 2 ** i); // 1s, 2s, 4s...\n    }\n  }\n}"
+                  }
+                ],
+                "pitfalls": [
+                  "Retry sem limite: tempestade de retentativas derruba o serviço.",
+                  "Retry imediato: o serviço caído recebe mais carga, não menos.",
+                  "Sem DLQ: mensagem difícil volta para a fila e trava tudo."
+                ],
+                "exercises": [
+                  {
+                    "id": "s5-l15-e1",
+                    "title": "O que é uma DLQ?",
+                    "type": "concept",
+                    "statement": "Defina dead letter queue e quando ela é usada.",
+                    "hints": {
+                      "conceptual": "É uma fila de estacionamento para mensagens que falham repetidamente.",
+                      "structural": "Depois de N tentativas, a mensagem vai para a DLQ em vez de voltar."
+                    },
+                    "solution": "DLQ: fila onde estacionam mensagens que falharam N vezes. Você inspeciona e decide: reprocessar ou descartar.",
+                    "solutionNote": "DLQ separa o problema do fluxo principal."
+                  },
+                  {
+                    "id": "s5-l15-e2",
+                    "title": "Debug: a tempestade de retries",
+                    "type": "debug",
+                    "statement": "Um serviço caído recebeu 10 mil retentativas por segundo e nunca se recuperou. Qual a correção?",
+                    "hints": {
+                      "conceptual": "Retry imediato sem limite sobrecarrega o serviço caído.",
+                      "structural": "Backoff exponencial (1s, 2s, 4s) + limite de tentativas."
+                    },
+                    "solution": "await dormir(1000 * 2 ** tentativa); // espera dobra a cada tentativa",
+                    "solutionNote": "Dar respiro ao serviço que está caído."
+                  },
+                  {
+                    "id": "s5-l15-e3",
+                    "title": "Retry com backoff",
+                    "type": "code",
+                    "statement": "Escreva uma função que tenta 3 vezes, esperando 1s, 2s e 4s entre as tentativas.",
+                    "hints": {
+                      "conceptual": "O espera dobra a cada tentativa: 1000 * 2 ** i.",
+                      "structural": "for (let i = 0; i < 3; i++) { try { ... } catch { await dormir(1000 * 2 ** i); } }"
+                    },
+                    "solution": "async function comRetry(fn) {\n  for (let i = 0; i < 3; i++) {\n    try { return await fn(); }\n    catch (e) { if (i === 2) throw e; await dormir(1000 * 2 ** i); }\n  }\n}",
+                    "solutionNote": "Backoff exponencial: 1s, 2s, 4s."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: a mensagem que travou a fila",
+                  "text": "Uma mensagem com dado inválido falhava e voltava para a fila, travando o processamento de todas as outras. Com DLQ, depois de 3 tentativas ela estacionou e a fila fluiu. Backoff exponencial deu tempo ao serviço de se recuperar. Retry sem limite é tempestade; com limite e DLQ, é resiliência.",
+                  "code": "if (tentativas >= 3) await filaDLQ.enviar(mensagem);"
+                }
               }
             ]
           },
@@ -3682,6 +5164,84 @@ const CURRICULUM = [
                     solutionNote: "Trocar busca linear por Set transforma O(n²) em O(n)."
                   }
                 ]
+              },
+              {
+                "id": "s5-l16",
+                "title": "CDN e cache distribuído: velocidade global",
+                "duration": "18 min",
+                "objectives": [
+                  "Entender o que é uma CDN e por que ela acelera o acesso",
+                  "Usar cache distribuído (Redis) entre instâncias",
+                  "Invalidar cache de forma consistente"
+                ],
+                "theory": [
+                  {
+                    "h": "CDN: o conteúdo perto do usuário",
+                    "text": "Uma CDN guarda cópias do conteúdo em servidores espalhados pelo mundo. O usuário baixa do servidor mais próximo, não do seu servidor único. Para arquivos estáticos (imagens, JS, CSS), a CDN reduz a latência de segundos para milissegundos."
+                  },
+                  {
+                    "h": "Cache distribuído",
+                    "text": "Com várias instâncias do app, um cache local não se vê entre elas. Redis (ou Memcached) é um cache compartilhado: qualquer instância lê e escreve no mesmo lugar. A consistência vem da fonte única."
+                  },
+                  {
+                    "h": "Invalidação",
+                    "text": "Cache sem invalidação serve dado velho. Ao atualizar o dado, invalide a chave correspondente. TTL é o seguro: mesmo esquecendo de invalidar, o dado expira sozinho."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "// cache distribuído: qualquer instância lê o mesmo lugar\nasync function main() {\n  const valor = await redis.get(\"usuario:42\");\n  if (!valor) { const v = await buscarDoBanco(42); await redis.set(\"usuario:42\", v, { EX: 60 }); return v; }\n  return JSON.parse(valor);\n}\nmain();"
+                  }
+                ],
+                "pitfalls": [
+                  "Cache local com várias instâncias: cada uma tem seu próprio cache, dados diferentes.",
+                  "CDN sem cache-control: o navegador baixa tudo de novo toda vez.",
+                  "Invalidar só no frontend: o backend continua servindo o velho."
+                ],
+                "exercises": [
+                  {
+                    "id": "s5-l16-e1",
+                    "title": "O que é uma CDN?",
+                    "type": "concept",
+                    "statement": "Defina CDN e diga quando ela ajuda mais.",
+                    "hints": {
+                      "conceptual": "Rede de servidores espalhados que guarda cópias do conteúdo.",
+                      "structural": "Ajuda mais em arquivos estáticos e latência global."
+                    },
+                    "solution": "CDN: rede de servidores com cópias do conteúdo perto do usuário. Ajuda em arquivos estáticos e latência.",
+                    "solutionNote": "Perto do usuário = menos milissegundos."
+                  },
+                  {
+                    "id": "s5-l16-e2",
+                    "title": "Debug: o cache que divergiu",
+                    "type": "debug",
+                    "statement": "Duas instâncias do app mostraram preços diferentes do mesmo produto. Por quê?",
+                    "hints": {
+                      "conceptual": "Cada instância tinha seu próprio cache local.",
+                      "structural": "Use cache distribuído (Redis) compartilhado por todas."
+                    },
+                    "solution": "const valor = await redis.get(\"produto:1\"); // fonte única para todas as instâncias",
+                    "solutionNote": "Cache local não se vê entre instâncias."
+                  },
+                  {
+                    "id": "s5-l16-e3",
+                    "title": "Cache com TTL",
+                    "type": "code",
+                    "statement": "Escreva um cache com TTL de 60 segundos para uma função de busca.",
+                    "hints": {
+                      "conceptual": "Guarde valor + expiração; se expirado, busque de novo.",
+                      "structural": "const cache = new Map(); if (item && Date.now() < item.expira) return item.valor;"
+                    },
+                    "solution": "const cache = new Map();\nasync function buscarComCache(id) {\n  const item = cache.get(id);\n  if (item && Date.now() < item.expira) return item.valor;\n  const valor = await buscarDoBanco(id);\n  cache.set(id, { valor, expira: Date.now() + 60 * 1000 });\n  return valor;\n}",
+                    "solutionNote": "TTL garante que o dado expira sozinho."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o usuário do Japão que esperava 2 segundos",
+                  "text": "Um usuário no Japão esperava 2 segundos por cada imagem: o servidor estava no Brasil. Com CDN, a imagem veio do servidor mais próximo e a espera caiu para 100 ms. Cache distribuído resolveu o mesmo problema entre instâncias: todas liam do Redis, não de caches locais divergentes.",
+                  "code": "const valor = await redis.get(\"usuario:42\"); // fonte única"
+                }
               }
             ]
           }
@@ -4038,6 +5598,84 @@ const CURRICULUM = [
                     solutionNote: "Secrets ficam criptografados no GitHub e não aparecem no código."
                   }
                 ]
+              },
+              {
+                "id": "s6-l13",
+                "title": "Event-driven architecture e CQRS",
+                "duration": "20 min",
+                "objectives": [
+                  "Entender quando eventos desacoplam melhor que chamadas diretas",
+                  "Distinguir comando de consulta (CQRS)",
+                  "Aplicar eventos sem complicar o que é simples"
+                ],
+                "theory": [
+                  {
+                    "h": "Event-driven: comunicar por eventos",
+                    "text": "Em vez de A chamar B diretamente, A publica um evento (\"pedido criado\") e B reage. O produtor não conhece o consumidor: desacoplamento total. É ideal quando vários serviços precisam reagir à mesma coisa."
+                  },
+                  {
+                    "h": "CQRS: separar escrita de leitura",
+                    "text": "CQRS (Command Query Responsibility Segregation) separa o modelo de escrita (comandos: criar, atualizar) do modelo de leitura (consultas: relatórios). Cada um otimizado para seu trabalho: escrita consistente, leitura rápida."
+                  },
+                  {
+                    "h": "Quando não usar",
+                    "text": "Eventos e CQRS adicionam complexidade: filas, eventual consistency, debugging mais difícil. Para um sistema pequeno, uma chamada direta é melhor. Eventos valem quando há vários consumidores ou quando a escrita e a leitura têm necessidades muito diferentes."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "// event-driven: o produtor publica, os consumidores reagem\nawait broker.publicar(\"pedido.criado\", { pedidoId: 42 });\n// consumidor 1: enviar email\n// consumidor 2: atualizar estoque\n// consumidor 3: registrar métrica\n// o produtor não sabe quem escuta"
+                  }
+                ],
+                "pitfalls": [
+                  "Evento para tudo: sistema pequeno vira rede de filas difícil de debugar.",
+                  "CQRS sem necessidade: duas bases de dados para um CRUD simples.",
+                  "Eventual consistency sem avisar: o usuário vê dado velho e acha bug."
+                ],
+                "exercises": [
+                  {
+                    "id": "s6-l13-e1",
+                    "title": "Evento ou chamada direta?",
+                    "type": "concept",
+                    "statement": "Quando usar evento em vez de chamada direta?",
+                    "hints": {
+                      "conceptual": "Quando vários consumidores precisam reagir à mesma coisa.",
+                      "structural": "Evento desacopla: o produtor não conhece os consumidores."
+                    },
+                    "solution": "Evento quando há vários consumidores ou quando o produtor não deve conhecer quem escuta.",
+                    "solutionNote": "Desacoplamento é o ganho; complexidade é o custo."
+                  },
+                  {
+                    "id": "s6-l13-e2",
+                    "title": "Debug: o evento que ninguém ouviu",
+                    "type": "debug",
+                    "statement": "Um evento \"pedido.criado\" foi publicado, mas o email não chegou. O que verificar?",
+                    "hints": {
+                      "conceptual": "O consumidor pode não estar inscrito no tópico certo.",
+                      "structural": "Verifique o nome do evento e se o consumidor está rodando."
+                    },
+                    "solution": "await broker.publicar(\"pedido.criado\", { pedidoId: 42 }); // nome exato do evento\n// consumidor: broker.assinar(\"pedido.criado\", enviarEmail);",
+                    "solutionNote": "Evento é contrato: nome e formato precisam bater."
+                  },
+                  {
+                    "id": "s6-l13-e3",
+                    "title": "CQRS na prática",
+                    "type": "code",
+                    "statement": "Separe um sistema de pedidos em comandos (escrita) e consultas (leitura).",
+                    "hints": {
+                      "conceptual": "Comandos mudam estado; consultas só leem.",
+                      "structural": "criarPedido() => comando; listarPedidos() => consulta."
+                    },
+                    "solution": "// comandos (escrita)\nasync function criarPedido(dados) { /* valida e grava */ }\n// consultas (leitura)\nasync function listarPedidos(filtros) { /* só lê, otimizado */ }",
+                    "solutionNote": "Escrita e leitura têm necessidades diferentes."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o pedido que disparou 5 serviços",
+                  "text": "Um pedido criado precisava enviar email, atualizar estoque, registrar métrica e gerar relatório. Com chamadas diretas, o código do pedido conhecia os 5 serviços. Com eventos, o pedido só publica \"pedido.criado\" e cada serviço reage por conta própria. Adicionar um novo consumidor não tocou no código do pedido.",
+                  "code": "await broker.publicar(\"pedido.criado\", { pedidoId: 42 });"
+                }
               }
             ]
           },
@@ -4148,6 +5786,84 @@ const CURRICULUM = [
                     solutionNote: "Volume separa dados do container: reiniciar não apaga nada."
                   }
                 ]
+              },
+              {
+                "id": "s6-l14",
+                "title": "Docker avançado: volumes, redes e healthchecks",
+                "duration": "18 min",
+                "objectives": [
+                  "Usar volumes para persistir dados fora do container",
+                  "Conectar containers com redes internas",
+                  "Configurar healthchecks para saber se o serviço está pronto"
+                ],
+                "theory": [
+                  {
+                    "h": "Volumes: dados que sobrevivem ao container",
+                    "text": "Container é efêmero: ao parar, perde os dados. Volumes montam um diretório do host (ou nomeado) dentro do container, persistindo os dados entre reinícios e atualizações. Banco de dados sem volume é banco que some a cada deploy."
+                  },
+                  {
+                    "h": "Redes: containers que se falam",
+                    "text": "Containers na mesma rede se resolvem pelo nome do serviço (ex.: http://db:5432). Sem rede, cada container precisa de IP fixo. Compose cria a rede automaticamente quando os serviços estão no mesmo arquivo."
+                  },
+                  {
+                    "h": "Healthcheck: pronto de verdade",
+                    "text": "Healthcheck testa se o serviço está respondendo (ex.: curl /health). O Docker só marca o container como healthy quando o teste passa — e o app só sobe depois que o banco está pronto, não só iniciado."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "yaml",
+                    "code": "services:\n  app:\n    build: .\n    depends_on:\n      db:\n        condition: service_healthy\n  db:\n    image: postgres:16\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n      retries: 5\nvolumes:\n  pgdata:"
+                  }
+                ],
+                "pitfalls": [
+                  "Banco sem volume: dados somem a cada atualização.",
+                  "depends_on sem healthcheck: app sobe antes do banco estar pronto.",
+                  "Volume anônimo sem nome: difícil achar onde os dados estão."
+                ],
+                "exercises": [
+                  {
+                    "id": "s6-l14-e1",
+                    "title": "Por que volume?",
+                    "type": "concept",
+                    "statement": "Por que um banco de dados precisa de volume no Docker?",
+                    "hints": {
+                      "conceptual": "Container é efêmero: parar apaga os dados.",
+                      "structural": "Volume monta um diretório persistente do host."
+                    },
+                    "solution": "Container é efêmero; volume persiste os dados fora dele, sobrevivendo a reinícios.",
+                    "solutionNote": "Sem volume, o banco some a cada deploy."
+                  },
+                  {
+                    "id": "s6-l14-e2",
+                    "title": "Debug: o app subiu antes do banco",
+                    "type": "debug",
+                    "statement": "O app falhou ao iniciar porque o banco ainda não estava pronto. Qual a correção?",
+                    "hints": {
+                      "conceptual": "depends_on só espera o container iniciar, não o serviço estar pronto.",
+                      "structural": "Use healthcheck + condition: service_healthy."
+                    },
+                    "solution": "depends_on:\n  db:\n    condition: service_healthy\n# + healthcheck no db com pg_isready",
+                    "solutionNote": "Healthy = respondendo, não só iniciado."
+                  },
+                  {
+                    "id": "s6-l14-e3",
+                    "title": "Monte um volume",
+                    "type": "code",
+                    "statement": "Escreva o trecho de Compose que monta um volume nomeado `pgdata` no Postgres.",
+                    "hints": {
+                      "conceptual": "volumes: - pgdata:/caminho/dentro/do/container",
+                      "structural": "volumes:\n  - pgdata:/var/lib/postgresql/data\nvolumes:\n  pgdata:"
+                    },
+                    "solution": "services:\n  db:\n    image: postgres:16\n    volumes:\n      - pgdata:/var/lib/postgresql/data\nvolumes:\n  pgdata:",
+                    "solutionNote": "Volume nomeado persiste e é gerenciado pelo Docker."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o banco que sumiu no deploy",
+                  "text": "Um banco rodava dentro do container e, ao atualizar a imagem, os dados sumiam. Com volume montado, os dados viviam fora do container e sobreviveram a qualquer atualização. Healthcheck fez o app esperar o banco estar pronto, não só iniciado. Docker sem volume é dado que some.",
+                  "code": "volumes:\n  - pgdata:/var/lib/postgresql/data"
+                }
               }
             ]
           }
@@ -4212,6 +5928,84 @@ const CURRICULUM = [
                     solutionNote: "Review bom prioriza correção sobre formatação."
                   }
                 ]
+              },
+              {
+                "id": "s6-l15",
+                "title": "Code review eficaz: comentários e feedback",
+                "duration": "16 min",
+                "objectives": [
+                  "Escrever comentários que ajudam, não que julgam",
+                  "Revisar lógica, testes e edge cases — não só estilo",
+                  "Dar feedback que faz o autor crescer"
+                ],
+                "theory": [
+                  {
+                    "h": "Comente o porquê, não o quê",
+                    "text": "O código mostra o quê; o comentário explica o porquê. \"Aqui tratamos o caso de estoque zero porque o cliente relatou\" vale mais que \"incrementa contador\". Pergunte em vez de afirmar: \"E se o array estiver vazio?\" faz o autor pensar."
+                  },
+                  {
+                    "h": "O que revisar primeiro",
+                    "text": "Lógica e comportamento antes de estilo. Um bug de off-by-one importa mais que uma variável mal nomeada. Estilo é do linter; lógica é do humano. Revise: o que faz, os testes cobrem, os edge cases foram pensados."
+                  },
+                  {
+                    "h": "Feedback que constrói",
+                    "text": "Aponte o problema e sugira a solução. \"Esse if pode ser invertido para ler melhor\" é melhor que \"ruim\". Elogie o que está bom: review não é só caça a erros — é onde o conhecimento do time se multiplica."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "markdown",
+                    "code": "## Review: PR #42\n\n✅ Boa separação de responsabilidades no novo módulo.\n\n❓ E se `pedidos` estiver vazio? O loop retorna `undefined`?\n\n💡 Sugestão: extrair `calcularTotal` para uma função testável.\n\nAprovado com as mudanças acima."
+                  }
+                ],
+                "pitfalls": [
+                  "Comentar só estilo: o linter já faz isso.",
+                  "Afirmação sem pergunta: o autor se defende em vez de pensar.",
+                  "Aprovar sem ler: o review vira formalidade."
+                ],
+                "exercises": [
+                  {
+                    "id": "s6-l15-e1",
+                    "title": "Bom ou ruim?",
+                    "type": "concept",
+                    "statement": "Qual comentário é melhor: \"Esse código está errado\" ou \"E se o array estiver vazio?\"",
+                    "hints": {
+                      "conceptual": "Pergunta faz o autor pensar; afirmação faz ele se defender.",
+                      "structural": "Pergunte o porquê e o edge case, não julgue o código."
+                    },
+                    "solution": "\"E se o array estiver vazio?\" — pergunta faz o autor pensar sobre o edge case.",
+                    "solutionNote": "Pergunta > afirmação."
+                  },
+                  {
+                    "id": "s6-l15-e2",
+                    "title": "Debug: o review que não pegou nada",
+                    "type": "debug",
+                    "statement": "Um PR de 800 linhas foi aprovado sem ler e o bug chegou ao usuário. Qual o erro do processo?",
+                    "hints": {
+                      "conceptual": "Aprovar sem ler é formalidade.",
+                      "structural": "Leia o diff, rode os testes, pergunte sobre edge cases."
+                    },
+                    "solution": "Review é leitura ativa: diff, testes e edge cases. Aprovar sem ler não é review.",
+                    "solutionNote": "Review bom lê; review ruim só aprova."
+                  },
+                  {
+                    "id": "s6-l15-e3",
+                    "title": "Escreva um review",
+                    "type": "code",
+                    "statement": "Escreva um comentário de review que aponte um problema e sugira a solução.",
+                    "hints": {
+                      "conceptual": "Problema + sugestão + pergunta sobre edge case.",
+                      "structural": "\"💡 Sugestão: extrair X para função testável. E se o array estiver vazio?\""
+                    },
+                    "solution": "💡 Sugestão: extrair `calcularTotal` para uma função testável. E se `pedidos` estiver vazio? O retorno é `undefined`?",
+                    "solutionNote": "Problema, sugestão e edge case."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o review que pegou o off-by-one",
+                  "text": "Um PR de 800 linhas foi aprovado sem ler. O bug de off-by-one chegou ao usuário. Um review ativo — diff, testes e edge cases — teria pegado em 5 minutos. Review não é formalidade: é onde o conhecimento do time se multiplica e o bug morre antes de produção.",
+                  "code": "// review bom: pergunta, não afirma\n// \"E se pedidos estiver vazio? O loop retorna undefined?\""
+                }
               }
             ]
           },
@@ -4374,6 +6168,84 @@ const CURRICULUM = [
                     solutionNote: "Versão com significado facilita deploy e rollback."
                   }
                 ]
+              },
+              {
+                "id": "s6-l16",
+                "title": "Testes E2E e automação de entrega",
+                "duration": "18 min",
+                "objectives": [
+                  "Entender o que é um teste de ponta a ponta",
+                  "Automatizar a entrega com CI/CD",
+                  "Equilibrar a pirâmide: unitários, integração e E2E"
+                ],
+                "theory": [
+                  {
+                    "h": "E2E: do clique ao banco",
+                    "text": "Um teste E2E simula o usuário: abre a página, clica, preenche, verifica o resultado. Ele testa o sistema inteiro junto — e é o mais lento e frágil. Use poucos, nos fluxos críticos (login, compra, checkout)."
+                  },
+                  {
+                    "h": "Automação de entrega",
+                    "text": "CI roda testes a cada push; CD faz deploy automático quando os testes passam. O pipeline é a rede de segurança: build → test → lint → deploy. Sem automação, cada deploy é uma aposta manual."
+                  },
+                  {
+                    "h": "A pirâmide",
+                    "text": "Base larga de unitários (rápidos, muitos), meio de integração (menos), topo de E2E (poucos, críticos). Inverter a pirâmide — muitos E2E e poucos unitários — deixa o feedback lento e os bugs difíceis de localizar."
+                  }
+                ],
+                "code": [
+                  {
+                    "lang": "javascript",
+                    "code": "// teste E2E: simula o usuário\ntest(\"usuário compra um produto\", async ({ page }) => {\n  await page.goto(\"/\");\n  await page.fill(\"#email\", \"ana@teste.com\");\n  await page.click(\"#comprar\");\n  await expect(page.locator(\".confirmacao\")).toBeVisible();\n});"
+                  }
+                ],
+                "pitfalls": [
+                  "Muitos E2E e poucos unitários: feedback lento e frágil.",
+                  "E2E para tudo: cada mudança quebra 20 testes.",
+                  "Deploy manual sem CI: cada entrega é uma aposta."
+                ],
+                "exercises": [
+                  {
+                    "id": "s6-l16-e1",
+                    "title": "O que é um teste E2E?",
+                    "type": "concept",
+                    "statement": "Defina teste de ponta a ponta e dê um exemplo de fluxo crítico.",
+                    "hints": {
+                      "conceptual": "Simula o usuário do clique ao banco.",
+                      "structural": "Ex.: login, compra, checkout — fluxos que o usuário faz."
+                    },
+                    "solution": "E2E simula o usuário do clique ao banco. Fluxos críticos: login, compra, checkout.",
+                    "solutionNote": "Poucos E2E, nos fluxos que importam."
+                  },
+                  {
+                    "id": "s6-l16-e2",
+                    "title": "Debug: a pirâmide invertida",
+                    "type": "debug",
+                    "statement": "Um projeto tem 200 testes E2E e 2 unitários. Qual o problema?",
+                    "hints": {
+                      "conceptual": "E2E são lentos e frágeis; unitários são rápidos e estáveis.",
+                      "structural": "Inverta: base larga de unitários, topo pequeno de E2E."
+                    },
+                    "solution": "Pirâmide invertida: feedback lento, bugs difíceis de localizar. Base larga de unitários, topo pequeno de E2E.",
+                    "solutionNote": "Muitos E2E = feedback lento."
+                  },
+                  {
+                    "id": "s6-l16-e3",
+                    "title": "Escreva um E2E",
+                    "type": "code",
+                    "statement": "Escreva um teste E2E que abre a página, faz login e verifica a confirmação.",
+                    "hints": {
+                      "conceptual": "page.goto, page.fill, page.click, expect.",
+                      "structural": "await page.goto(\"/\"); await page.fill(\"#email\", \"...\"); await page.click(\"#entrar\");"
+                    },
+                    "solution": "test(\"login funciona\", async ({ page }) => {\n  await page.goto(\"/login\");\n  await page.fill(\"#email\", \"ana@teste.com\");\n  await page.click(\"#entrar\");\n  await expect(page.locator(\".dashboard\")).toBeVisible();\n});",
+                    "solutionNote": "E2E simula o usuário de ponta a ponta."
+                  }
+                ],
+                "deepDive": {
+                  "title": "Caso real: o deploy manual que quebrou sexta à noite",
+                  "text": "Um deploy manual de sexta à noite quebrou o site e ninguém percebeu até segunda. Com CI/CD, cada push roda os testes e só faz deploy se passar. A automação transformou deploy de aposta em rotina — e sexta à noite voltou a ser só sexta à noite.",
+                  "code": "// CI: build → test → lint → deploy automático\n// sem automação, cada deploy é uma aposta manual"
+                }
               }
             ]
           }
