@@ -6968,7 +6968,7 @@ const CURRICULUM = [
                 ],
                 deepDive: {
                   title: "Caso real: o comentário que virou script",
-                  text: "Um usuário postou `<script>alert(\"hack\")</script>` como comentário e o script rodou para todos os visitantes — incluindo o admin. Sem escape, texto vira código. Com `esc()` na saída, o `<` vira `&lt;` e o navegador exibe o texto em vez de executá-lo. SQL injection é o mesmo princípio: nunca confie no input do usuário.",
+                  text: "Um usuário postou `<script>alert(\"hack\")<\/script>` como comentário e o script rodou para todos os visitantes — incluindo o admin. Sem escape, texto vira código. Com `esc()` na saída, o `<` vira `&lt;` e o navegador exibe o texto em vez de executá-lo. SQL injection é o mesmo princípio: nunca confie no input do usuário.",
                   code: "function esc(s) {\n  return s.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\n}\n// exibir esc(comentario) — texto vira texto, não código"
                 },
                 pitfalls: [
