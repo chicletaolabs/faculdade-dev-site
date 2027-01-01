@@ -151,6 +151,31 @@
   .login-input{width:100%;background:var(--bg-2);border:1px solid var(--border);border-radius:9px;color:var(--text);padding:10px 12px;font-size:14px;margin-top:10px}
   .login-input:focus{outline:2px solid var(--accent-2)}
   .sem-strip{display:block}
+  /* ---------- Aula: layout em duas colunas (PC) ---------- */
+  .lesson-layout{display:flex;gap:28px;align-items:flex-start}
+  .lesson-main{flex:1;min-width:0}
+  .lesson-side{width:320px;flex-shrink:0;position:sticky;top:20px}
+  .lesson-side .side-card{margin-bottom:14px}
+  .lesson-side .check-item{padding:8px 0}
+  .lesson-row.locked{opacity:.62}
+  .lesson-row.locked:hover{border-color:var(--border)}
+  .summary-box{background:linear-gradient(135deg,#151a2b,#171b24)}
+  .summary-box ul{margin-top:8px}
+  .summary-box li{margin:5px 0}
+  @media (min-width:1100px){
+    body{font-size:16px}
+    main{max-width:1240px;padding:32px 48px 90px}
+    h1.page{font-size:32px}
+    h2{font-size:22px}
+    pre{padding:18px 20px}
+    pre code{font-size:14px}
+    .ex{padding:22px 24px}
+    .card{padding:22px 24px}
+  }
+  @media (max-width:860px){
+    .lesson-layout{flex-direction:column}
+    .lesson-side{width:100%;position:static;order:-1}
+  }
   @media (max-width:860px){
     .app{flex-direction:column}
     aside{width:100%;height:auto;position:static;max-height:none;padding:14px 14px 10px;border-right:none;border-bottom:1px solid var(--border)}
@@ -229,8 +254,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Algoritmo é receita, não código", text: "Um algoritmo é uma sequência finita e ordenada de passos que resolve um problema. Um programa é apenas um algoritmo escrito numa linguagem que o computador entende. Se o algoritmo está errado, o programa estará errado — não importa quão bonito o código seja." },
                   { h: "Exemplo: somar dois números", text: "Antes de qualquer linguagem, escreva os passos em linguagem natural ou pseudocódigo. Repare que cada passo é inequívoco: não há 'faça a conta' — há 'some o valor de A com o valor de B'." },
-                  { h: "Pseudocódigo", text: "Pseudocódigo é uma linguagem intermediária: nem português puro, nem código de verdade. Use-o para planejar. Se você não consegue escrever o algoritmo em pseudocódigo, ainda não entendeu o problema." }
-                ],
+                  { h: "Pseudocódigo", text: "Pseudocódigo é uma linguagem intermediária: nem português puro, nem código de verdade. Use-o para planejar. Se você não consegue escrever o algoritmo em pseudocódigo, ainda não entendeu o problema." },
+                
+                  { h: "Na prática: pense antes de codar", text: "Antes de escrever qualquer código, desenhe o algoritmo em palavras: entrada, passos e saída. Um algoritmo claro evita metade dos bugs — e é o que separa quem copia código de quem resolve problemas." }],
                 code: [
                   { lang: "pseudocódigo", code: "ALGORITMO SomarDoisNumeros\n  ENTRADA: A, B\n  SAÍDA: resultado\n\n  1. Ler o valor de A\n  2. Ler o valor de B\n  3. Calcular resultado = A + B\n  4. Exibir resultado\nFIM" },
                   { lang: "javascript", code: "// O mesmo algoritmo, agora em JavaScript:\nconst A = 10;\nconst B = 5;\nconst resultado = A + B;\nconsole.log(resultado); // 15" }
@@ -294,8 +320,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Variável é um rótulo, não uma caixa", text: "Pense na variável como um nome colado num valor. Quando você faz `let idade = 25`, o nome `idade` passa a apontar para o valor 25. Reatribuir muda o apontamento, não o valor antigo." },
                   { h: "let, const e var", text: "`const` é para valores que não mudam (use por padrão). `let` é para valores que mudam. `var` é legado: tem escopo de função e causa bugs silenciosos — evite em código novo." },
-                  { h: "Tipos primitivos", text: "number (inclui decimais), string (texto entre aspas), boolean (true/false), null (ausência intencional) e undefined (valor ainda não atribuído). O JavaScript é fracamente tipado: a variável pode mudar de tipo — e isso é fonte de bugs." }
-                ],
+                  { h: "Tipos primitivos", text: "number (inclui decimais), string (texto entre aspas), boolean (true/false), null (ausência intencional) e undefined (valor ainda não atribuído). O JavaScript é fracamente tipado: a variável pode mudar de tipo — e isso é fonte de bugs." },
+                
+                  { h: "Na prática: escolha o tipo certo", text: "Na dúvida, use number para cálculos, string para texto e boolean para decisões. Tipos errados geram bugs silenciosos: \"5\" + 3 vira \"53\", não 8. Verifique o tipo com typeof quando algo estranho aparecer." }],
                 code: [
                   { lang: "javascript", code: "const nome = 'Ana';        // string — const: não muda\nlet idade = 25;           // number — let: pode mudar\nidade = 26;              // ok\n\nconsole.log(typeof nome);   // 'string'\nconsole.log(typeof idade);  // 'number'\nconsole.log(typeof null);   // 'object'  <-- bug histórico do JS!" }
                 ],
@@ -358,8 +385,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Aritméticos", text: "+ soma, - subtrai, * multiplica, / divide, % resto, ** potência. O % é o mais subestimado: ele responde 'o que sobra?' — essencial para verificar paridade e ciclos." },
                   { h: "Comparação e lógicos", text: "=== compara valor E tipo (use sempre). == compara só valor e converte tipos — fonte clássica de bugs. && (e), || (ou) e ! (não) combinam condições." },
-                  { h: "Precedência", text: "* e / antes de + e -, parênteses antes de tudo. Quando em dúvida, use parênteses: eles custam nada e documentam a intenção." }
-                ],
+                  { h: "Precedência", text: "* e / antes de + e -, parênteses antes de tudo. Quando em dúvida, use parênteses: eles custam nada e documentam a intenção." },
+                
+                  { h: "Na prática: operadores em código real", text: "Operadores de comparação e lógicos aparecem em toda validação: idade >= 18, senha.length >= 8, usuario && usuario.ativo. Escreva condições legíveis — se precisar de parênteses, use-os sem medo." }],
                 code: [
                   { lang: "javascript", code: "console.log(2 + 3 * 4);      // 14  (multiplicação primeiro)\nconsole.log((2 + 3) * 4);  // 20  (parênteses mudam tudo)\nconsole.log(7 % 3);         // 1   (resto de 7 dividido por 3)\nconsole.log(2 ** 3);        // 8   (2 elevado a 3)\nconsole.log(5 === '5');     // false (tipos diferentes)\nconsole.log(5 == '5');     // true  (evite! conversão implícita)" }
                 ],
@@ -431,8 +459,9 @@ const CURRICULUM = [
                   {
                     "h": "Formatar para o usuário",
                     "text": "toFixed(2) arredonda para 2 casas. Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }) formata R$ 1.234,56 corretamente, com separador de milhar e vírgula decimal."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: dinheiro não é float", text: "Use centavos como inteiro (1999, não 19.99) para evitar erros de arredondamento: 0.1 + 0.2 !== 0.3 em JavaScript. Para exibição, formate com Intl.NumberFormat — nunca com concatenação manual de vírgula." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -509,8 +538,9 @@ const CURRICULUM = [
                   {
                     "h": "Parênteses decidem",
                     "text": "a && b || c && d avalia como (a && b) || (c && d) porque && tem prioridade. Sem parênteses, a leitura fica ambígua — use parênteses para deixar a intenção explícita."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: lógica booleana em decisões reais", text: "Tabelas verdade aparecem em permissões: (admin || moderador) && logado. Precedência importa: && avalia antes de ||. Quando a condição ficar confusa, quebre em variáveis nomeadas: const podeEditar = ..." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -587,8 +617,9 @@ const CURRICULUM = [
                   {
                     "h": "Cuidado com regex",
                     "text": "Regex é poderosa e difícil de ler. Para padrões simples, includes() e startsWith() são mais claros. Use regex quando o padrão tem variação (email, CEP, telefone)."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: regex para padrões, não para tudo", text: "Regex é perfeita para validar email, CPF e formatos fixos. Para texto livre, prefira includes() e indexOf() — mais simples e menos propenso a erro. Teste o padrão em um site de regex antes de usar." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -662,8 +693,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "if/else é uma bifurcação", text: "O programa testa uma condição e segue por um caminho ou outro. A regra de ouro: a condição deve ser uma pergunta com resposta sim/não, e o bloco deve ser curto o suficiente para caber na tela." },
                   { h: "Ternário: açúcar, não solução", text: "`condicao ? valorSeVerdadeiro : valorSeFalso` é ótimo para uma atribuição simples. Para lógica com mais de uma linha, if/else é mais legível." },
-                  { h: "switch para valores discretos", text: "Quando você compara a mesma variável com vários valores literais (dias da semana, códigos de erro), switch fica mais claro que uma escada de ifs. Lembre do break." }
-                ],
+                  { h: "switch para valores discretos", text: "Quando você compara a mesma variável com vários valores literais (dias da semana, códigos de erro), switch fica mais claro que uma escada de ifs. Lembre do break." },
+                
+                  { h: "Na prática: decisões encadeadas", text: "Use else if quando as condições são mutuamente exclusivas (um usuário é admin OU editor OU visitante). Para valores exatos, switch é mais legível que vários ifs. E sempre teste o caminho \"nenhum caso se encaixa\"." }],
                 code: [
                   { lang: "javascript", code: "function saudacao(hora) {\n  if (hora < 12) return 'Bom dia';\n  if (hora < 18) return 'Boa tarde';\n  return 'Boa noite';\n}\n\n// Ternário (apenas para atribuição simples):\nconst rotulo = idade >= 18 ? 'adulto' : 'menor';\n\nswitch (dia) {\n  case 0: return 'Domingo';\n  case 1: return 'Segunda';\n  default: return 'Dia inválido';\n}" }
                 ],
@@ -726,8 +758,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "while: quando não sabe quantas voltas", text: "Use while quando a repetição depende de uma condição externa (ler até o usuário digitar 'sair', tentar até conectar). A condição é testada antes de cada volta." },
                   { h: "for: quando sabe quantas voltas", text: "O for clássico (inicialização; condição; incremento) é ideal para percorrer intervalos numéricos. O for...of percorre valores de arrays/strings diretamente — prefira-o quando só precisa dos valores." },
-                  { h: "break e continue", text: "break sai do loop inteiro; continue pula para a próxima volta. Use-os para sair cedo quando encontrar o que procura — mas com moderação: muitos breaks escondem a lógica." }
-                ],
+                  { h: "break e continue", text: "break sai do loop inteiro; continue pula para a próxima volta. Use-os para sair cedo quando encontrar o que procura — mas com moderação: muitos breaks escondem a lógica." },
+                
+                  { h: "Na prática: escolha o loop certo", text: "for quando você sabe quantas vezes vai repetir; while quando depende de uma condição (ler até o arquivo acabar); for...of quando quer percorrer valores de um array. O loop errado é a causa clássica de loop infinito." }],
                 code: [
                   { lang: "javascript", code: "// for clássico: intervalo numérico\nfor (let i = 1; i <= 5; i++) {\n  console.log(i);\n}\n\n// for...of: valores de um array\nconst frutas = ['maçã', 'banana'];\nfor (const fruta of frutas) {\n  console.log(fruta);\n}\n\n// while: condição externa\nlet tentativas = 0;\nwhile (tentativas < 3) {\n  tentativas++;\n}" }
                 ],
@@ -790,8 +823,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Função é um algoritmo nomeado", text: "Tudo que você aprendeu sobre algoritmos vira função: entrada (parâmetros), passos (corpo) e saída (return). Escrever funções é escrever algoritmos reutilizáveis." },
                   { h: "Escopo: onde uma variável vive", text: "Uma variável declarada dentro de um bloco {} só existe ali dentro. Variáveis de função não vazam para fora. Isso protege você de sobrescrever coisas sem querer." },
-                  { h: "Hoisting e var", text: "Declarações de função e var são 'elevadas' (hoisted) ao topo do escopo. É por isso que var vaza de blocos — e por isso que let/const são mais seguros." }
-                ],
+                  { h: "Hoisting e var", text: "Declarações de função e var são 'elevadas' (hoisted) ao topo do escopo. É por isso que var vaza de blocos — e por isso que let/const são mais seguros." },
+                
+                  { h: "Na prática: funções que se repetem", text: "Se você escreveu o mesmo bloco 3 vezes, extraia uma função. Funções com um único propósito são fáceis de testar e de reutilizar. E lembre: variável declarada dentro da função não existe fora dela — escopo é fronteira." }],
                 code: [
                   { lang: "javascript", code: "// Declaração de função\nfunction saudacao(nome) {\n  return 'Olá, ' + nome + '!';\n}\n\n// Arrow function (equivalente, mais curta)\nconst saudacao2 = (nome) => 'Olá, ' + nome + '!';\n\n// Escopo: x não existe fora do bloco\nif (true) {\n  const x = 10;\n}\n// console.log(x); // ReferenceError!" }
                 ],
@@ -863,8 +897,9 @@ const CURRICULUM = [
                   {
                     "h": "Arrow functions: quando usar",
                     "text": "Arrow functions são mais curtas e não têm seu próprio `this`. Use para callbacks e funções pequenas. Para métodos de objeto ou construtores, function tradicional continua melhor."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: funções flexíveis sem bagunça", text: "Parâmetros padrão evitam checagens de undefined; rest permite quantos argumentos forem necessários. Arrow functions são ótimas para callbacks curtos, mas evite quando você precisa de `this` próprio." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -941,8 +976,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "Use callbacks quando o comportamento varia (ordenar, filtrar, transformar) e o mecanismo é o mesmo (percorrer). Evite callbacks aninhados demais: aí entra Promise/async."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: callbacks são o idioma do JavaScript", text: "Passar uma função como argumento é o jeito de dizer \"faça isso quando terminar\". É a base de Promises e async/await. Se você entende callbacks, entende o resto do JavaScript." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -1019,8 +1055,9 @@ const CURRICULUM = [
                   {
                     "h": "finally: sempre executa",
                     "text": "finally roda sempre, com ou sem erro. É o lugar para fechar arquivos, liberar recursos e limpar estado — o que precisa acontecer nos dois casos."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: try/catch não é chute", text: "Use try/catch só onde o erro é esperado e tratável (ler arquivo, parsear JSON). Erro de programação (typo, variável undefined) não deve ser engolido por um catch genérico — ele esconde o bug de verdade." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -1100,8 +1137,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Array é uma lista ordenada", text: "Arrays guardam valores em ordem, acessíveis por índice (começando em 0). push adiciona no fim, pop remove do fim, shift/unshift trabalham na frente. splice insere/remove em qualquer posição." },
                   { h: "Objeto é um mapa chave -> valor", text: "Objetos guardam dados nomeados: usuario.nome, usuario.idade. Use ponto para propriedades simples e colchetes quando a chave é dinâmica ou tem espaços." },
-                  { h: "Primitivos copiam, objetos referenciam", text: "Atribuir um número copia o valor. Atribuir um objeto copia a referência — duas variáveis apontam para o MESMO objeto. Modificar uma modifica a outra. Esse é o bug mais comum de iniciantes." }
-                ],
+                  { h: "Primitivos copiam, objetos referenciam", text: "Atribuir um número copia o valor. Atribuir um objeto copia a referência — duas variáveis apontam para o MESMO objeto. Modificar uma modifica a outra. Esse é o bug mais comum de iniciantes." },
+                
+                  { h: "Na prática: array ou objeto?", text: "Use array quando a ordem importa e você acessa por índice (lista de pedidos). Use objeto quando os dados têm nome (usuario.nome, usuario.email). Misturar os dois é o erro mais comum de quem está começando." }],
                 code: [
                   { lang: "javascript", code: "const frutas = ['maçã', 'banana'];\nfrutas.push('laranja');      // adiciona no fim\nfrutas.pop();                // remove do fim\nconsole.log(frutas.length);  // 2\n\nconst usuario = { nome: 'Ana', idade: 25 };\nusuario.idade = 26;          // atualiza propriedade\nconsole.log(usuario.nome);   // 'Ana'" }
                 ],
@@ -1164,8 +1202,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "String é imutável", text: "Métodos de string nunca alteram a string original — eles retornam uma nova. 'abc'.toUpperCase() não muda 'abc'; ele cria 'ABC'. Pense em strings como números: operações criam valores novos." },
                   { h: "Template literals", text: "Use crases para embutir variáveis: `Olá, ${nome}`. É mais legível que concatenação com + e evita erros de aspas." },
-                  { h: "Normalizar antes de comparar", text: "Usuários digitam ' Ana ', 'ANA', 'ana'. Antes de comparar, faça trim() e toLowerCase() nos dois lados. Comparar sem normalizar é a causa nº 1 de 'mas eu digitei certo!'." }
-                ],
+                  { h: "Normalizar antes de comparar", text: "Usuários digitam ' Ana ', 'ANA', 'ana'. Antes de comparar, faça trim() e toLowerCase() nos dois lados. Comparar sem normalizar é a causa nº 1 de 'mas eu digitei certo!'." },
+                
+                  { h: "Na prática: strings são imutáveis", text: "Métodos de string não alteram a original — eles retornam uma nova. const maiuscula = nome.toUpperCase() é obrigatório; nome.toUpperCase() sozinho não faz nada. Essa imutabilidade evita bugs de \"mudei sem querer\"." }],
                 code: [
                   { lang: "javascript", code: "const nome = '  Ana Maria  ';\nconst limpo = nome.trim().toLowerCase(); // 'ana maria'\nconsole.log(limpo.includes('ana'));    // true\n\nconst partes = 'a,b,c'.split(',');      // ['a','b','c']\nconsole.log(partes.join(' | '));        // 'a | b | c'\n\nconst msg = `Olá, ${nome.trim()}!`;      // template literal" }
                 ],
@@ -1228,8 +1267,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Depurar é hipótese, não chute", text: "O método: observe o comportamento, forme uma hipótese ('talvez a variável esteja undefined aqui'), teste com um console.log, confirme ou descarte. Depurar sem hipótese é adivinhar." },
                   { h: "Os três erros que você vai ver sempre", text: "SyntaxError: erro de escrita (falta parêntese). ReferenceError: variável não declarada. TypeError: operação inválida para o tipo (ex.: chamar .toUpperCase() em número). A mensagem diz o tipo — leia-a." },
-                  { h: "Stack trace", text: "Quando um erro acontece, o navegador mostra a pilha de chamadas: de onde veio, para onde foi. A primeira linha é onde o erro estourou; as seguintes mostram o caminho. Comece pela primeira." }
-                ],
+                  { h: "Stack trace", text: "Quando um erro acontece, o navegador mostra a pilha de chamadas: de onde veio, para onde foi. A primeira linha é onde o erro estourou; as seguintes mostram o caminho. Comece pela primeira." },
+                
+                  { h: "Na prática: debug é um processo", text: "Não chute: reproduza o erro, leia a mensagem, localize a linha e corrija uma coisa por vez. console.log em pontos estratégicos vale mais que 10 minutos olhando o código. Breakpoint é o seu microscópio." }],
                 code: [
                   { lang: "javascript", code: "console.log('valor:', valor);       // log simples\nconsole.table(usuarios);             // tabela legível\nconsole.assert(valor > 0, 'negativo'); // só imprime se falhar\n\n// Depurando com breakpoint:\n// 1. Clique na margem do código no DevTools\n// 2. F8 avança, F10 entra na função, F9 define breakpoint" }
                 ],
@@ -1301,8 +1341,9 @@ const CURRICULUM = [
                   {
                     "h": "Formatar com Intl",
                     "text": "Intl.DateTimeFormat(\"pt-BR\", { dateStyle: \"full\" }) exibe \"sexta-feira, 25 de dezembro de 2026\" sem você montar a string à mão. É a forma correta de formatar datas para o usuário."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: datas são armadilhas", text: "Date usa fuso horário e meses começam em 0 — duas fontes clássicas de bug. Para exibir datas, use Intl.DateTimeFormat com o fuso certo; para calcular, trabalhe com timestamps (milissegundos)." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -1379,8 +1420,9 @@ const CURRICULUM = [
                   {
                     "h": "APIs falam JSON",
                     "text": "fetch() retorna texto; res.json() faz o parse. Ao enviar, use JSON.stringify no corpo. É o formato padrão da web moderna."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: JSON é a língua da web", text: "Toda API responde em JSON. Aprenda parse (texto → objeto) e stringify (objeto → texto) e você lê qualquer resposta de servidor. E lembre: JSON não tem função, undefined nem NaN — só dados puros." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -1457,8 +1499,9 @@ const CURRICULUM = [
                   {
                     "h": "Set vs Array vs Map",
                     "text": "Array: ordem e duplicatas permitidas. Set: valores únicos. Map: chave → valor. Escolha pela pergunta: \"preciso de ordem?\", \"preciso de chave?\", \"preciso de únicos?\""
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: Set e Map evitam duplicatas", text: "Set é ideal para \"já vi isso?\" (deduplicar, marcar visitados). Map guarda pares chave-valor com qualquer tipo de chave — diferente do objeto, que só aceita string. Escolha pelo tipo da chave." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -1538,8 +1581,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Terminal é uma janela para o sistema", text: "O terminal fala diretamente com o sistema operacional. Aprender 10 comandos cobre 90% do dia a dia. O resto você pesquisa — e pesquisar bem é também uma habilidade." },
                   { h: "Os comandos que você usa todo dia", text: "pwd mostra onde você está; ls lista arquivos; cd muda de diretório; mkdir cria pastas; cat mostra conteúdo; grep busca texto dentro de arquivos." },
-                  { h: "Pipes: encadear ferramentas", text: "O símbolo | (pipe) entrega a saída de um comando como entrada do próximo. `ls | grep .js` lista arquivos e filtra só os .js. É assim que o terminal vira uma calculadora de texto." }
-                ],
+                  { h: "Pipes: encadear ferramentas", text: "O símbolo | (pipe) entrega a saída de um comando como entrada do próximo. `ls | grep .js` lista arquivos e filtra só os .js. É assim que o terminal vira uma calculadora de texto." },
+                
+                  { h: "Na prática: terminal é o seu copiloto", text: "Quem domina o terminal não espera o mouse: ls, cd, cat, grep e rm resolvem 90% das tarefas. E o terminal é onde o Git, o npm e o deploy vivem — sem ele, você fica dependente da interface gráfica." }],
                 code: [
                   { lang: "bash", code: "pwd                    # mostra o diretório atual\nls -la                # lista arquivos (inclui ocultos)\ncd projetos          # entra na pasta\ncd ..                # volta uma pasta\nmkdir -p src/utils   # cria pastas aninhadas\ncat arquivo.txt      # mostra o conteúdo\nls | grep '.js'      # lista só arquivos .js" }
                 ],
@@ -1602,8 +1646,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Git é uma máquina do tempo", text: "Cada commit é um retrato do projeto num instante. Você pode voltar a qualquer retrato, comparar versões e experimentar sem medo. O medo de 'quebrar tudo' desaparece quando há commits frequentes." },
                   { h: "O fluxo em três estágios", text: "Working directory (arquivos editados) -> Staging (git add: escolhe o que entra) -> Repository (git commit: grava o retrato). O staging é o que separa amadores de profissionais: você escolhe exatamente o que entra em cada commit." },
-                  { h: "Branches são linhas do tempo paralelas", text: "A branch main guarda o código estável. Para cada tarefa, crie uma branch, trabalhe nela e mergeie quando terminar. Branches são baratas: crie sem medo." }
-                ],
+                  { h: "Branches são linhas do tempo paralelas", text: "A branch main guarda o código estável. Para cada tarefa, crie uma branch, trabalhe nela e mergeie quando terminar. Branches são baratas: crie sem medo." },
+                
+                  { h: "Na prática: commit pequeno e frequente", text: "Commits pequenos e frequentes são mais fáceis de revisar, desfazer e entender. Escreva mensagens no presente: \"adiciona validação de email\", não \"correções\". E nunca commite sem rodar o código antes." }],
                 code: [
                   { lang: "bash", code: "git init\n git status            # o que mudou?\ngit add arquivo.js    # prepara para o commit\ngit commit -m 'feat: adiciona função de soma'\ngit log --oneline    # histórico resumido\ngit checkout -b feature/login   # nova branch\ngit checkout main    # volta para main" }
                 ],
@@ -1666,8 +1711,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Código é lido mais do que é escrito", text: "Você escreve o código uma vez e lê dezenas de vezes — e outras pessoas leem também. Nomes bons valem mais que comentários: `calcularDesconto` diz tudo; `f1` não diz nada." },
                   { h: "DRY: não se repita", text: "Se o mesmo bloco aparece 3 vezes, extraia para uma função. Repetição é onde bugs se escondem: corrigiu num lugar, esqueceu nos outros." },
-                  { h: "Pesquisar é uma habilidade", text: "Copie a mensagem de erro exata, cole no buscador, leia a primeira resposta e a documentação oficial. 80% dos problemas de iniciante já foram respondidos — e a resposta certa é quase sempre a mais votada." }
-                ],
+                  { h: "Pesquisar é uma habilidade", text: "Copie a mensagem de erro exata, cole no buscador, leia a primeira resposta e a documentação oficial. 80% dos problemas de iniciante já foram respondidos — e a resposta certa é quase sempre a mais votada." },
+                
+                  { h: "Na prática: código limpo se lê, não se decodifica", text: "Nomes que dizem o que fazem, funções curtas e sem duplicação. Se um colega precisa de 5 minutos para entender sua função, ela está grande demais. Código é lido 10x mais do que é escrito." }],
                 code: [
                   { lang: "javascript", code: "// Ruim: nomes crípticos, lógica repetida\nfunction f1(x) { return x * 0.9; }\nfunction f2(x) { return x * 0.9; } // duplicado!\n\n// Bom: nome claro, uma função só\nfunction aplicarDesconto10(valor) {\n  return valor * 0.9;\n}" }
                 ],
@@ -1739,8 +1785,9 @@ const CURRICULUM = [
                   {
                     "h": "Permissões rwx",
                     "text": "Cada arquivo tem permissão para dono, grupo e outros: r (ler), w (escrever), x (executar). chmod 755 torna um script executável por todos. Sem x, o script não roda — mesmo existindo."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: arquivos e pastas sem medo", text: "mkdir, touch, mv, rm e ls são o básico que você usa todo dia. Antes de apagar, confirme com ls. E nunca use rm -rf sem olhar duas vezes — ele não pede confirmação." }],
                 "code": [
                   {
                     "lang": "bash",
@@ -1817,8 +1864,9 @@ const CURRICULUM = [
                   {
                     "h": "Rebase vs merge",
                     "text": "Merge cria um commit de junção e mantém o histórico. Rebase reescreve os commits da sua branch sobre a base atual: histórico linear, mas reescreve hashes. Use rebase para limpar a branch antes do merge."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: stash e rebase salvam o dia", text: "Trabalhando em duas coisas ao mesmo tempo? git stash guarda o trabalho sujo e você volta depois. Rebase mantém o histórico linear — mas nunca faça rebase em branch que outros já puxaram." }],
                 "code": [
                   {
                     "lang": "bash",
@@ -1895,8 +1943,9 @@ const CURRICULUM = [
                   {
                     "h": "Terminal integrado",
                     "text": "O terminal dentro do editor (Ctrl+`) evita trocar de janela. Comandos de Git e Node rodam no mesmo lugar onde você edita — o fluxo fica curto."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: seu ambiente é sua ferramenta", text: "Editor com atalhos, terminal integrado e extensões de lint/format transformam o dia a dia. Configure uma vez e ganhe horas: formatar ao salvar, autocompletar e ver erros em tempo real." }],
                 "code": [
                   {
                     "lang": "bash",
@@ -2008,8 +2057,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Array: memória contígua, acesso instantâneo", text: "Um array guarda os elementos em blocos de memória consecutivos. Por isso, acessar o elemento na posição i é O(1): o computador calcula o endereço direto. Mas inserir no início desloca todos os elementos — O(n)." },
                   { h: "Lista ligada: nós e ponteiros", text: "Uma lista ligada guarda cada elemento num nó com um ponteiro para o próximo. Inserir no início é O(1) (só muda o ponteiro da cabeça), mas acessar o elemento i exige percorrer todos os anteriores — O(n)." },
-                  { h: "A regra prática", text: "Precisa de acesso por índice rápido? Array. Precisa inserir/remover muito no início ou no meio? Lista ligada. Na dúvida, comece com array: 90% dos casos reais preferem ele." }
-                ],
+                  { h: "A regra prática", text: "Precisa de acesso por índice rápido? Array. Precisa inserir/remover muito no início ou no meio? Lista ligada. Na dúvida, comece com array: 90% dos casos reais preferem ele." },
+                
+                  { h: "Na prática: array ou lista ligada?", text: "Array quando você acessa por índice (arr[0]) e precisa de velocidade. Lista ligada quando você insere e remove no meio com frequência. Na prática, 95% dos casos em JavaScript são arrays — a lista ligada é mais teoria do que uso real." }],
                 code: [
                   { lang: "javascript", code: "// Array: acesso O(1), inserção no início O(n)\nconst arr = [1, 2, 3];\narr[0];            // instantâneo\narr.unshift(0);    // desloca 1, 2, 3 — O(n)\n\n// Lista ligada: inserção no início O(1), acesso O(n)\n// (cada nó aponta para o próximo; não há índice)" }
                 ],
@@ -2072,8 +2122,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Um nó é um objeto com dois campos", text: "Cada nó guarda um valor e uma referência (ponteiro) para o próximo nó. O último nó aponta para null. A lista inteira é representada pela referência à cabeça (head)." },
                   { h: "Inserir no início é trivial", text: "Para inserir, crie o novo nó, faça o novo apontar para a cabeça atual e mova a cabeça para o novo nó. Três linhas, O(1), sem tocar no resto da lista." },
-                  { h: "Travessia: andar de nó em nó", text: "Para percorrer, comece na cabeça e siga o next até null. Guarde sempre a referência do nó atual antes de avançar — perder o ponteiro é o bug clássico de listas ligadas." }
-                ],
+                  { h: "Travessia: andar de nó em nó", text: "Para percorrer, comece na cabeça e siga o next até null. Guarde sempre a referência do nó atual antes de avançar — perder o ponteiro é o bug clássico de listas ligadas." },
+                
+                  { h: "Na prática: travessia é o coração da lista ligada", text: "Percorrer uma lista ligada é sempre o mesmo padrão: comece no head, siga o next até null. Se você domina esse loop, domina pilhas, filas e árvores — todas são variações do mesmo passeio." }],
                 code: [
                   { lang: "javascript", code: "class Node {\n  constructor(value) {\n    this.value = value;\n    this.next = null;\n  }\n}\n\nclass LinkedList {\n  constructor() { this.head = null; }\n  insertAtHead(value) {\n    const node = new Node(value);\n    node.next = this.head; // novo aponta para a cabeça atual\n    this.head = node;      // cabeça passa a ser o novo\n  }\n}" }
                 ],
@@ -2136,8 +2187,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "map, filter e reduce: três padrões", text: "map transforma cada elemento (mesmo tamanho). filter seleciona um subconjunto. reduce acumula um valor único (soma, máximo, objeto). Juntos, substituem a maioria dos loops manuais." },
                   { h: "sort ordena como texto por padrão", text: "O sort() sem comparador converte para string: [10, 2, 1] vira [1, 10, 2]. Para números, passe (a, b) => a - b. E lembre: sort modifica o array original." },
-                  { h: "Encadeamento: pipeline de dados", text: "map(...).filter(...).reduce(...) lê como uma frase: transforme, selecione, acumule. É o estilo funcional que você vai ver em todo código moderno." }
-                ],
+                  { h: "Encadeamento: pipeline de dados", text: "map(...).filter(...).reduce(...) lê como uma frase: transforme, selecione, acumule. É o estilo funcional que você vai ver em todo código moderno." },
+                
+                  { h: "Na prática: map, filter e reduce no dia a dia", text: "map transforma, filter seleciona, reduce agrega. Eles substituem loops manuais e deixam o código declarativo: \"quero os preços dobrados\" em vez de \"para cada item, faça...\". Use-os sempre que o loop for só transformar ou filtrar." }],
                 code: [
                   { lang: "javascript", code: "const numeros = [1, 2, 3, 4];\nconst dobrados = numeros.map(n => n * 2);        // [2, 4, 6, 8]\nconst pares = numeros.filter(n => n % 2 === 0);   // [2, 4]\nconst soma = numeros.reduce((acc, n) => acc + n, 0); // 10\n\nconst ordenado = [10, 2, 1].sort((a, b) => a - b); // [1, 2, 10]" }
                 ],
@@ -2209,8 +2261,9 @@ const CURRICULUM = [
                   {
                     "h": "Cuidado com a inicialização",
                     "text": "new Array(3).fill(new Array(3)) cria a mesma referência 3 vezes: mudar uma célula muda todas. Use Array.from({ length: 3 }, () => new Array(3)) para criar linhas independentes."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: matrizes são arrays de arrays", text: "Uma matriz é só um array de arrays. O acesso é arr[l][c] — linha primeiro, coluna depois. Em JavaScript, matrizes aparecem em tabuleiros de jogos, imagens (pixels) e tabelas de dados." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -2284,8 +2337,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "LIFO: último a entrar, primeiro a sair", text: "Uma pilha só permite acesso ao topo. push adiciona, pop remove o topo, peek olha sem remover. É a estrutura por trás de desfazer (Ctrl+Z), voltar no navegador e da pilha de chamadas." },
                   { h: "A pilha de chamadas", text: "Cada chamada de função empilha um quadro (frame) com seus parâmetros e variáveis locais. Ao retornar, o quadro desempilha. Recursão profunda demais estoura a pilha — o famoso Stack Overflow." },
-                  { h: "Parênteses balanceados: o clássico", text: "Empilhe cada abertura; ao encontrar fechamento, desempilhe e confira se casa. Se a pilha ficar vazia no meio ou sobrar algo no fim, está desbalanceado." }
-                ],
+                  { h: "Parênteses balanceados: o clássico", text: "Empilhe cada abertura; ao encontrar fechamento, desempilhe e confira se casa. Se a pilha ficar vazia no meio ou sobrar algo no fim, está desbalanceado." },
+                
+                  { h: "Na prática: pilha é desfazer, voltar, aninhar", text: "Pilha aparece em desfazer (Ctrl+Z), navegação de páginas, chamadas de função e avaliação de expressões. Se o problema tem \"último que entrou, primeiro que sai\", é pilha." }],
                 code: [
                   { lang: "javascript", code: "class Stack {\n  constructor() { this.items = []; }\n  push(x) { this.items.push(x); }\n  pop() { return this.items.pop(); }\n  peek() { return this.items[this.items.length - 1]; }\n  isEmpty() { return this.items.length === 0; }\n}\n\n// Validação de parênteses:\n// '(' -> push; ')' -> pop e confira se era '('" }
                 ],
@@ -2348,8 +2402,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "FIFO: primeiro a entrar, primeiro a sair", text: "Uma fila só permite inserir no fim (enqueue) e remover do início (dequeue). É o modelo de impressão, de atendimento e de busca em largura (BFS)." },
                   { h: "O problema do shift()", text: "Em array, shift() remove do início e desloca todos os elementos — O(n). Para filas grandes, use um índice de cabeça (head) que avança, ou uma lista ligada." },
-                  { h: "Fila com índice de cabeça", text: "Mantenha um ponteiro head que só avança. dequeue retorna items[head++] e nunca desloca nada. O custo por operação vira O(1)." }
-                ],
+                  { h: "Fila com índice de cabeça", text: "Mantenha um ponteiro head que só avança. dequeue retorna items[head++] e nunca desloca nada. O custo por operação vira O(1)." },
+                
+                  { h: "Na prática: fila é atendimento", text: "Fila é o modelo de impressão, de pedidos de API e de tarefas de fundo: quem chegou primeiro, sai primeiro. O problema do shift() é real: remover do início de um array é O(n) — use um índice de leitura em vez de shift." }],
                 code: [
                   { lang: "javascript", code: "class Queue {\n  constructor() { this.items = []; this.head = 0; }\n  enqueue(x) { this.items.push(x); }\n  dequeue() {\n    if (this.head >= this.items.length) return null;\n    return this.items[this.head++]; // avança o ponteiro, sem shift\n  }\n  isEmpty() { return this.head >= this.items.length; }\n}" }
                 ],
@@ -2412,8 +2467,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Hash: transformar chave em índice", text: "Uma função hash converte qualquer chave (string, número) num índice numérico. Com um array de tamanho fixo, a busca vira acesso direto — O(1) em média." },
                   { h: "Colisões: duas chaves, um índice", text: "Duas chaves diferentes podem gerar o mesmo índice. Soluções: encadeamento (lista ligada por índice) ou endereçamento aberto (procurar o próximo livre). Colisões frequentes degradam o O(1) para O(n)." },
-                  { h: "Map vs. objeto", text: "Em JavaScript, Map aceita qualquer tipo de chave (inclusive objetos), preserva ordem de inserção e tem get/set/delete claros. Objetos só aceitam string/símbolo e herdam propriedades como toString." }
-                ],
+                  { h: "Map vs. objeto", text: "Em JavaScript, Map aceita qualquer tipo de chave (inclusive objetos), preserva ordem de inserção e tem get/set/delete claros. Objetos só aceitam string/símbolo e herdam propriedades como toString." },
+                
+                  { h: "Na prática: Map é o hash map do JavaScript", text: "O Map do JavaScript já é um hash map pronto: acesso O(1), chaves de qualquer tipo. Use-o para contagens, caches e índices. Entender hashing explica por que o Map é rápido — e por que colisões importam." }],
                 code: [
                   { lang: "javascript", code: "const freq = new Map();\nfor (const palavra of texto.split(' ')) {\n  freq.set(palavra, (freq.get(palavra) || 0) + 1);\n}\nconsole.log(freq.get('casa')); // quantas vezes apareceu\n\n// Hash simples: soma dos códigos dos caracteres\nfunction hashSimples(str) {\n  let h = 0;\n  for (const c of str) h += c.charCodeAt(0);\n  return h % 10; // índice em tabela de tamanho 10\n}" }
                 ],
@@ -2485,8 +2541,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "Use fila de prioridade quando a ordem depende de um critério (urgência, preço, distância) e não da chegada. Se a ordem é só chegada, a fila comum é mais simples e suficiente."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: heap é fila de prioridade", text: "Heap é a estrutura de fila de prioridade: o maior (ou menor) elemento sempre sai primeiro. Em JavaScript não há heap nativo — implemente com array e operações de subir/descer. É a base de Dijkstra e de agendadores." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -2563,8 +2620,9 @@ const CURRICULUM = [
                   {
                     "h": "Hash table vs Map",
                     "text": "Map é a hash table pronta do JavaScript: O(1) médio, chaves de qualquer tipo. Aprenda o conceito para entender por que Map é rápido — e por que ele não é ordenado."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: função hash transforma chave em índice", text: "Uma boa função hash distribui as chaves uniformemente e é rápida. Colisão acontece quando duas chaves caem no mesmo índice — resolva com encadeamento ou endereçamento aberto. O Map do JavaScript esconde tudo isso de você." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -2644,8 +2702,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Árvore: hierarquia com raiz", text: "Uma árvore é uma coleção de nós conectados hierarquicamente: um único nó raiz, filhos abaixo, e folhas sem filhos. A altura é o caminho mais longo da raiz até uma folha." },
                   { h: "BST: menor à esquerda, maior à direita", text: "Numa árvore binária de busca, todo valor à esquerda é menor que o nó, e todo valor à direita é maior. Isso permite buscar em O(log n) em vez de O(n)." },
-                  { h: "Percursos", text: "Pré-ordem: nó, esquerda, direita. Em-ordem: esquerda, nó, direita (em BST, produz valores ordenados). Pós-ordem: esquerda, direita, nó. A escolha depende do que você quer produzir." }
-                ],
+                  { h: "Percursos", text: "Pré-ordem: nó, esquerda, direita. Em-ordem: esquerda, nó, direita (em BST, produz valores ordenados). Pós-ordem: esquerda, direita, nó. A escolha depende do que você quer produzir." },
+                
+                  { h: "Na prática: busca binária só funciona se ordenado", text: "A busca binária divide o problema pela metade a cada passo — mas só se o array estiver ordenado. Desordenado, ela falha sem aviso. Em JavaScript, use-a quando o array é grande e você busca com frequência." }],
                 code: [
                   { lang: "javascript", code: "class Node {\n  constructor(value) { this.value = value; this.left = null; this.right = null; }\n}\n\nfunction insert(root, value) {\n  if (!root) return new Node(value);\n  if (value < root.value) root.left = insert(root.left, value);\n  else root.right = insert(root.right, value);\n  return root;\n}" }
                 ],
@@ -2708,8 +2767,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Grafo: vértices e arestas", text: "Um grafo é um conjunto de vértices (nós) conectados por arestas. Redes sociais, mapas de ruas e dependências de módulos são grafos. A lista de adjacência guarda, para cada vértice, seus vizinhos." },
                   { h: "BFS: camada por camada", text: "Busca em largura usa uma fila: visita o vértice, depois seus vizinhos, depois os vizinhos dos vizinhos. Encontra o caminho mais curto em grafos não ponderados." },
-                  { h: "DFS: fundo do poço primeiro", text: "Busca em profundidade usa pilha (ou recursão): mergulha até o fim de um ramo antes de voltar. Ótima para detectar ciclos e explorar estruturas aninhadas." }
-                ],
+                  { h: "DFS: fundo do poço primeiro", text: "Busca em profundidade usa pilha (ou recursão): mergulha até o fim de um ramo antes de voltar. Ótima para detectar ciclos e explorar estruturas aninhadas." },
+                
+                  { h: "Na prática: BFS para o mais próximo, DFS para explorar", text: "BFS encontra o caminho mais curto em grafo não ponderado (rede social: \"amigos de amigos\"). DFS explora profundidade — ideal para detectar ciclos e percorrer árvores. Escolha pelo que você quer: distância ou profundidade." }],
                 code: [
                   { lang: "javascript", code: "// Lista de adjacência: grafo A -> B, C; B -> D\nconst grafo = { A: ['B', 'C'], B: ['D'], C: [], D: [] };\n\nfunction bfs(grafo, inicio) {\n  const visitados = new Set([inicio]);\n  const fila = [inicio];\n  while (fila.length) {\n    const atual = fila.shift();\n    console.log(atual);\n    for (const viz of grafo[atual]) {\n      if (!visitados.has(viz)) { visitados.add(viz); fila.push(viz); }\n    }\n  }\n}" }
                 ],
@@ -2781,8 +2841,9 @@ const CURRICULUM = [
                   {
                     "h": "Na prática",
                     "text": "Em JavaScript, Map já é balanceado internamente (hash). AVL importa quando você precisa de ordem (percorrer em ordem) com busca rápida — como em um dicionário ordenado."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: desbalanceamento mata a árvore", text: "Uma BST sem balanceamento vira uma lista ligada disfarçada: busca O(n) em vez de O(log n). AVL e Red-Black garantem balanceamento automático — o preço é mais código de rotação." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -2859,8 +2920,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "Componentes conexos: redes sociais, mapas. Topologia: build systems, pipelines, tarefas com dependências. Ambos usam BFS/DFS como motor."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: componentes conexos são ilhas", text: "Componentes conexos são grupos de nós que se alcançam. Em redes sociais, são comunidades; em mapas, regiões. BFS/DFS a partir de cada nó não visitado revela todas as ilhas do grafo." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -2937,8 +2999,9 @@ const CURRICULUM = [
                   {
                     "h": "Manter o equilíbrio",
                     "text": "Após cada inserção, recalcule o fator de balanceamento subindo até a raiz. Se passar de 1, rotacione. O custo sobe, mas a busca fica sempre O(log n)."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: rotação mantém a árvore equilibrada", text: "Rotação esquerda/direita reequilibra a árvore sem perder a ordem. É o truque por trás de AVL e Red-Black. Se você entende rotação, entende por que árvores balanceadas são rápidas." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -3012,8 +3075,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Recursão: resolver chamando a si mesma", text: "Uma função recursiva resolve um problema dividindo-o em subproblemas menores do mesmo tipo. Precisa de dois ingredientes: caso base (quando parar) e passo recursivo (chamar a si mesma com entrada menor)." },
                   { h: "A pilha de chamadas", text: "Cada chamada empilha um quadro. A recursão só termina quando o caso base é atingido e os quadros desempilham em ordem reversa. Sem caso base, a pilha cresce até estourar." },
-                  { h: "Fibonacci: o exemplo clássico", text: "fib(n) = fib(n-1) + fib(n-2) é elegante, mas exponencial: recalcula os mesmos valores milhares de vezes. Memoização (guardar resultados) reduz para linear." }
-                ],
+                  { h: "Fibonacci: o exemplo clássico", text: "fib(n) = fib(n-1) + fib(n-2) é elegante, mas exponencial: recalcula os mesmos valores milhares de vezes. Memoização (guardar resultados) reduz para linear." },
+                
+                  { h: "Na prática: recursão é função chamando a si mesma", text: "Recursão resolve problemas que se dividem em subproblemas iguais: árvores, pastas, fatorial. Sempre defina o caso base primeiro — sem ele, a função nunca para." }],
                 code: [
                   { lang: "javascript", code: "function fatorial(n) {\n  if (n <= 1) return 1;          // caso base\n  return n * fatorial(n - 1);    // passo recursivo\n}\n\n// Fibonacci com memoização\nconst cache = new Map();\nfunction fib(n) {\n  if (n <= 1) return n;\n  if (cache.has(n)) return cache.get(n);\n  const resultado = fib(n - 1) + fib(n - 2);\n  cache.set(n, resultado);\n  return resultado;\n}" }
                 ],
@@ -3076,8 +3140,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Big-O mede crescimento, não tempo", text: "Big-O descreve como o tempo cresce quando a entrada (n) aumenta. O(n) dobra quando n dobra; O(n²) quadruplica. É uma linguagem para comparar algoritmos, não um cronômetro." },
                   { h: "Os cinco que você precisa saber", text: "O(1) constante (acesso por índice), O(log n) logarítmico (busca binária), O(n) linear (percorrer array), O(n log n) ordenação eficiente, O(n²) loops aninhados. O(log n) é o sonho; O(n²) é o pesadelo." },
-                  { h: "Regras de simplificação", text: "Descarte constantes (O(2n) = O(n)) e termos menores (O(n² + n) = O(n²)). O que importa é o termo dominante quando n cresce." }
-                ],
+                  { h: "Regras de simplificação", text: "Descarte constantes (O(2n) = O(n)) e termos menores (O(n² + n) = O(n²)). O que importa é o termo dominante quando n cresce." },
+                
+                  { h: "Na prática: Big-O é sobre crescimento, não tempo", text: "Big-O não diz quanto tempo leva, diz como o tempo cresce quando o dado aumenta. O(n²) com 10 itens é rápido; com 10.000, é lento. Pense em crescimento, não em milissegundos." }],
                 code: [
                   { lang: "javascript", code: "// O(1): acesso direto\narr[0];\n\n// O(n): percorre tudo uma vez\nfor (const x of arr) { /* ... */ }\n\n// O(n²): loop dentro de loop\nfor (const a of arr) {\n  for (const b of arr) { /* ... */ }\n}\n\n// O(log n): busca binária — corta a metade a cada passo\nfunction buscaBinaria(arr, alvo) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (arr[mid] === alvo) return mid;\n    if (arr[mid] < alvo) lo = mid + 1; else hi = mid - 1;\n  }\n  return -1;\n}" }
                 ],
@@ -3149,8 +3214,9 @@ const CURRICULUM = [
                   {
                     "h": "DP: memoização + ordem",
                     "text": "Programação dinâmica é memoização com ordem de cálculo: calcule os pequenos antes dos grandes. É a mesma ideia, só que iterativa em vez de recursiva."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: memoização é guardar o que já calculou", text: "Memoização guarda resultados de chamadas anteriores — Fibonacci passa de O(2^n) para O(n). É a ideia central da programação dinâmica: subproblemas repetidos não devem ser recalculados." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -3227,8 +3293,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "Backtracking vale quando o espaço de busca é grande mas a solução é única ou rara: N rainhas, Sudoku, labirinto. Para problemas com subproblemas repetidos, prefira DP."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: backtracking é tentativa e erro organizado", text: "Backtracking explora possibilidades e volta quando trava: Sudoku, labirintos, combinações. É recursão com \"desfazer\" — tente, se falhar, volte e tente outra opção." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -3308,8 +3375,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Bubble e Insertion: O(n²), simples e lentos", text: "Bubble troca vizinhos até ordenar (como bolhas subindo). Insertion insere cada elemento na posição certa. Ambos são O(n²) no pior caso — bons para arrays pequenos ou quase ordenados." },
                   { h: "Merge Sort: dividir e conquistar", text: "Divide o array ao meio recursivamente até arrays de 1 elemento (já ordenados), depois mescla as metades ordenadas. O(n log n) sempre — não depende da entrada." },
-                  { h: "Estabilidade: o detalhe que importa", text: "Um algoritmo é estável se elementos iguais mantêm a ordem original. Merge Sort é estável; Quick Sort não. Em listas de pessoas com mesma nota, estabilidade muda o resultado." }
-                ],
+                  { h: "Estabilidade: o detalhe que importa", text: "Um algoritmo é estável se elementos iguais mantêm a ordem original. Merge Sort é estável; Quick Sort não. Em listas de pessoas com mesma nota, estabilidade muda o resultado." },
+                
+                  { h: "Na prática: ordenação real é Merge ou Quick", text: "Bubble e Insertion são didáticos, mas em produção você usa Merge Sort (estável, O(n log n)) ou Quick Sort (rápido na prática). Em JavaScript, arr.sort() já faz isso — saiba quando ele não basta." }],
                 code: [
                   { lang: "javascript", code: "function mergeSort(arr) {\n  if (arr.length <= 1) return arr;\n  const mid = Math.floor(arr.length / 2);\n  const left = mergeSort(arr.slice(0, mid));\n  const right = mergeSort(arr.slice(mid));\n  return mesclar(left, right);\n}\n\nfunction mesclar(a, b) {\n  const resultado = [];\n  let i = 0, j = 0;\n  while (i < a.length && j < b.length) {\n    resultado.push(a[i] <= b[j] ? a[i++] : b[j++]);\n  }\n  return resultado.concat(a.slice(i), b.slice(j));\n}" }
                 ],
@@ -3381,8 +3449,9 @@ const CURRICULUM = [
                   {
                     "h": "Na prática",
                     "text": "Em JavaScript, arr.sort() já usa um algoritmo otimizado (TimSort no V8). Aprenda quick/heap para entender o custo — e para quando precisar implementar do zero."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: Quick Sort vence na prática", text: "Quick Sort é rápido porque escolhe um pivô e divide — na média, O(n log n) com pouca memória. Heap Sort é garantido O(n log n) sempre, mas mais lento na prática. Em JavaScript, arr.sort() usa TimSort — o melhor dos dois mundos." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -3459,8 +3528,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "Counting/radix vencem quando as chaves são inteiras limitadas (idades, notas, códigos). Para strings ou valores arbitrários, quick sort continua melhor."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: counting sort para dados limitados", text: "Counting Sort é O(n) quando os valores são limitados (ex.: notas de 0 a 10). Radix Sort ordena dígito por dígito. São rápidos, mas só funcionam com valores inteiros em faixa conhecida." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -3534,8 +3604,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Busca binária: cortar pela metade", text: "Em array ordenado, compare com o meio: se o alvo é menor, descarte a metade direita; se maior, descarte a esquerda. Cada passo corta o espaço pela metade — O(log n)." },
                   { h: "Two pointers: dois ponteiros se aproximando", text: "Dois índices, um na esquerda e outro na direita, se movem conforme a condição. Resolve pares que somam um alvo em O(n) após ordenar, sem loops aninhados." },
-                  { h: "Sliding window: janela que desliza", text: "Para somas de subarrays de tamanho fixo, mantenha uma janela que avança: some o novo elemento, subtraia o que saiu. O(n) em vez de O(n²)." }
-                ],
+                  { h: "Sliding window: janela que desliza", text: "Para somas de subarrays de tamanho fixo, mantenha uma janela que avança: some o novo elemento, subtraia o que saiu. O(n) em vez de O(n²)." },
+                
+                  { h: "Na prática: two pointers e sliding window", text: "Two pointers resolve \"dois números somam X\" em O(n) em vez de O(n²). Sliding window resolve \"subarray com soma X\" sem recalcular do zero. São os dois padrões mais cobrados em entrevistas." }],
                 code: [
                   { lang: "javascript", code: "function buscaBinaria(arr, alvo) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (arr[mid] === alvo) return mid;\n    if (arr[mid] < alvo) lo = mid + 1; else hi = mid - 1;\n  }\n  return -1;\n}\n\n// Two pointers: pares que somam alvo (array ordenado)\nfunction temPar(arr, alvo) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo < hi) {\n    const soma = arr[lo] + arr[hi];\n    if (soma === alvo) return true;\n    if (soma < alvo) lo++; else hi--;\n  }\n  return false;\n}" }
                 ],
@@ -3607,8 +3678,9 @@ const CURRICULUM = [
                   {
                     "h": "Limitação: pesos negativos",
                     "text": "Dijkstra assume pesos não negativos. Com peso negativo, um vértice já visitado pode receber uma distância menor depois — e o algoritmo não volta. Para pesos negativos, use Bellman-Ford."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: Dijkstra é o GPS dos grafos", text: "Dijkstra encontra o caminho mais curto em grafos ponderados com pesos positivos. É o algoritmo do GPS, do roteamento de rede e de jogos. Se os pesos forem negativos, use Bellman-Ford." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -3685,8 +3757,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "KMP vale para busca de padrão repetida (editor, grep, bioinformática). Para uma busca simples, includes() basta. Para muitos padrões, use Aho-Corasick."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: KMP evita retrabalho na busca", text: "Busca ingênua de padrão reinicia a cada falha. KMP lembra onde já buscou e pula direto — O(n + m) garantido. Em JavaScript, indexOf() já é otimizado; KMP importa quando você precisa entender o porquê." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -3798,8 +3871,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Classe é molde, objeto é instância", text: "Uma classe descreve o formato de um objeto: quais dados ele guarda e quais ações ele faz. Cada `new` cria uma instância — um objeto real, com seus próprios dados, a partir do molde." },
                   { h: "`this` é o objeto atual", text: "Dentro de um método, `this` aponta para a instância que chamou o método. Por isso o mesmo método funciona para vários objetos: ele age sobre quem o chamou." },
-                  { h: "Métodos e estado", text: "Métodos manipulam o estado (os campos) da instância. Um método que só lê estado é um getter; um que muda estado é uma operação. Separar leitura de escrita ajuda a raciocinar sobre o código." }
-                ],
+                  { h: "Métodos e estado", text: "Métodos manipulam o estado (os campos) da instância. Um método que só lê estado é um getter; um que muda estado é uma operação. Separar leitura de escrita ajuda a raciocinar sobre o código." },
+                
+                  { h: "Na prática: classe é receita, objeto é bolo", text: "Classe define o molde (propriedades e métodos); objeto é a instância pronta. Em JavaScript, classes são açúcar sintático sobre protótipos — mas o conceito é o mesmo: molde primeiro, instância depois." }],
                 code: [
                   { lang: "javascript", code: "class ContaBancaria {\n  constructor(titular, saldoInicial = 0) {\n    this.titular = titular;\n    this.saldo = saldoInicial;\n  }\n  depositar(valor) {\n    if (valor <= 0) throw new Error('Valor deve ser positivo');\n    this.saldo += valor;\n  }\n  sacar(valor) {\n    if (valor > this.saldo) throw new Error('Saldo insuficiente');\n    this.saldo -= valor;\n  }\n}\n\nconst conta = new ContaBancaria('Ana', 100);\nconta.depositar(50); // saldo: 150" }
                 ],
@@ -3862,8 +3936,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Encapsulamento: esconder o interior", text: "Encapsular significa que o objeto controla como seus dados são acessados e modificados. Em vez de `conta.saldo = -50` (possível e errado), você chama `conta.sacar(50)` e o objeto valida." },
                   { h: "Getters e setters", text: "Um getter lê um valor calculado ou protegido; um setter valida antes de gravar. Eles permitem regras como 'idade não pode ser negativa' sem espalhar ifs pelo código." },
-                  { h: "Campos privados com #", text: "Em JavaScript moderno, `#saldo` só existe dentro da classe. Ninguém de fora pode ler ou escrever direto — a única porta de entrada é os métodos públicos." }
-                ],
+                  { h: "Campos privados com #", text: "Em JavaScript moderno, `#saldo` só existe dentro da classe. Ninguém de fora pode ler ou escrever direto — a única porta de entrada é os métodos públicos." },
+                
+                  { h: "Na prática: encapsule o que não deve mudar", text: "Campos privados (#) e getters/setters protegem invariantes: saldo não pode ficar negativo, idade não pode ser string. Se qualquer código pode mudar o estado direto, o bug aparece de onde você menos espera." }],
                 code: [
                   { lang: "javascript", code: "class Conta {\n  #saldo;\n  constructor(saldoInicial = 0) {\n    this.#saldo = saldoInicial;\n  }\n  get saldo() { return this.#saldo; }\n  depositar(valor) {\n    if (valor <= 0) throw new Error('Valor deve ser positivo');\n    this.#saldo += valor;\n  }\n}\n// conta.#saldo; // SyntaxError: campo privado" }
                 ],
@@ -3935,8 +4010,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando herança vira problema",
                     "text": "Hierarquias profundas (Animal → Mamífero → Cachorro → ViraLata) quebram com uma mudança no pai. Se a relação for \"tem um\" (um cachorro tem patas), composição é mais flexível que herança."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: polimorfismo é tratar igual, agir diferente", text: "Com polimorfismo, um array de Animais pode chamar falar() em cada um — cada um responde do seu jeito. Sem ele, você precisa de ifs por tipo. É a base de qualquer sistema extensível." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -4013,8 +4089,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "Singleton para recursos únicos (config, conexão). Factory quando a criação tem regras (tipo → classe). Evite Singleton demais: vira variável global disfarçada."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: Singleton e Factory resolvem problemas reais", text: "Singleton garante uma única instância (conexão de banco, logger). Factory cria objetos sem o cliente saber a classe exata. Use quando o problema pede — não por padrão." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -4091,8 +4168,9 @@ const CURRICULUM = [
                   {
                     "h": "Abstrata vs interface",
                     "text": "Interface é só contrato (sem estado). Classe abstrata pode ter estado e métodos implementados. Use interface para contrato puro; abstrata quando há código compartilhado."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: classe abstrata é template com regras", text: "Classe abstrata define métodos que as subclasses devem implementar. Em JavaScript, simule com métodos que lançam erro \"implemente em subclasse\". Serve para forçar um contrato sem instanciar a base." }],
                 "code": [
                   {
                     "lang": "typescript",
@@ -4166,8 +4244,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Herança: é-um", text: "`class Cachorro extends Animal` diz: um cachorro É UM animal. Ele herda métodos e pode sobrescrevê-los. Herança é ótima para hierarquias estáveis e bem conhecidas." },
                   { h: "Composição: tem-um", text: "Em vez de herdar, o objeto guarda outra instância dentro de si: um `Carro` TEM UM `Motor`. Composição é mais flexível — trocar o motor não muda a classe Carro." },
-                  { h: "A regra prática", text: "Herança acopla: se a classe pai muda, todas as filhas sentem. Composição desacopla: troque o comportamento sem tocar na hierarquia. Prefira composição; use herança quando a relação é realmente 'é um'." }
-                ],
+                  { h: "A regra prática", text: "Herança acopla: se a classe pai muda, todas as filhas sentem. Composição desacopla: troque o comportamento sem tocar na hierarquia. Prefira composição; use herança quando a relação é realmente 'é um'." },
+                
+                  { h: "Na prática: prefira composição a herança", text: "Herança é \"é um\" (Cachorro é Animal). Composição é \"tem um\" (Pedido tem Pagamento). Composição é mais flexível: troque o comportamento sem criar uma nova classe. Herança profunda vira pirâmide frágil." }],
                 code: [
                   { lang: "javascript", code: "// Herança: Cachorro É UM Animal\nclass Animal {\n  constructor(nome) { this.nome = nome; }\n  falar() { return '...'; }\n}\nclass Cachorro extends Animal {\n  falar() { return 'Au au!'; }\n}\n\n// Composição: Carro TEM UM Motor\nclass Motor { ligar() { return 'vrum'; } }\nclass Carro {\n  constructor() { this.motor = new Motor(); }\n  dirigir() { return this.motor.ligar(); }\n}" }
                 ],
@@ -4230,8 +4309,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Interface é um contrato", text: "Uma interface diz: 'qualquer objeto que implemente estes métodos pode ser usado aqui'. Ela não define comportamento — define promessa. Em JavaScript, isso é duck typing: 'se anda como pato e grasna como pato, é pato'." },
                   { h: "Duck typing em JS", text: "Funções recebem um objeto e chamam `obj.descrever()`. Não importa a classe de origem — importa que o método exista. Isso desacopla o código de classes concretas." },
-                  { h: "TypeScript: interfaces explícitas", text: "Em TypeScript, `interface` vira contrato verificável em tempo de compilação. O compilador garante que todo objeto passado tem os métodos certos — antes de rodar." }
-                ],
+                  { h: "TypeScript: interfaces explícitas", text: "Em TypeScript, `interface` vira contrato verificável em tempo de compilação. O compilador garante que todo objeto passado tem os métodos certos — antes de rodar." },
+                
+                  { h: "Na prática: contrato antes de implementação", text: "Interface define o que um objeto promete fazer, não como. Em JavaScript, o contrato é implícito — mas documente-o: \"qualquer objeto com método pagar() é um Pagável\". Isso desacopla quem usa de quem implementa." }],
                 code: [
                   { lang: "typescript", code: "// TypeScript: contrato explícito\ninterface Descritivel {\n  descrever(): string;\n}\n\nclass Livro implements Descritivel {\n  constructor(public titulo: string) {}\n  descrever(): string { return 'Livro: ' + this.titulo; }\n}\n\nfunction exibir(item: Descritivel) {\n  console.log(item.descrever());\n}\n// exibir(new Livro('Dom Casmurro')); // ok\n// exibir({}); // erro de compilação: falta descrever()" }
                 ],
@@ -4303,8 +4383,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "Observer quando vários objetos reagem ao mesmo fato (mudança de estado, evento de UI). Evite quando só um ouvinte existe: chamada direta é mais simples."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: Observer desacopla quem avisa de quem ouve", text: "Um evento (pedido criado) avisa vários interessados sem eles conhecerem o emissor. É a base de pub/sub, de filas e de frameworks reativos. Use quando muitos ouvintes precisam reagir ao mesmo fato." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -4384,8 +4465,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "SRP: uma razão para mudar", text: "Cada classe deve ter uma única responsabilidade. Se uma classe faz banco de dados, formatação e cálculo, ela muda por três motivos diferentes — e qualquer mudança arrisca quebrar as outras duas." },
                   { h: "OCP: extensão sem modificação", text: "Adicionar um novo comportamento não deve exigir editar código existente. Use polimorfismo: novas classes implementam a mesma interface, e o código principal nem percebe." },
-                  { h: "O exemplo clássico", text: "Em vez de `if (tipo === 'livro') ... else if (tipo === 'filme') ...`, crie classes Livro e Filme que implementam `descrever()`. O if some; o código cresce sem tocar no antigo." }
-                ],
+                  { h: "O exemplo clássico", text: "Em vez de `if (tipo === 'livro') ... else if (tipo === 'filme') ...`, crie classes Livro e Filme que implementam `descrever()`. O if some; o código cresce sem tocar no antigo." },
+                
+                  { h: "Na prática: SRP e OCP no dia a dia", text: "SRP: uma classe, uma razão para mudar. OCP: adicione comportamento sem editar o que já funciona (use polimorfismo, não ifs). Se você está editando uma função para cada novo caso, falta OCP." }],
                 code: [
                   { lang: "javascript", code: "// Ruim: um if por tipo, cresce sem parar\nfunction descrever(item) {\n  if (item.tipo === 'livro') return 'Livro: ' + item.titulo;\n  if (item.tipo === 'filme') return 'Filme: ' + item.titulo;\n  return 'Desconhecido';\n}\n\n// Bom: cada classe descreve a si mesma (OCP)\nclass Livro { constructor(t) { this.titulo = t; } descrever() { return 'Livro: ' + this.titulo; } }\nclass Filme { constructor(t) { this.titulo = t; } descrever() { return 'Filme: ' + this.titulo; } }\nfunction exibir(item) { console.log(item.descrever()); }" }
                 ],
@@ -4448,8 +4530,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "LSP: substitua sem surpresa", text: "Qualquer lugar que espera um Animal deve aceitar um Cachorro sem mudar comportamento. Se a filha quebra um contrato do pai (ex.: Quadrado que não aceita setLargura), a herança está errada." },
                   { h: "ISP: interfaces pequenas", text: "Não force uma classe a implementar métodos que ela não usa. Uma interface `Trabalhador` com trabalhar() e comer() obriga um Robô a ter comer() — que ele não precisa." },
-                  { h: "DIP: dependa de abstrações", text: "Classes de alto nível não devem depender de classes concretas — ambas dependem de abstrações (interfaces). É o que permite trocar o banco de dados sem reescrever o serviço." }
-                ],
+                  { h: "DIP: dependa de abstrações", text: "Classes de alto nível não devem depender de classes concretas — ambas dependem de abstrações (interfaces). É o que permite trocar o banco de dados sem reescrever o serviço." },
+                
+                  { h: "Na prática: LSP, ISP e DIP salvam refatorações", text: "LSP: substitua a subclasse sem quebrar o código. ISP: interfaces pequenas, não um monstro com 20 métodos. DIP: dependa de abstrações, não de implementações concretas — é o que permite trocar o banco sem reescrever tudo." }],
                 code: [
                   { lang: "javascript", code: "// DIP: Servico depende da abstração Repositorio, não do MySQL\nclass ServicoPedidos {\n  constructor(repositorio) { this.repositorio = repositorio; }\n  criarPedido(dados) {\n    return this.repositorio.salvar(dados);\n  }\n}\n// Trocar de MySQL para PostgreSQL: só muda o construtor.\nconst servico = new ServicoPedidos(new RepositorioPostgres());" }
                 ],
@@ -4521,8 +4604,9 @@ const CURRICULUM = [
                   {
                     "h": "Benefício: teste fácil",
                     "text": "Com injeção, o teste injeta um mock e não precisa de banco real. Sem injeção, a classe cria o banco dentro dela e o teste precisa do banco de verdade."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: injeção de dependência é passar, não criar", text: "Em vez de new Banco() dentro da classe, receba o banco como parâmetro. Assim você troca a implementação no teste (mock) ou em produção sem tocar no código. É o DIP aplicado." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -4599,8 +4683,9 @@ const CURRICULUM = [
                   {
                     "h": "Controlador: quem coordena",
                     "text": "O controlador recebe a requisição e delega. Ele não faz a regra: coordena quem faz. É a camada entre a entrada (HTTP/UI) e o domínio."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: GRASP organiza o design", text: "GRASP é um conjunto de princípios: coesão alta, acoplamento baixo, polimorfismo onde faz sentido. Ele guia decisões de design: quem deve fazer o quê, e onde colocar a responsabilidade." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -4674,8 +4759,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "try/catch: isolar o que pode falhar", text: "Envolva operações que podem falhar (leitura de arquivo, chamada de API) em try. Se algo der errado, o catch recebe o erro e você decide: tentar de novo, usar padrão ou propagar." },
                   { h: "throw: sinalizar o problema", text: "Quando uma função recebe entrada inválida, lance um erro descritivo em vez de retornar undefined. Quem chamou decide o que fazer — mas sabe exatamente o que aconteceu." },
-                  { h: "Erros customizados", text: "Crie classes que estendem Error: SaldoInsuficienteError, ItemNaoEncontradoError. O código que captura pode tratar cada tipo de forma diferente, em vez de ler strings." }
-                ],
+                  { h: "Erros customizados", text: "Crie classes que estendem Error: SaldoInsuficienteError, ItemNaoEncontradoError. O código que captura pode tratar cada tipo de forma diferente, em vez de ler strings." },
+                
+                  { h: "Na prática: erro tratado é erro entendido", text: "try/catch captura o que pode dar errado (rede, arquivo, parse). throw cria erros com contexto. Erros customizados (class ErroPagamento extends Error) dizem o que aconteceu e onde — muito melhor que \"erro genérico\"." }],
                 code: [
                   { lang: "javascript", code: "class SaldoInsuficienteError extends Error {\n  constructor(saldo, valor) {\n    super('Saldo ' + saldo + ' insuficiente para sacar ' + valor);\n    this.name = 'SaldoInsuficienteError';\n  }\n}\n\ntry {\n  conta.sacar(200);\n} catch (e) {\n  if (e instanceof SaldoInsuficienteError) {\n    console.log('Tente um valor menor');\n  } else { throw e; }\n}" }
                 ],
@@ -4738,8 +4824,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Módulo: um arquivo, uma responsabilidade", text: "Cada arquivo deve fazer uma coisa: `conta.js` cuida de contas, `pedido.js` de pedidos. Módulos pequenos são testáveis, reutilizáveis e fáceis de entender." },
                   { h: "export e import", text: "Use `export` para expor o que o módulo oferece e `import` para consumir. Named exports (`export function`) são explícitos; default export (`export default`) é um por arquivo." },
-                  { h: "Por que modularizar?", text: "Sem módulos, tudo vive em um arquivo gigante: impossível testar uma função isolada, impossível reutilizar em outro projeto. Módulos são a base de qualquer projeto real." }
-                ],
+                  { h: "Por que modularizar?", text: "Sem módulos, tudo vive em um arquivo gigante: impossível testar uma função isolada, impossível reutilizar em outro projeto. Módulos são a base de qualquer projeto real." },
+                
+                  { h: "Na prática: módulo é fronteira de responsabilidade", text: "Cada arquivo faz uma coisa: usuarios.js, pedidos.js, banco.js. Import/export define a fronteira: o que é público e o que é interno. Módulos bem divididos são testáveis isoladamente." }],
                 code: [
                   { lang: "javascript", code: "// conta.js — define e exporta\nclass Conta { /* ... */ }\nexport { Conta };" },
                   { lang: "javascript", code: "// app.js — importa e usa\nimport { Conta } from './conta.js';\nconst c = new Conta('Ana');\n\n// default export (um por arquivo)\n// utils.js: export default function formatarMoeda(v) { ... }\n// app.js: import formatarMoeda from './utils.js';" }
@@ -4812,8 +4899,9 @@ const CURRICULUM = [
                   {
                     "h": "Unhandled rejection: o erro silencioso",
                     "text": "Uma Promise rejeitada sem catch não quebra o programa — só avisa no console. Em Node, pode até derrubar o processo com --unhandled-rejections=strict. Regra: toda Promise que pode rejeitar precisa de um catch ou de await dentro de try."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: erro assíncrono não é try/catch comum", text: "Promise rejection precisa de .catch() ou await dentro de try/catch. Esquecer o await faz o erro \"escapar\" e virar unhandled rejection. Em async/await, o try/catch volta a funcionar como esperado." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -4890,8 +4978,9 @@ const CURRICULUM = [
                   {
                     "h": "Logging estruturado",
                     "text": "Log em JSON com campos (nivel, rota, usuario_id, erro) é pesquisável. Texto livre é legível para humanos, mas difícil de filtrar. Estruturado serve aos dois."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: log estruturado é dado, não texto", text: "Log com campos (usuarioId, acao, status) permite filtrar e contar. Log livre (\"deu erro\") só serve para ler na mão. Em produção, você quer consultar logs, não ler 10 mil linhas." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -4971,8 +5060,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "AAA: Arrange, Act, Assert", text: "Todo teste tem três partes: prepare os dados (Arrange), execute a ação (Act) e verifique o resultado (Assert). Se o teste não segue AAA, ele é difícil de ler e de debugar." },
                   { h: "Teste unitário testa uma unidade", text: "Uma função, uma classe, um comportamento. Se o teste precisa de banco de dados, ele não é unitário — é de integração. Unitários devem rodar em milissegundos." },
-                  { h: "Mocks: dependências falsas", text: "Quando uma função depende de outra (banco, API), substitua por um mock: um objeto falso que retorna valores controlados. O teste fica rápido e determinístico." }
-                ],
+                  { h: "Mocks: dependências falsas", text: "Quando uma função depende de outra (banco, API), substitua por um mock: um objeto falso que retorna valores controlados. O teste fica rápido e determinístico." },
+                
+                  { h: "Na prática: AAA organiza qualquer teste", text: "Arrange (prepare), Act (execute), Assert (verifique). Um teste por comportamento, nome que descreve o caso: \"deve rejeitar email inválido\". Mocks isolam a unidade do resto do sistema." }],
                 code: [
                   { lang: "javascript", code: "// Teste no padrão AAA (exemplo com Jest)\ndescribe('calcularDesconto', () => {\n  test('aplica 10% sobre 100', () => {\n    // Arrange\n    const valor = 100;\n    // Act\n    const resultado = calcularDesconto(valor, 10);\n    // Assert\n    expect(resultado).toBe(90);\n  });\n});\n\n// Mock: objeto falso que retorna valor controlado\nconst bancoFalso = { buscar: () => ({ id: 1, nome: 'Ana' }) };" }
                 ],
@@ -5035,8 +5125,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Integração: peças trabalhando juntas", text: "Teste de integração verifica que módulos se conectam: serviço + repositório, API + banco. Ele é mais lento e mais frágil que o unitário — mas pega erros de fronteira." },
                   { h: "A pirâmide de testes", text: "Base larga de unitários (rápidos, baratos), camada média de integração, topo estreito de ponta a ponta (lentos, caros). Inverter a pirâmide é o erro mais comum: testes lentos que ninguém roda." },
-                  { h: "Quando usar cada um", text: "Regra de cálculo -> unitário. Conexão entre módulos -> integração. Fluxo completo do usuário -> ponta a ponta, poucos e valiosos." }
-                ],
+                  { h: "Quando usar cada um", text: "Regra de cálculo -> unitário. Conexão entre módulos -> integração. Fluxo completo do usuário -> ponta a ponta, poucos e valiosos." },
+                
+                  { h: "Na prática: pirâmide de testes é economia", text: "Muitos testes unitários (rápidos), alguns de integração, poucos de ponta a ponta. Inverter a pirâmide (só E2E) é lento e frágil. A pirâmide diz onde investir tempo." }],
                 code: [
                   { lang: "javascript", code: "// Unitário: função pura, sem dependências\ntest('desconto de 10% em 100 é 90', () => {\n  expect(calcularDesconto(100, 10)).toBe(90);\n});\n\n// Integração: serviço + repositório falso\ntest('cria pedido e persiste', () => {\n  const repo = new RepositorioEmMemoria();\n  const servico = new ServicoPedidos(repo);\n  const pedido = servico.criar({ itens: [] });\n  expect(repo.buscar(pedido.id)).toBeDefined();\n});" }
                 ],
@@ -5108,8 +5199,9 @@ const CURRICULUM = [
                   {
                     "h": "Spy: observa sem substituir",
                     "text": "Um spy envolve a função real e registra chamadas, sem mudar o comportamento. Útil para confirmar que algo foi chamado sem precisar de um dublê completo."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: dublês isolam o que você testa", text: "Stub retorna valor fixo; mock verifica que foi chamado; spy observa sem mudar o comportamento. Use o mínimo necessário: mock demais vira teste do mock, não do código." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -5186,8 +5278,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando snapshot vira armadilha",
                     "text": "Snapshot que muda toda semana vira ruído: o dev só atualiza sem olhar. Use snapshot para saída estável (UI, JSON) e teste de propriedade para regras matemáticas."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: snapshot e propriedade testam o formato", text: "Snapshot congela a saída esperada e avisa se mudar. Teste de propriedade verifica invariantes para muitos valores gerados (ex.: \"ordenar sempre produz array ordenado\"). São complementos, não substitutos, dos testes unitários." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -5261,8 +5354,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "TDD: teste primeiro", text: "Escreva um teste que falha (vermelho), implemente o mínimo para passar (verde), depois limpe o código (refatorar). O ciclo é curto: minutos, não horas." },
                   { h: "Por que teste primeiro?", text: "O teste força você a pensar na interface antes do código: quais parâmetros, qual retorno, quais erros. É design guiado por testes." },
-                  { h: "Refatorar só no verde", text: "Nunca refatore com teste vermelho: você não sabe se quebrou algo. Verde é a garantia de que pode mexer com segurança." }
-                ],
+                  { h: "Refatorar só no verde", text: "Nunca refatore com teste vermelho: você não sabe se quebrou algo. Verde é a garantia de que pode mexer com segurança." },
+                
+                  { h: "Na prática: TDD é disciplina, não magia", text: "Vermelho (teste falha), verde (código mínimo passa), refatorar (limpa). O ciclo é curto e constante. TDD força você a pensar no comportamento antes da implementação — e a refatorar sem medo." }],
                 code: [
                   { lang: "javascript", code: "// 1. VERMELHO: teste que falha\ntest('soma dois números', () => {\n  expect(somar(1, 2)).toBe(3);\n});\n// Erro: somar is not defined\n\n// 2. VERDE: implementação mínima\nfunction somar(a, b) { return a + b; }\n\n// 3. REFATORAR: limpar sem quebrar o teste" }
                 ],
@@ -5325,8 +5419,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Refatorar: mudar por dentro, não por fora", text: "Refatoração muda a estrutura interna sem mudar o comportamento externo. Os testes provam que nada quebrou. Sem testes, refatorar é arriscar." },
                   { h: "Extrair função: o movimento nº 1", text: "Bloco de 10 linhas repetido em 3 lugares? Extraia para uma função nomeada. O código fica menor e o nome explica o porquê." },
-                  { h: "Renomear: documentação viva", text: "Nomes ruins são o maior custo de manutenção. `x` vira `totalComDesconto`; `f1` vira `calcularFrete`. Renomear é barato e paga dividendos." }
-                ],
+                  { h: "Renomear: documentação viva", text: "Nomes ruins são o maior custo de manutenção. `x` vira `totalComDesconto`; `f1` vira `calcularFrete`. Renomear é barato e paga dividendos." },
+                
+                  { h: "Na prática: refatorar é mudar sem mudar", text: "Extrair função, renomear, mover método — cada passo pequeno, com testes rodando. Refatoração não adiciona feature: se o teste mudou, você mudou comportamento, não refatorou." }],
                 code: [
                   { lang: "javascript", code: "// Antes: bloco repetido (escopo separado para não conflitar)\n{\n  const total1 = preco1 * 0.9;\n  const total2 = preco2 * 0.9;\n}\n\n// Depois: extraído para função nomeada\nfunction aplicarDesconto10(valor) {\n  return valor * 0.9;\n}\nconst total1 = aplicarDesconto10(preco1);\nconst total2 = aplicarDesconto10(preco2);" }
                 ],
@@ -5398,8 +5493,9 @@ const CURRICULUM = [
                   {
                     "h": "Rede de segurança",
                     "text": "Refatorar sem testes é arriscar. Com testes verdes, você muda a estrutura e sabe na hora se quebrou algo. Refatoração é estrutura, não lógica: o comportamento externo não muda."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: extrair classe quando o objeto cresce", text: "Quando uma classe acumula responsabilidades, extraia uma nova classe com o que couber junto. Mover método é o passo seguinte: o método vai para onde seus dados vivem." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -5476,8 +5572,9 @@ const CURRICULUM = [
                   {
                     "h": "Rede de segurança",
                     "text": "Refatorar sem testes é arriscar. Com testes verdes, você muda a estrutura e sabe na hora se quebrou algo. Refatoração é estrutura, não lógica."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: interface é o contrato da refatoração", text: "Extrair interface define o que o código usa, não o que ele é. Mover campo para onde ele é usado reduz acoplamento. Refatoração guiada por interface deixa o código mais fácil de trocar." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -5589,8 +5686,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Tabela é uma coleção de linhas", text: "No modelo relacional, dados vivem em tabelas: cada linha é um registro, cada coluna é um atributo. Uma tabela `usuarios` tem colunas como `id`, `nome` e `email`. A chave primária identifica cada linha de forma única." },
                   { h: "Chave estrangeira: ponte entre tabelas", text: "Uma chave estrangeira é uma coluna que referencia a chave primária de outra tabela. `pedidos.usuario_id` aponta para `usuarios.id`. Ela garante que todo pedido pertence a um usuário que existe." },
-                  { h: "Relacionamentos 1:N e N:N", text: "Um usuário tem muitos pedidos (1:N): basta a chave estrangeira em `pedidos`. Para N:N (usuários x cursos), crie uma tabela de junção com duas chaves estrangeiras." }
-                ],
+                  { h: "Relacionamentos 1:N e N:N", text: "Um usuário tem muitos pedidos (1:N): basta a chave estrangeira em `pedidos`. Para N:N (usuários x cursos), crie uma tabela de junção com duas chaves estrangeiras." },
+                
+                  { h: "Na prática: chave primária é identidade", text: "Toda tabela precisa de uma chave primária que identifica cada linha sem ambiguidade. Chave estrangeira liga tabelas: pedidos.usuario_id aponta para usuarios.id. Sem chaves, você não sabe quem é quem." }],
                 code: [
                   { lang: "sql", code: "CREATE TABLE usuarios (\n  id INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL,\n  email TEXT UNIQUE NOT NULL\n);\n\nCREATE TABLE pedidos (\n  id INTEGER PRIMARY KEY,\n  usuario_id INTEGER NOT NULL,\n  total REAL NOT NULL,\n  FOREIGN KEY (usuario_id) REFERENCES usuarios(id)\n);" }
                 ],
@@ -5653,8 +5751,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Anomalias: o preço da redundância", text: "Se o mesmo dado aparece em várias linhas, atualizar um lugar e esquecer outro cria inconsistência. Normalizar é reorganizar as tabelas para que cada fato apareça uma única vez." },
                   { h: "1NF e 2NF: valores atômicos e dependência total", text: "1NF: cada coluna guarda um valor atômico (não listas). 2NF: cada coluna não-chave depende da chave inteira, não de parte dela." },
-                  { h: "3NF: dependência transitiva", text: "3NF: nenhuma coluna não-chave depende de outra coluna não-chave. Se `cidade` depende de `cep`, e `cep` depende de `endereco_id`, a cidade não deveria estar na tabela de endereços." }
-                ],
+                  { h: "3NF: dependência transitiva", text: "3NF: nenhuma coluna não-chave depende de outra coluna não-chave. Se `cidade` depende de `cep`, e `cep` depende de `endereco_id`, a cidade não deveria estar na tabela de endereços." },
+                
+                  { h: "Na prática: normalizar evita redundância", text: "1NF: valores atômicos. 2NF: sem dependência parcial. 3NF: sem dependência transitiva. Normalizar evita atualizar o mesmo dado em 10 lugares — e esquecer um." }],
                 code: [
                   { lang: "sql", code: "-- Antes (redundante): nome do cliente repetido em cada pedido\n-- pedidos(id, cliente_nome, cliente_email, total)\n\n-- Depois (3NF): cada fato em uma tabela\nCREATE TABLE clientes (\n  id INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL,\n  email TEXT UNIQUE NOT NULL\n);\nCREATE TABLE pedidos (\n  id INTEGER PRIMARY KEY,\n  cliente_id INTEGER NOT NULL,\n  total REAL NOT NULL,\n  FOREIGN KEY (cliente_id) REFERENCES clientes(id)\n);" }
                 ],
@@ -5717,8 +5816,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "SELECT é uma pergunta", text: "SELECT escolhe as colunas, FROM escolhe a tabela, WHERE filtra linhas, ORDER BY ordena e LIMIT corta o resultado. A ordem de escrita é fixa: SELECT, FROM, WHERE, ORDER BY, LIMIT." },
                   { h: "JOIN: ligar tabelas pela chave", text: "INNER JOIN retorna só linhas que têm correspondência nas duas tabelas. LEFT JOIN retorna todas as linhas da esquerda, mesmo sem correspondência (com NULL à direita)." },
-                  { h: "WHERE filtra antes, HAVING depois", text: "WHERE filtra linhas individuais. HAVING filtra grupos (após GROUP BY). Confundir os dois é o erro mais comum de quem começa com agregação." }
-                ],
+                  { h: "WHERE filtra antes, HAVING depois", text: "WHERE filtra linhas individuais. HAVING filtra grupos (após GROUP BY). Confundir os dois é o erro mais comum de quem começa com agregação." },
+                
+                  { h: "Na prática: SELECT é leitura, JOIN é ligação", text: "SELECT pega dados; WHERE filtra; ORDER BY ordena. JOIN liga tabelas pela chave. 90% das consultas reais são SELECT com WHERE e JOIN — domine esses três e você lê qualquer SQL." }],
                 code: [
                   { lang: "sql", code: "-- Usuários ativos, ordenados por nome, só os 10 primeiros\nSELECT id, nome, email\nFROM usuarios\nWHERE ativo = 1\nORDER BY nome ASC\nLIMIT 10;\n\n-- Pedidos com nome do usuário (INNER JOIN)\nSELECT p.id, p.total, u.nome\nFROM pedidos p\nINNER JOIN usuarios u ON u.id = p.usuario_id;" }
                 ],
@@ -5781,8 +5881,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "INSERT, UPDATE, DELETE: escrever dados", text: "INSERT adiciona linhas, UPDATE altera colunas existentes e DELETE remove. Todos aceitam WHERE — e todos são perigosos sem ele." },
                   { h: "GROUP BY: agregar por grupo", text: "GROUP BY divide as linhas em grupos e funções de agregação (COUNT, SUM, AVG) calculam um valor por grupo. HAVING filtra os grupos depois da agregação." },
-                  { h: "Subquery: pergunta dentro de pergunta", text: "Uma subquery é uma SELECT dentro de outra. Use quando a condição depende de um cálculo: 'pedidos acima da média' precisa primeiro calcular a média." }
-                ],
+                  { h: "Subquery: pergunta dentro de pergunta", text: "Uma subquery é uma SELECT dentro de outra. Use quando a condição depende de um cálculo: 'pedidos acima da média' precisa primeiro calcular a média." },
+                
+                  { h: "Na prática: INSERT, UPDATE e agregação", text: "INSERT cria, UPDATE altera, DELETE remove. GROUP BY resume: \"quantos pedidos por usuário?\", \"total de vendas por mês?\". Subqueries respondem perguntas dentro de perguntas." }],
                 code: [
                   { lang: "sql", code: "-- Total por usuário (GROUP BY)\nSELECT u.nome, SUM(p.total) AS total\nFROM pedidos p\nINNER JOIN usuarios u ON u.id = p.usuario_id\nGROUP BY u.id, u.nome\nHAVING SUM(p.total) > 100;\n\n-- Pedidos acima da média (subquery)\nSELECT * FROM pedidos\nWHERE total > (SELECT AVG(total) FROM pedidos);" }
                 ],
@@ -5854,8 +5955,9 @@ const CURRICULUM = [
                   {
                     "h": "1:N vs N:N",
                     "text": "1:N: um cliente tem vários pedidos (pedidos.cliente_id). N:N: aluno ↔ disciplina (precisa de tabela de ligação). Se cada lado tem vários do outro, é N:N."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: N:N precisa de tabela intermediária", text: "Aluno tem muitos cursos, curso tem muitos alunos: crie a tabela aluno_curso com as duas chaves. Auto-relacionamento é o mesmo padrão: categoria tem pai e filhos." }],
                 "code": [
                   {
                     "lang": "sql",
@@ -5929,8 +6031,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Índice é um atalho ordenado", text: "Um índice é uma estrutura separada que guarda os valores de uma coluna em ordem, apontando para as linhas. Buscar por email vira busca binária em vez de varrer a tabela inteira." },
                   { h: "Índice não é grátis", text: "Cada INSERT, UPDATE e DELETE precisa atualizar todos os índices. Muitos índices tornam leitura rápida e escrita lenta. Índices são para colunas filtradas com frequência." },
-                  { h: "B-tree: a estrutura por trás", text: "A maioria dos bancos usa B-tree: uma árvore balanceada que mantém os dados ordenados e permite busca em O(log n). É a mesma ideia da busca binária, generalizada." }
-                ],
+                  { h: "B-tree: a estrutura por trás", text: "A maioria dos bancos usa B-tree: uma árvore balanceada que mantém os dados ordenados e permite busca em O(log n). É a mesma ideia da busca binária, generalizada." },
+                
+                  { h: "Na prática: índice é o sumário do livro", text: "Índice acelera busca por um campo (como o índice de um livro), mas custa espaço e tempo de escrita. Crie índice nos campos que você filtra e junta com frequência — não em todos." }],
                 code: [
                   { lang: "sql", code: "-- Cria índice na coluna email (busca rápida)\nCREATE INDEX idx_usuarios_email ON usuarios(email);\n\n-- Busca que usa o índice (sem varrer a tabela inteira)\nSELECT * FROM usuarios WHERE email = 'ana@email.com';\n\n-- Ver o plano de execução\nEXPLAIN QUERY PLAN SELECT * FROM usuarios WHERE email = 'ana@email.com';" }
                 ],
@@ -5993,8 +6096,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Transação: tudo ou nada", text: "Uma transação agrupa várias operações que devem acontecer juntas. Se qualquer uma falhar, todas são desfeitas (ROLLBACK). Se todas passarem, todas são gravadas (COMMIT)." },
                   { h: "ACID: as quatro garantias", text: "Atomicidade: tudo ou nada. Consistência: o banco nunca fica em estado inválido. Isolamento: transações concorrentes não se interferem. Durabilidade: após COMMIT, sobrevive a queda do servidor." },
-                  { h: "O exemplo clássico: transferência", text: "Transferir 100 de A para B: debitar A e creditar B. Se o servidor cair entre as duas operações, o dinheiro some. A transação garante que as duas acontecem juntas." }
-                ],
+                  { h: "O exemplo clássico: transferência", text: "Transferir 100 de A para B: debitar A e creditar B. Se o servidor cair entre as duas operações, o dinheiro some. A transação garante que as duas acontecem juntas." },
+                
+                  { h: "Na prática: ACID é a garantia do banco", text: "Atomicidade: tudo ou nada. Consistência: estado válido antes e depois. Isolamento: transações não se atrapalham. Durabilidade: commitado é para sempre. É o que faz o banco ser confiável." }],
                 code: [
                   { lang: "sql", code: "BEGIN;\nUPDATE contas SET saldo = saldo - 100 WHERE id = 1;\nUPDATE contas SET saldo = saldo + 100 WHERE id = 2;\nCOMMIT; -- se qualquer UPDATE falhar, ROLLBACK desfaz tudo" }
                 ],
@@ -6057,8 +6161,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "HTTP é uma conversa de requisição e resposta", text: "O cliente envia método, URL, headers e corpo. O servidor responde com status, headers e corpo. REST organiza isso em recursos (URLs) e verbos (métodos)." },
                   { h: "Métodos têm significado", text: "GET lê (seguro, pode repetir), POST cria, PUT substitui o recurso inteiro, PATCH altera parcialmente, DELETE remove. Usar POST para tudo é o erro mais comum." },
-                  { h: "Idempotência: repetir não muda o resultado", text: "GET, PUT e DELETE são idempotentes: repetir a mesma chamada dá o mesmo resultado final. POST não é: repetir cria duplicatas. Isso importa em retries de rede." }
-                ],
+                  { h: "Idempotência: repetir não muda o resultado", text: "GET, PUT e DELETE são idempotentes: repetir a mesma chamada dá o mesmo resultado final. POST não é: repetir cria duplicatas. Isso importa em retries de rede." },
+                
+                  { h: "Na prática: REST é convenção, não protocolo", text: "GET lê, POST cria, PUT substitui, PATCH altera parte, DELETE remove. Status 200 é sucesso, 201 criado, 400 erro do cliente, 500 erro do servidor. Idempotência: repetir o mesmo pedido dá o mesmo resultado." }],
                 code: [
                   { lang: "javascript", code: "// GET: ler (idempotente)\nfetch('/api/usuarios/1');\n\n// POST: criar (não idempotente)\nfetch('/api/usuarios', { method: 'POST', body: JSON.stringify({ nome: 'Ana' }) });\n\n// PUT: substituir o recurso inteiro\nfetch('/api/usuarios/1', { method: 'PUT', body: JSON.stringify({ nome: 'Ana Maria' }) });\n\n// DELETE: remover\nfetch('/api/usuarios/1', { method: 'DELETE' });" }
                 ],
@@ -6130,8 +6235,9 @@ const CURRICULUM = [
                   {
                     "h": "JOIN vs subquery",
                     "text": "JOIN é melhor para combinar tabelas. Subquery é melhor para filtrar por um valor calculado (média, máximo) ou quando o JOIN duplicaria linhas. Se a subquery não depende da linha externa, ela é independente e pode ser pré-calculada."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: self-join compara uma tabela consigo mesma", text: "Self-join aparece em hierarquias: funcionários e gerentes, categorias e subcategorias. Subquery correlacionada filtra por linha — poderosa, mas mais lenta que JOIN." }],
                 "code": [
                   {
                     "lang": "sql",
@@ -6208,8 +6314,9 @@ const CURRICULUM = [
                   {
                     "h": "Escolha",
                     "text": "Read Committed é o padrão seguro para a maioria. Serializable é o mais forte (e mais lento). Use o nível mais fraco que ainda garante o que você precisa."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: isolamento é o preço da concorrência", text: "Read Committed é o padrão seguro. Read Serializable garante que transações não se vejam — mas pode travar. Escolha o nível pelo que você precisa: consistência ou velocidade." }],
                 "code": [
                   {
                     "lang": "sql",
@@ -6286,8 +6393,9 @@ const CURRICULUM = [
                   {
                     "h": "Stored procedure: lógica no banco",
                     "text": "Uma procedure é um bloco de SQL com lógica, guardado no banco. Útil para operações que sempre rodam juntas. Mas lógica no banco é difícil de testar e versionar."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: view é consulta salva", text: "View é uma consulta nomeada que você pode reutilizar. Trigger executa código quando algo muda (ex.: atualizar estoque ao vender). Stored procedure é lógica no banco — use com moderação." }],
                 "code": [
                   {
                     "lang": "sql",
@@ -6361,8 +6469,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Camadas: cada uma faz uma coisa", text: "Rota recebe e valida a requisição. Serviço contém a regra de negócio. Repositório fala com o banco. Separar camadas permite testar a regra sem HTTP e trocar o banco sem tocar na regra." },
                   { h: "Versionamento: /v1, /v2", text: "Quando a API muda de forma incompatível, crie uma nova versão. Clientes antigos continuam na v1; novos usam a v2. Nunca mude o formato de uma versão já publicada." },
-                  { h: "Paginação: não devolva tudo", text: "Devolver 10.000 registros de uma vez é lento e desperdiça memória. Paginação por offset (página 2, tamanho 20) é simples; paginação por cursor é mais eficiente em listas que crescem." }
-                ],
+                  { h: "Paginação: não devolva tudo", text: "Devolver 10.000 registros de uma vez é lento e desperdiça memória. Paginação por offset (página 2, tamanho 20) é simples; paginação por cursor é mais eficiente em listas que crescem." },
+                
+                  { h: "Na prática: camadas separam responsabilidades", text: "Rota recebe, serviço decide, repositório acessa o banco. Versionar a API (/v1/) permite mudar sem quebrar clientes antigos. Paginação evita respostas gigantes." }],
                 code: [
                   { lang: "javascript", code: "// Camadas: rota -> servico -> repositorio\napp.post('/v1/usuarios', async (req, res) => {\n  const usuario = await servico.criarUsuario(req.body);\n  res.status(201).json(usuario);\n});\n\n// Paginação por offset\napp.get('/v1/usuarios', async (req, res) => {\n  const pagina = Number(req.query.pagina || 1);\n  const tamanho = 20;\n  const usuarios = await repositorio.listar((pagina - 1) * tamanho, tamanho);\n  res.json({ pagina, total: await repositorio.contar(), usuarios });\n});" }
                 ],
@@ -6425,8 +6534,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Race condition: dois processos, um dado", text: "Quando dois processos leem o mesmo valor, calculam e gravam, o último sobrescreve o primeiro. O resultado depende da ordem — e a ordem é imprevisível." },
                   { h: "Lock: um de cada vez", text: "Um lock garante que só um processo acessa a seção crítica por vez. Simples, mas pode travar tudo se esquecer de liberar." },
-                  { h: "Isolamento: quanto as transações se veem", text: "READ UNCOMMITTED vê mudanças não confirmadas (sujo). READ COMMITTED vê só o confirmado. SERIALIZABLE é o mais forte: como se rodassem uma de cada vez." }
-                ],
+                  { h: "Isolamento: quanto as transações se veem", text: "READ UNCOMMITTED vê mudanças não confirmadas (sujo). READ COMMITTED vê só o confirmado. SERIALIZABLE é o mais forte: como se rodassem uma de cada vez." },
+                
+                  { h: "Na prática: race condition é dois lendo o mesmo valor", text: "Dois processos leem saldo 100, ambos subtraem 50, ambos gravam 50 — mas deveriam gravar 0. Locks e transações isoladas resolvem: um de cada vez, ou com versão do registro." }],
                 code: [
                   { lang: "javascript", code: "// Race condition: dois incrementos perdem um\nlet contador = 0;\n// Processo A lê 0, soma 1, grava 1\n// Processo B lê 0 (antes de A gravar), soma 1, grava 1\n// Resultado: 1, esperado: 2\n\n// Solução: lock ou operação atômica\ncontador = contador + 1; // em SQL: UPDATE contadores SET valor = valor + 1" }
                 ],
@@ -6498,8 +6608,9 @@ const CURRICULUM = [
                   {
                     "h": "Migração planejada",
                     "text": "Anuncie a nova versão, mantenha a antiga por um período, e só retire quando os clientes migrarem. Deprecar com aviso é profissional; remover de surpresa é bug de produto."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: breaking change quebra cliente", text: "Mudar o nome de um campo ou remover um campo é breaking change. Versionar (/v1/, /v2/) permite migrar aos poucos. Adicionar campo é seguro; remover, não." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -6576,8 +6687,9 @@ const CURRICULUM = [
                   {
                     "h": "Metadados",
                     "text": "Retorne total, página atual e se há próxima página. O cliente precisa saber se há mais para buscar. Sem metadados, a paginação é adivinhação."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: paginação é limite + offset", text: "Paginação divide resultados em páginas: limite (quantos) e offset (pular quantos). Cursor é melhor para feeds infinitos. Sem paginação, uma busca retorna milhares de linhas e derruba a API." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -6654,8 +6766,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "REST para requisições e respostas. Polling para atualizações raras. WebSocket para tempo real: chat, jogo, notificação instantânea."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: WebSocket é conversa, não pedido", text: "HTTP é pergunta-resposta. WebSocket mantém a conexão aberta: o servidor empurra dados quando quiser. Ideal para chat, notificações e dashboards em tempo real." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -6735,8 +6848,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Autenticação vs. autorização", text: "Autenticação responde 'quem é você?' (login). Autorização responde 'o que você pode fazer?' (permissões). Um usuário autenticado pode não ter permissão para apagar outro usuário." },
                   { h: "Sessão: o servidor lembra", text: "O servidor guarda os dados da sessão e devolve um cookie com o ID. Simples e fácil de invalidar (logout apaga a sessão), mas exige estado no servidor." },
-                  { h: "Token JWT: o cliente carrega", text: "O JWT é assinado e carrega os dados do usuário. O servidor não precisa guardar nada — só verifica a assinatura. Ótimo para APIs distribuídas, mas não dá para invalidar antes do vencimento." }
-                ],
+                  { h: "Token JWT: o cliente carrega", text: "O JWT é assinado e carrega os dados do usuário. O servidor não precisa guardar nada — só verifica a assinatura. Ótimo para APIs distribuídas, mas não dá para invalidar antes do vencimento." },
+                
+                  { h: "Na prática: sessão guarda no servidor, token no cliente", text: "Sessão: o servidor lembra quem você é. Token (JWT): o cliente carrega a prova. Sessão é fácil de revogar; token é stateless e escala melhor. Escolha pelo tamanho do sistema." }],
                 code: [
                   { lang: "javascript", code: "// Middleware: verifica o token antes da rota\nfunction autenticar(req, res, next) {\n  const token = req.headers.authorization?.replace('Bearer ', '');\n  if (!token) return res.status(401).json({ erro: 'Token ausente' });\n  try {\n    req.usuario = verificarToken(token);\n    next();\n  } catch {\n    res.status(401).json({ erro: 'Token inválido' });\n  }\n}\napp.get('/v1/perfil', autenticar, handler);" }
                 ],
@@ -6808,8 +6922,9 @@ const CURRICULUM = [
                   {
                     "h": "Expiração é obrigatória",
                     "text": "Sem exp, um token vazado vale para sempre. Use exp curto (15 minutos) + refresh token longo. Valide assinatura e exp em todo request — confiar no payload sem validar é aceitar qualquer texto."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: JWT é prova, não segredo", text: "O payload é legível por qualquer um — não coloque senha nele. A assinatura garante que ninguém alterou. Expiração (exp) limita o dano de um token roubado." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -6886,8 +7001,9 @@ const CURRICULUM = [
                   {
                     "h": "Fluxo de código",
                     "text": "O usuário autoriza no servidor, recebe um código, e o app troca o código por tokens. O código é curto e de uso único: mais seguro que enviar a senha direto."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: OAuth é autorização, não autenticação", text: "OAuth 2.0 diz \"este app pode acessar meus dados\". OpenID Connect adiciona \"quem é você\". Fluxo: usuário autoriza, app recebe token, chama a API. Sem senha no app." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -6961,8 +7077,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "SQL injection: quando o dado vira código", text: "Se você concatena o input do usuário na query, ele pode injetar SQL: `' OR 1=1 --` retorna todas as linhas. A defesa é usar parâmetros (placeholders), nunca concatenação." },
                   { h: "XSS: quando o texto vira HTML", text: "Se o conteúdo do usuário é inserido como HTML sem escapar, um atacante coloca `<script>` que roda no navegador da vítima. Escape `<`, `>`, `&` na saída." },
-                  { h: "CSRF: requisição que o navegador faz por você", text: "O navegador envia cookies automaticamente. Um site malicioso pode disparar uma requisição no seu nome. Tokens anti-CSRF (valor único por sessão) resolvem." }
-                ],
+                  { h: "CSRF: requisição que o navegador faz por você", text: "O navegador envia cookies automaticamente. Um site malicioso pode disparar uma requisição no seu nome. Tokens anti-CSRF (valor único por sessão) resolvem." },
+                
+                  { h: "Na prática: nunca confie no input do usuário", text: "SQL injection e XSS nascem do mesmo erro: concatenar input direto na saída. Use prepared statements e escape de HTML. Se o input vira código, você tem um problema de segurança." }],
                 code: [
                   { lang: "javascript", code: "// Ruim: concatenação — vulnerável a injection\nconst query = \"SELECT * FROM usuarios WHERE email = '\" + email + \"'\";\n\n// Bom: parâmetros — o dado nunca vira código\nconst resultado = db.query(\n  'SELECT * FROM usuarios WHERE email = ?',\n  [email]\n);" }
                 ],
@@ -7025,8 +7142,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Valide na fronteira", text: "A API é a fronteira do sistema: qualquer dado pode chegar. Valide tipo, formato e limites antes de processar — nunca confie no cliente." },
                   { h: "Erros padronizados", text: "Responda sempre com o mesmo formato: { erro: 'mensagem', codigo: 'CODIGO' }. O cliente sabe como tratar; o log sabe como filtrar." },
-                  { h: "Logs estruturados", text: "Em vez de texto livre, logue JSON com campos: { nivel, mensagem, usuarioId, tempoMs }. Em produção, você busca por campo, não por palavra." }
-                ],
+                  { h: "Logs estruturados", text: "Em vez de texto livre, logue JSON com campos: { nivel, mensagem, usuarioId, tempoMs }. Em produção, você busca por campo, não por palavra." },
+                
+                  { h: "Na prática: validação na borda, erro com contexto", text: "Valide na entrada (tipo, tamanho, formato) e retorne erros claros (400 com mensagem). Log com contexto (usuarioId, ação, erro) permite encontrar o problema sem adivinhar." }],
                 code: [
                   { lang: "javascript", code: "// Validação na fronteira\nfunction validarUsuario(dados) {\n  if (!dados.nome || typeof dados.nome !== 'string') {\n    throw new Error('Nome é obrigatório');\n  }\n  if (!dados.email || !dados.email.includes('@')) {\n    throw new Error('Email inválido');\n  }\n}\n\n// Log estruturado\nconsole.log(JSON.stringify({\n  nivel: 'info',\n  mensagem: 'usuario_criado',\n  usuarioId: 42,\n  tempoMs: 12\n}));" }
                 ],
@@ -7098,8 +7216,9 @@ const CURRICULUM = [
                   {
                     "h": "Headers de segurança",
                     "text": "X-Content-Type-Options: nosniff impede o navegador de adivinhar o tipo. X-Frame-Options: DENY impede embutir a página em iframe (anti-clickjacking). Content-Security-Policy controla de onde o navegador pode carregar recursos. São camadas baratas de defesa."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: rate limiting protege o servidor", text: "Rate limiting limita requisições por usuário (ex.: 100/min). CORS controla quais sites podem chamar sua API. Headers de segurança (helmet) protegem contra ataques comuns." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -7176,8 +7295,9 @@ const CURRICULUM = [
                   {
                     "h": "Menor privilégio",
                     "text": "O usuário do banco da aplicação só precisa de SELECT, INSERT, UPDATE. Sem DROP e sem acesso a outras tabelas. Se a senha vazar, o dano é limitado."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: prepared statement é o antídoto", text: "Prepared statement separa o código SQL do dado: o dado nunca vira código. É a correção definitiva para SQL injection. Em JavaScript, use placeholders ? ou $1." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -7254,8 +7374,9 @@ const CURRICULUM = [
                   {
                     "h": "Automatizar no CI",
                     "text": "Testes de API rodam no CI a cada push. Se um endpoint quebrou, o merge não passa. É a rede de segurança da API."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: teste de API é contrato", text: "Teste de API verifica status, formato e dados da resposta. Teste de contrato garante que produtor e consumidor concordam no formato. Sem contrato, uma mudança quebra o outro sem aviso." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -7367,8 +7488,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Síncrono bloqueia, assíncrono não", text: "Código síncrono espera cada operação terminar antes de seguir. Assíncrono agenda a operação e continua — o resultado chega depois, via callback, Promise ou async/await." },
                   { h: "Callbacks: o jeito antigo", text: "A função de retorno (callback) é chamada quando a operação termina. Funciona, mas encadeamentos viram 'callback hell': pirâmide de funções dentro de funções." },
-                  { h: "Promises e async/await: a evolução", text: "Uma Promise representa um valor que chegará no futuro. async/await deixa o código assíncrono parecer síncrono — mas por baixo, continua sendo Promise." }
-                ],
+                  { h: "Promises e async/await: a evolução", text: "Uma Promise representa um valor que chegará no futuro. async/await deixa o código assíncrono parecer síncrono — mas por baixo, continua sendo Promise." },
+                
+                  { h: "Na prática: callback é \"chama quando terminar\"", text: "Callback, Promise e async/await são três jeitos de dizer \"isso leva tempo\". Callback é o mais antigo e o mais propenso a aninhamento. Promise organiza melhor; async/await lê como código síncrono." }],
                 code: [
                   { lang: "javascript", code: "// Callback (jeito antigo)\nbuscarUsuario(1, (usuario) => {\n  buscarPedidos(usuario.id, (pedidos) => {\n    console.log(pedidos); // callback hell\n  });\n});\n\n// async/await (jeito moderno)\nasync function carregar() {\n  const usuario = await buscarUsuario(1);\n  const pedidos = await buscarPedidos(usuario.id);\n  console.log(pedidos);\n}" }
                 ],
@@ -7431,8 +7553,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "JavaScript é single-thread", text: "Uma única pilha de chamadas executa o código. Quando uma operação demora (rede, timer), ela é delegada ao navegador/Node e o loop continua." },
                   { h: "Microtasks antes de tasks", text: "Promises entram na microtask queue, que é processada antes da task queue (setTimeout, I/O). Por isso `await` parece 'mais rápido' que `setTimeout(0)`." },
-                  { h: "Prever a ordem", text: "O event loop: executa a pilha, esvazia as microtasks, depois pega uma task da fila. Entender isso explica por que console.log aparece em ordem inesperada." }
-                ],
+                  { h: "Prever a ordem", text: "O event loop: executa a pilha, esvazia as microtasks, depois pega uma task da fila. Entender isso explica por que console.log aparece em ordem inesperada." },
+                
+                  { h: "Na prática: event loop é o coração do Node", text: "O event loop executa tarefas uma por vez, mas delega I/O ao sistema. É por isso que o Node é rápido com muitas conexões: ele não espera, ele agenda. Entender o loop explica por que await não trava." }],
                 code: [
                   { lang: "javascript", code: "console.log('1');\nsetTimeout(() => console.log('3'), 0);\nPromise.resolve().then(() => console.log('2'));\nconsole.log('4');\n// Ordem: 1, 4, 2, 3\n// (síncrono primeiro, microtask, depois task)" }
                 ],
@@ -7495,8 +7618,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Promise tem três estados", text: "Pendente (aguardando), resolvida (fulfilled) ou rejeitada (rejected). Uma Promise só resolve ou rejeita uma vez — depois disso, o estado é fixo." },
                   { h: "Promise.all: todas ou nada", text: "Promise.all roda várias Promises em paralelo e resolve quando TODAS resolvem. Se uma rejeitar, a Promise inteira rejeita — use allSettled quando quer os resultados mesmo com falhas." },
-                  { h: "Promise.race: a primeira vence", text: "Resolve (ou rejeita) com a primeira Promise que terminar. Útil para timeout: race entre a requisição e um timer." }
-                ],
+                  { h: "Promise.race: a primeira vence", text: "Resolve (ou rejeita) com a primeira Promise que terminar. Útil para timeout: race entre a requisição e um timer." },
+                
+                  { h: "Na prática: Promise.all é paralelismo de verdade", text: "Promise.all roda várias Promises ao mesmo tempo e espera todas. Promise.allSettled espera todas mesmo se uma falhar. Use all quando todas são necessárias; settled quando uma falha não cancela as outras." }],
                 code: [
                   { lang: "javascript", code: "async function main() {\n  // Paralelo: as duas rodam ao mesmo tempo\n  const [usuario, pedidos] = await Promise.all([\n    buscarUsuario(1),\n    buscarPedidos(1)\n  ]);\n\n  // Timeout com race\n  const resultado = await Promise.race([\n    buscarDados(),\n    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1000))\n  ]);\n}\nmain();" }
                 ],
@@ -7559,8 +7683,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "try/catch captura rejeições", text: "Em async/await, uma Promise rejeitada vira exceção. try/catch ao redor do await captura o erro — sem ele, a função rejeita e o chamador precisa de .catch()." },
                   { h: "await dentro de loop é sequencial", text: "await num for roda uma de cada vez. Para paralelismo, colete as Promises e use Promise.all fora do loop." },
-                  { h: "Timeout com race", text: "Promise.race entre a operação e um timer que rejeita após N ms garante que a função nunca trava para sempre." }
-                ],
+                  { h: "Timeout com race", text: "Promise.race entre a operação e um timer que rejeita após N ms garante que a função nunca trava para sempre." },
+                
+                  { h: "Na prática: async/await com erro e timeout", text: "try/catch volta a funcionar com await. Promise.race com um timeout evita esperar para sempre. Paralelismo com Promise.all evita o \"waterfall\" de awaits sequenciais." }],
                 code: [
                   { lang: "javascript", code: "async function buscarComTimeout(id, ms = 1000) {\n  const timeout = new Promise((_, reject) =>\n    setTimeout(() => reject(new Error('Timeout')), ms)\n  );\n  return Promise.race([buscarUsuario(id), timeout]);\n}\n\nasync function main() {\n  try {\n    const usuario = await buscarComTimeout(1);\n  } catch (e) {\n    console.error('Falhou:', e.message);\n  }\n}\nmain();" }
                 ],
@@ -7632,8 +7757,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "Use streams para arquivos grandes, uploads, downloads e logs. Para dados pequenos (um JSON de 10 KB), readFile é mais simples. A regra: se o dado não cabe na memória, use stream."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: stream processa sem guardar tudo", text: "Stream lê e processa pedaço por pedaço, sem carregar o arquivo inteiro na memória. Para arquivos grandes e logs, stream é a diferença entre rodar e estourar a memória." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -7710,8 +7836,9 @@ const CURRICULUM = [
                   {
                     "h": "Loop infinito de microtasks",
                     "text": "Uma Promise que agenda outra Promise para sempre trava o event loop: as macrotasks nunca rodam. Microtasks têm prioridade — use com moderação."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: microtask tem prioridade", text: "Promise.then roda antes de setTimeout. Se você precisa de ordem, saiba que microtasks esvaziam antes de qualquer macrotask. Um loop infinito de microtasks trava o event loop inteiro." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -7788,8 +7915,9 @@ const CURRICULUM = [
                   {
                     "h": "Vazamento de memória",
                     "text": "Sem backpressure, a fila de chunks cresce até estourar a memória. Com backpressure, a memória fica constante: o produtor só envia quando o consumidor está pronto."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: backpressure é o consumidor mandando no ritmo", text: "Quando o produtor envia mais rápido que o consumidor processa, a fila cresce sem parar. Backpressure pausa o produtor quando a fila enche. Memória constante, sem estouro." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -7863,8 +7991,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Race condition: depende da ordem", text: "Dois processos leem o mesmo valor, calculam e gravam. O resultado depende de quem grava por último — e a ordem é imprevisível." },
                   { h: "Ler-modificar-gravar não é atômico", text: "Ler o saldo, subtrair e gravar são três passos. Outro processo pode ler o saldo antigo entre o ler e o gravar, e o resultado fica errado." },
-                  { h: "A correção: atomicidade", text: "Faça a operação em um passo só (UPDATE ... SET saldo = saldo - 1) ou proteja com lock. Se não é atômico, não é seguro." }
-                ],
+                  { h: "A correção: atomicidade", text: "Faça a operação em um passo só (UPDATE ... SET saldo = saldo - 1) ou proteja com lock. Se não é atômico, não é seguro." },
+                
+                  { h: "Na prática: race condition é timing", text: "Dois processos leem o mesmo valor antes de qualquer um gravar. A correção é lock, transação ou versão otimista. Se o bug só aparece \"às vezes\", é race condition." }],
                 code: [
                   { lang: "javascript", code: "// Race condition: dois incrementos viram um\nlet contador = 0;\n// A lê 0, soma 1, grava 1\n// B lê 0 (antes de A gravar), soma 1, grava 1\n// Resultado: 1 (esperado: 2)\n\n// Correção atômica (SQL):\n// UPDATE contadores SET valor = valor + 1 WHERE id = 1;" }
                 ],
@@ -7927,8 +8056,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Lock: acesso exclusivo", text: "Um lock (mutex) garante que só um processo acessa a seção crítica por vez. Os outros esperam. Simples, mas pode travar tudo se esquecer de liberar." },
                   { h: "Deadlock: espera circular", text: "Processo A segura o lock 1 e espera o lock 2. Processo B segura o lock 2 e espera o lock 1. Ninguém avança. A ordem de aquisição consistente previne." },
-                  { h: "Otimista vs. pessimista", text: "Lock pessimista trava antes de ler (seguro, lento). Lock otimista lê, verifica versão e grava só se nada mudou (rápido, pode precisar de retry)." }
-                ],
+                  { h: "Otimista vs. pessimista", text: "Lock pessimista trava antes de ler (seguro, lento). Lock otimista lê, verifica versão e grava só se nada mudou (rápido, pode precisar de retry)." },
+                
+                  { h: "Na prática: lock é fila de um por vez", text: "Lock garante que só um acessa o recurso. Deadlock é quando dois esperam um pelo outro para sempre. A solução: ordem fixa de aquisição e timeout no lock." }],
                 code: [
                   { lang: "javascript", code: "async function main() {\n  // Deadlock: A segura 1 e espera 2; B segura 2 e espera 1\n  // Prevenção: sempre adquirir locks na mesma ordem (1 depois 2)\n\n  // Lock otimista: verifica versão antes de gravar\n  const usuario = await buscar(1); // versão 3\n  // ... outro processo atualiza para versão 4 ...\n  await atualizar(usuario, { versaoEsperada: 3 }); // falha se versão mudou\n}\nmain();" }
                 ],
@@ -8000,8 +8130,9 @@ const CURRICULUM = [
                   {
                     "h": "O custo da comunicação",
                     "text": "Threads não compartilham memória: enviar dados custa cópia (structured clone). Para tarefas curtas, o custo de criar a thread supera o ganho. Use workers para tarefas longas e pesadas."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: thread é paralelismo de verdade", text: "JavaScript é single-threaded: um await não é paralelismo. Workers (worker_threads) rodam código em outra thread — útil para CPU pesada, não para I/O." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -8078,8 +8209,9 @@ const CURRICULUM = [
                   {
                     "h": "Na prática",
                     "text": "Postgres/MySQL: CP (consistência + partição). Cassandra/DynamoDB: AP (disponibilidade + partição). Não existe sistema que garanta os três ao mesmo tempo."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: CAP é escolha, não defeito", text: "Em partição de rede, você escolhe: consistência (espera) ou disponibilidade (responde com dado antigo). Bancos CP esperam; AP respondem rápido. Não existe sistema com os três ao mesmo tempo." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -8156,8 +8288,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "Consistência forte para dinheiro e estoque. Consistência eventual para feed, like e presença. A escolha é por dado, não por sistema inteiro."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: eventual é aceitar divergência temporária", text: "Consistência eventual aceita que réplicas divergem por segundos e convergem depois. CRDTs permitem editar sem coordenação e sempre convergir. Ideal para feed, like e edição colaborativa." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -8237,8 +8370,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Fila: buffer entre produtor e consumidor", text: "O produtor envia mensagens para a fila; o consumidor processa quando estiver pronto. A fila absorve picos: o produtor não espera o consumidor." },
                   { h: "Ack: confirmação de processamento", text: "O consumidor confirma (ack) só depois de processar. Se falhar antes do ack, a mensagem volta para a fila e é tentada de novo." },
-                  { h: "Desacoplamento: serviços independentes", text: "O produtor não precisa conhecer o consumidor. Trocar o consumidor não quebra o produtor — a fila é o contrato entre eles." }
-                ],
+                  { h: "Desacoplamento: serviços independentes", text: "O produtor não precisa conhecer o consumidor. Trocar o consumidor não quebra o produtor — a fila é o contrato entre eles." },
+                
+                  { h: "Na prática: fila desacopla produtor e consumidor", text: "O produtor publica, a fila guarda, o consumidor processa no seu ritmo. Ack confirma que a mensagem foi processada — sem ack, ela volta para a fila. É a base de sistemas que não travam." }],
                 code: [
                   { lang: "javascript", code: "async function main() {\n  // Produtor: envia mensagem\n  await fila.enviar({ tipo: 'pedido_criado', pedidoId: 42 });\n\n  // Consumidor: processa e confirma\n  await fila.consumir(async (mensagem) => {\n    await processarPedido(mensagem.pedidoId);\n    // ack automático ao final — se lançar erro, volta para a fila\n  });\n}\nmain();" }
                 ],
@@ -8301,8 +8435,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Cache: guardar o resultado", text: "Cache guarda o resultado de uma operação cara (banco, API) para responder na próxima vez sem refazer o trabalho. Troca memória por velocidade." },
                   { h: "TTL: tempo de vida", text: "Toda entrada expira após um tempo (TTL). Sem TTL, dados ficam velhos para sempre. Com TTL curto demais, o cache não ajuda." },
-                  { h: "Invalidação: o problema difícil", text: "Quando o dado muda, o cache precisa ser atualizado. Cache stampede: muitos processos veem o cache vazio ao mesmo tempo e refazem o trabalho juntos." }
-                ],
+                  { h: "Invalidação: o problema difícil", text: "Quando o dado muda, o cache precisa ser atualizado. Cache stampede: muitos processos veem o cache vazio ao mesmo tempo e refazem o trabalho juntos." },
+                
+                  { h: "Na prática: cache é memória com prazo", text: "Cache guarda o resultado para a próxima vez. TTL define quanto tempo ele vive. Invalidação é o problema difícil: quando o dado muda, o cache precisa saber. Cache sem TTL vira dado velho." }],
                 code: [
                   { lang: "javascript", code: "const cache = new Map();\nasync function buscarUsuario(id) {\n  const chave = 'usuario:' + id;\n  if (cache.has(chave)) return cache.get(chave);\n  const usuario = await buscarNoBanco(id);\n  cache.set(chave, usuario); // TTL gerenciado pelo chamador\n  return usuario;\n}" }
                 ],
@@ -8374,8 +8509,9 @@ const CURRICULUM = [
                   {
                     "h": "Limite de tentativas",
                     "text": "Retry sem limite vira tempestade: 100 mensagens falhando geram 100 retentativas por segundo. Limite (ex.: 3 tentativas) + DLQ resolve: depois do limite, a mensagem estaciona."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: DLQ é a gaveta dos problemas", text: "Dead letter queue guarda mensagens que falharam várias vezes. Em vez de travar a fila, você as envia para a DLQ e investiga depois. Backoff exponencial evita martelar o serviço." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -8452,8 +8588,9 @@ const CURRICULUM = [
                   {
                     "h": "Offset: onde parei",
                     "text": "O offset é a posição de leitura do consumidor. Guardar o offset permite retomar de onde parou. Grupo de consumidores divide as partições entre si."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: Kafka é histórico de eventos", text: "Kafka guarda o histórico de mensagens: quem chegou depois lê as antigas. Partições dão paralelismo; offset marca onde cada consumidor parou. É a base de sistemas orientados a eventos." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -8530,8 +8667,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando usar",
                     "text": "Idempotência vale quando a entrega pode repetir: filas, webhooks, retries. Sem ela, cada repetição é um efeito colateral novo."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: idempotência é repetir sem mudar", text: "Filas entregam \"pelo menos uma vez\" — a mensagem pode vir duas vezes. Chave de idempotência reconhece a repetição e ignora. Sem ela, cada repetição é um efeito colateral novo." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -8605,8 +8743,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Logs: o que aconteceu", text: "Logs são eventos com timestamp e contexto: { nivel, mensagem, usuarioId, tempoMs }. Em produção, você busca por campo, não por palavra." },
                   { h: "Métricas: o quanto", text: "Métricas são números agregados: latência p95, taxa de erro, uso de CPU. Logs dizem o que; métricas dizem quanto." },
-                  { h: "Tracing: onde demorou", text: "Tracing segue uma requisição por vários serviços, ligando as partes com um ID. Sem tracing, você não sabe se o atraso foi no banco ou na API externa." }
-                ],
+                  { h: "Tracing: onde demorou", text: "Tracing segue uma requisição por vários serviços, ligando as partes com um ID. Sem tracing, você não sabe se o atraso foi no banco ou na API externa." },
+                
+                  { h: "Na prática: observabilidade é saber o que aconteceu", text: "Logs contam o que aconteceu, métricas contam quanto, tracing mostra onde demorou. Sem os três, você adivinha. Com os três, você mede." }],
                 code: [
                   { lang: "javascript", code: "// Log estruturado\nconsole.log(JSON.stringify({\n  nivel: 'info',\n  mensagem: 'pedido_criado',\n  pedidoId: 42,\n  usuarioId: 7,\n  tempoMs: 12\n}));\n\n// Métrica: latência p95\n// Se p95 > 200ms, o problema é latência, não erro." }
                 ],
@@ -8669,8 +8808,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Retry: tente de novo", text: "Falhas transitórias (rede caiu, servidor ocupado) se resolvem tentando de novo. Backoff exponencial: espere 100ms, 200ms, 400ms — não martelando o serviço." },
                   { h: "Timeout: não espere para sempre", text: "Toda chamada externa precisa de timeout. Sem ele, uma requisição lenta trava o sistema inteiro." },
-                  { h: "Circuit breaker: pare de chamar", text: "Se o serviço cai, o circuit breaker abre e para de chamar por um tempo. Evita que cada requisição espere o timeout do serviço morto." }
-                ],
+                  { h: "Circuit breaker: pare de chamar", text: "Se o serviço cai, o circuit breaker abre e para de chamar por um tempo. Evita que cada requisição espere o timeout do serviço morto." },
+                
+                  { h: "Na prática: resiliência é falhar bem", text: "Retry tenta de novo, timeout desiste, circuit breaker para de tentar quando o serviço está caído. Sem resiliência, uma falha vira cascata: tudo cai junto." }],
                 code: [
                   { lang: "javascript", code: "async function comRetry(fn, tentativas = 3, atraso = 100) {\n  for (let i = 0; i < tentativas; i++) {\n    try { return await fn(); }\n    catch (e) {\n      if (i === tentativas - 1) throw e;\n      await new Promise(r => setTimeout(r, atraso * 2 ** i)); // backoff\n    }\n  }\n}" }
                 ],
@@ -8733,8 +8873,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Rollback local é fácil, distribuído é difícil", text: "Num banco só, ROLLBACK desfaz tudo. Com dois serviços, um pode confirmar e o outro falhar — e não há 'desfazer' entre serviços." },
                   { h: "Idempotência: repetir é seguro", text: "Operação idempotente pode ser executada várias vezes com o mesmo resultado final. Retry sem idempotência cria duplicatas." },
-                  { h: "Saga: compensação em vez de rollback", text: "Em vez de desfazer, cada passo tem uma compensação: se o pagamento falhar, estorna o estoque. É o padrão para transações distribuídas." }
-                ],
+                  { h: "Saga: compensação em vez de rollback", text: "Em vez de desfazer, cada passo tem uma compensação: se o pagamento falhar, estorna o estoque. É o padrão para transações distribuídas." },
+                
+                  { h: "Na prática: rollback desfaz o que deu errado", text: "Rollback volta ao estado anterior quando uma operação falha no meio. Idempotência garante que repetir a operação não duplica o efeito. Juntos, eles salvam transações distribuídas." }],
                 code: [
                   { lang: "javascript", code: "// Saga: cada passo tem compensação\nasync function criarPedido(pedido) {\n  const reserva = await reservarEstoque(pedido);\n  try {\n    await cobrar(pedido);\n  } catch (e) {\n    await liberarEstoque(reserva); // compensação\n    throw e;\n  }\n}" }
                 ],
@@ -8797,8 +8938,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Meça antes de otimizar", text: "Otimizar sem medir é adivinhar. Use profiler para ver onde o tempo é gasto: CPU, memória ou espera de I/O." },
                   { h: "Gargalos comuns", text: "Loop O(n²) em lista grande, query sem índice, N+1 queries, JSON gigante. A maioria dos problemas de performance é um desses quatro." },
-                  { h: "Otimizar o que importa", text: "90% do tempo está em 10% do código. Corrija o gargalo maior primeiro; micro-otimizar o resto é desperdício." }
-                ],
+                  { h: "Otimizar o que importa", text: "90% do tempo está em 10% do código. Corrija o gargalo maior primeiro; micro-otimizar o resto é desperdício." },
+                
+                  { h: "Na prática: profile antes de otimizar", text: "Otimizar sem medir é chute. Profile mostra onde o tempo vai: banco, loop, rede. Corrija o gargalo maior primeiro — otimizar o que já é rápido não muda nada." }],
                 code: [
                   { lang: "javascript", code: "async function main() {\n  // N+1: uma query por pedido (lento)\n  for (const pedido of pedidos) {\n    const usuario = await buscarUsuario(pedido.usuarioId);\n  }\n\n  // Correção: uma query só\n  const usuarios = await buscarUsuarios(pedidos.map(p => p.usuarioId));\n}\nmain();" }
                 ],
@@ -8870,8 +9012,9 @@ const CURRICULUM = [
                   {
                     "h": "Invalidação",
                     "text": "Cache sem invalidação serve dado velho. Ao atualizar o dado, invalide a chave correspondente. TTL é o seguro: mesmo esquecendo de invalidar, o dado expira sozinho."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: CDN é espalhar o conteúdo", text: "CDN coloca cópias do conteúdo perto do usuário. Cache distribuído faz o mesmo para dados. O resultado: resposta rápida de qualquer lugar do mundo." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -8948,8 +9091,9 @@ const CURRICULUM = [
                   {
                     "h": "Grafana: visualiza",
                     "text": "Grafana lê do Prometheus e desenha dashboards: gráficos de latência, erros e tráfego. É onde você vê o sistema de relance."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: as quatro métricas vitais", text: "Latência, tráfego, erros e saturação dizem se o sistema está saudável. Prometheus coleta, Grafana desenha. Métrica sem alerta é só gráfico — alerta avisa antes do usuário perceber." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -9026,8 +9170,9 @@ const CURRICULUM = [
                   {
                     "h": "Health check",
                     "text": "O balanceador testa se a instância está saudável e só envia para as que respondem. Sem health check, ele envia para instância caída e o usuário vê erro."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: balanceador distribui, health check filtra", text: "Load balancer distribui o tráfego entre instâncias. Health check remove as que caíram. Round-robin é simples; least connections é melhor quando as requisições têm durações diferentes." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -9139,8 +9284,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "A regra de ouro: dependências apontam para dentro", text: "A Clean Architecture organiza o código em camadas: entidades no centro, casos de uso ao redor, adaptadores (HTTP, banco) na borda. As dependências sempre apontam para dentro — a regra de negócio nunca conhece o banco." },
                   { h: "Entidades e casos de uso", text: "Entidades são as regras centrais (Pedido, Usuario). Casos de uso orquestram as operações (criarPedido, processarPagamento). Eles não sabem de HTTP nem de SQL — só de regras." },
-                  { h: "Adaptadores: a fronteira", text: "Rotas HTTP, repositórios e serviços externos vivem na borda. Eles traduzem o mundo externo para o mundo interno. Trocar o banco não toca na regra de negócio." }
-                ],
+                  { h: "Adaptadores: a fronteira", text: "Rotas HTTP, repositórios e serviços externos vivem na borda. Eles traduzem o mundo externo para o mundo interno. Trocar o banco não toca na regra de negócio." },
+                
+                  { h: "Na prática: Clean Architecture é dependência para dentro", text: "A regra é simples: o domínio não depende de nada externo. Framework, banco e HTTP ficam na borda. Assim, trocar o banco não muda a regra de negócio." }],
                 code: [
                   { lang: "javascript", code: "// Entidade (centro): regra pura, sem dependências\nclass Pedido {\n  constructor(itens) { this.itens = itens; }\n  calcularTotal() {\n    return this.itens.reduce((acc, i) => acc + i.preco * i.qtd, 0);\n  }\n}\n\n// Caso de uso: orquestra, depende de abstrações\nasync function criarPedido(dados, repositorio) {\n  const pedido = new Pedido(dados.itens);\n  return repositorio.salvar(pedido);\n}" }
                 ],
@@ -9203,8 +9349,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Hexagonal: o núcleo no centro, adaptadores na borda", text: "A arquitetura hexagonal coloca a aplicação no centro e os adaptadores na borda. Portas são interfaces; adaptadores são as implementações concretas (HTTP, banco, fila)." },
                   { h: "Driving e driven", text: "Adaptadores driving (HTTP, CLI) chamam a aplicação. Adaptadores driven (banco, API externa) são chamados pela aplicação. A aplicação não conhece nenhum dos dois." },
-                  { h: "Trocar sem tocar", text: "Quer trocar o banco? Implemente outra porta de saída. A aplicação nem percebe. É a mesma ideia do DIP, aplicada à arquitetura inteira." }
-                ],
+                  { h: "Trocar sem tocar", text: "Quer trocar o banco? Implemente outra porta de saída. A aplicação nem percebe. É a mesma ideia do DIP, aplicada à arquitetura inteira." },
+                
+                  { h: "Na prática: porta é interface, adaptador é implementação", text: "A porta define o contrato (ex.: \"salvar usuário\"); o adaptador implementa com Postgres, Mongo ou memória. Trocar o adaptador não muda quem usa a porta." }],
                 code: [
                   { lang: "javascript", code: "// Porta de saída: interface que a aplicação espera\n// class RepositorioPedidos { async salvar(pedido) {} async buscar(id) {} }\n\n// Adaptador: implementação concreta (PostgreSQL)\nclass RepositorioPostgres {\n  async salvar(pedido) { /* INSERT ... */ }\n  async buscar(id) { /* SELECT ... */ }\n}\n\n// Aplicação: só conhece a porta\nasync function criarPedido(dados, repositorio) {\n  return repositorio.salvar(new Pedido(dados.itens));\n}" }
                 ],
@@ -9267,8 +9414,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Monólito: tudo num só processo", text: "Um único deploy, um único banco, código compartilhado fácil. Simples de desenvolver, testar e escalar. O problema: cresce e vira bola de neve." },
                   { h: "Microsserviços: serviços independentes", text: "Cada serviço tem seu código, banco e deploy. Escala e evolui independentemente. O preço: rede, latência, consistência distribuída e operações complexas." },
-                  { h: "Trade-off: simplicidade vs. autonomia", text: "Monólito é simples de construir; microsserviços são simples de escalar por partes. A maioria dos projetos começa em monólito e só divide quando a dor aparece." }
-                ],
+                  { h: "Trade-off: simplicidade vs. autonomia", text: "Monólito é simples de construir; microsserviços são simples de escalar por partes. A maioria dos projetos começa em monólito e só divide quando a dor aparece." },
+                
+                  { h: "Na prática: monólito ou microsserviços?", text: "Monólito é simples de começar e escalar. Microsserviços escalam por parte e falham por parte. Escolha pelo tamanho do time e da complexidade — não por moda." }],
                 code: [
                   { lang: "javascript", code: "// Monólito: um processo, um banco\n// app.js -> rotas -> servicos -> banco\n\n// Microsserviços: cada um independente\n// servico-pedidos (banco pedidos) <-> servico-estoque (banco estoque)\n// Comunicação via HTTP ou fila — nunca compartilhando banco." }
                 ],
@@ -9331,8 +9479,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "ADR: decisão registrada", text: "Um ADR é um documento curto: contexto, decisão e consequências. Ele responde 'por que fizemos assim?' daqui a 6 meses, quando ninguém lembra." },
                   { h: "Documente o porquê, não o quê", text: "O código mostra o quê. A documentação deve explicar o porquê: 'escolhemos fila porque o pico de pedidos derrubava o banco'." },
-                  { h: "Documentação viva", text: "Documentação separada do código desatualiza. Mantenha ADRs no repositório, junto ao código, e atualize quando a decisão mudar." }
-                ],
+                  { h: "Documentação viva", text: "Documentação separada do código desatualiza. Mantenha ADRs no repositório, junto ao código, e atualize quando a decisão mudar." },
+                
+                  { h: "Na prática: ADR registra por que você decidiu", text: "Architecture Decision Record documenta contexto, decisão e consequência. Daqui a 6 meses, você (ou outro dev) saberá por que escolheu X e não Y. Decisão sem registro vira mistério." }],
                 code: [
                   { lang: "markdown", code: "# ADR-001: Usar fila para pedidos\n\n## Contexto\nPicos de pedidos derrubavam o banco.\n\n## Decisão\nUsar fila de mensagens entre API e processamento.\n\n## Consequências\n- Positivo: API responde rápido, pico absorvido.\n- Negativo: precisa de consumidor e monitoramento." }
                 ],
@@ -9395,8 +9544,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "CI: integrar cedo e sempre", text: "Integração contínua significa que cada mudança é testada automaticamente ao ser enviada. Problemas aparecem em minutos, não em semanas." },
                   { h: "CD: deploy sem medo", text: "Entrega contínua automatiza o deploy: testes passam, o código vai para produção. Rollback é só voltar para a versão anterior." },
-                  { h: "Pipeline: etapas em sequência", text: "Build -> testes -> lint -> deploy. Cada etapa precisa passar para a próxima. Se uma falha, o pipeline para e avisa." }
-                ],
+                  { h: "Pipeline: etapas em sequência", text: "Build -> testes -> lint -> deploy. Cada etapa precisa passar para a próxima. Se uma falha, o pipeline para e avisa." },
+                
+                  { h: "Na prática: pipeline é qualidade automática", text: "CI roda testes a cada push; CD publica automaticamente. O pipeline é o que garante que \"funciona na minha máquina\" vire \"funciona em produção\"." }],
                 code: [
                   { lang: "yaml", code: "# Pipeline: build -> testes -> deploy\nname: CI\non: [push]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n      - run: npm test\n      - run: npm run build" }
                 ],
@@ -9459,8 +9609,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Workflow: o arquivo de automação", text: "Um workflow é um YAML que define quando rodar (on) e o que fazer (jobs). Cada job roda em uma máquina virtual limpa." },
                   { h: "Jobs e steps", text: "Jobs são etapas paralelas; steps são comandos dentro de um job, em sequência. Um job falha se qualquer step falhar." },
-                  { h: "Actions: blocos prontos", text: "actions/checkout baixa o código; actions/setup-node instala o Node. Reutilizar actions evita reinventar a roda." }
-                ],
+                  { h: "Actions: blocos prontos", text: "actions/checkout baixa o código; actions/setup-node instala o Node. Reutilizar actions evita reinventar a roda." },
+                
+                  { h: "Na prática: workflow é receita de automação", text: "Um workflow tem jobs, cada job tem steps. GitHub Actions roda no push, no PR ou no agendamento. É onde o deploy automático mora." }],
                 code: [
                   { lang: "yaml", code: "name: Testes\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 20\n      - run: npm ci\n      - run: npm test" }
                 ],
@@ -9532,8 +9683,9 @@ const CURRICULUM = [
                   {
                     "h": "Quando não usar",
                     "text": "Eventos e CQRS adicionam complexidade: filas, eventual consistency, debugging mais difícil. Para um sistema pequeno, uma chamada direta é melhor. Eventos valem quando há vários consumidores ou quando a escrita e a leitura têm necessidades muito diferentes."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: evento é fato, comando é ordem", text: "Event-driven usa fatos (\"PedidoCriado\") para desacoplar serviços. CQRS separa leitura de escrita: comandos mudam, consultas leem. Use quando o sistema tem muitos ouvintes." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -9610,8 +9762,9 @@ const CURRICULUM = [
                   {
                     "h": "Saga: transações distribuídas",
                     "text": "Sem transação global, uma saga coordena passos com compensações: se um passo falha, os anteriores são desfeitos. É a forma de manter consistência sem travar tudo."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: evento versionado não quebra consumidor", text: "Mudar o formato do evento sem versão quebra quem já lê. Versionar (PedidoCriadoV2) permite coexistência. Saga coordena passos com compensação quando um falha." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -9688,8 +9841,9 @@ const CURRICULUM = [
                   {
                     "h": "Sem over-engineering",
                     "text": "DDD não é obrigatório para todo projeto. Para um CRUD simples, um modelo anêmico basta. DDD paga quando o domínio é complexo e muda com frequência."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: agregado é unidade de consistência", text: "A raiz do agregado é a única porta de entrada. Invariantes vivem dentro. Bounded context delimita onde o modelo faz sentido. DDD paga quando o domínio é complexo." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -9766,8 +9920,9 @@ const CURRICULUM = [
                   {
                     "h": "Spans: pedaços do trace",
                     "text": "Cada serviço cria um span: um pedaço do trace com início, fim e nome. Juntos, os spans formam a árvore da requisição."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: trace é a trilha da requisição", text: "Trace ID acompanha a requisição entre serviços. Spans mostram onde demorou. Sem trace, o problema é mistério; com trace, é um número." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -9841,8 +9996,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Imagem é receita, container é instância", text: "A imagem é o pacote imutável (código, dependências, sistema). O container é uma instância rodando da imagem. Muitas instâncias, uma imagem." },
                   { h: "Dockerfile: instruções em camadas", text: "Cada linha do Dockerfile cria uma camada. Camadas cacheadas aceleram o build — mude o código no final, não no início." },
-                  { h: "Por que containers?", text: "'Funciona na minha máquina' acaba: o container carrega o ambiente inteiro. O mesmo container roda em dev, teste e produção." }
-                ],
+                  { h: "Por que containers?", text: "'Funciona na minha máquina' acaba: o container carrega o ambiente inteiro. O mesmo container roda em dev, teste e produção." },
+                
+                  { h: "Na prática: imagem é receita, container é instância", text: "Dockerfile é a receita; a imagem é o pacote imutável; o container é a instância rodando. Camadas em cache fazem rebuild rápido. \"Funciona na minha máquina\" acaba." }],
                 code: [
                   { lang: "dockerfile", code: "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nCMD [\"node\", \"server.js\"]" }
                 ],
@@ -9905,8 +10061,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Compose: vários containers, um comando", text: "O Compose define serviços (api, banco, cache) num YAML e sobe todos com `docker compose up`. Cada serviço tem sua imagem e porta." },
                   { h: "Volumes: dados sobrevivem ao container", text: "Containers são efêmeros: reiniciar apaga os dados. Volumes guardam os dados fora do container — o banco não some quando o container reinicia." },
-                  { h: "Rede interna: serviços por nome", text: "Dentro da rede do Compose, serviços se chamam pelo nome: `http://api:3000`. Não precisa de IP nem de porta publicada." }
-                ],
+                  { h: "Rede interna: serviços por nome", text: "Dentro da rede do Compose, serviços se chamam pelo nome: `http://api:3000`. Não precisa de IP nem de porta publicada." },
+                
+                  { h: "Na prática: Compose sobe o sistema inteiro", text: "Um comando sobe app, banco e cache. Volumes guardam dados fora do container. Redes isolam serviços. É o ambiente de desenvolvimento completo em um arquivo." }],
                 code: [
                   { lang: "yaml", code: "services:\n  api:\n    build: .\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: dev\n    volumes:\n      - pgdata:/var/lib/postgresql/data\nvolumes:\n  pgdata:" }
                 ],
@@ -9978,8 +10135,9 @@ const CURRICULUM = [
                   {
                     "h": "Healthcheck: pronto de verdade",
                     "text": "Healthcheck testa se o serviço está respondendo (ex.: curl /health). O Docker só marca o container como healthy quando o teste passa — e o app só sobe depois que o banco está pronto, não só iniciado."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: healthcheck é o container dizendo \"estou pronto\"", text: "Healthcheck testa se o serviço está saudável, não só iniciado. Volume nomeado persiste dados. Rede isolada separa serviços. Docker avançado é orquestração." }],
                 "code": [
                   {
                     "lang": "yaml",
@@ -10056,8 +10214,9 @@ const CURRICULUM = [
                   {
                     "h": "Projetos com contexto",
                     "text": "Cada projeto do portfólio deve ter: problema real, decisão tomada, o que aprendeu. \"Fiz um CRUD\" não diz nada; \"resolvi latência com cache e reduzi 80%\" diz tudo."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: portfólio é processo, não tela", text: "Mostre problema, decisão e resultado. \"Reduzi latência de 2s para 200ms\" vale mais que 10 telas bonitas. Entrevista é ver como você pensa — fale o raciocínio." }],
                 "code": [
                   {
                     "lang": "markdown",
@@ -10134,8 +10293,9 @@ const CURRICULUM = [
                   {
                     "h": "Crescimento: profundidade e amplitude",
                     "text": "Crescer é dominar uma área (profundidade) e entender o sistema inteiro (amplitude). Os dois juntos fazem o sênior. Planeje: o que aprender no próximo ano?"
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: crescimento é profundidade + amplitude", text: "Domine uma área (profundidade) e entenda o sistema inteiro (amplitude). Negocie com números: impacto vale mais que tempo de casa. Planeje o próximo ano." }],
                 "code": [
                   {
                     "lang": "markdown",
@@ -10212,8 +10372,9 @@ const CURRICULUM = [
                   {
                     "h": "Service: o endereço estável",
                     "text": "Pods nascem e morrem com IPs novos. Um Service dá um endereço estável para o grupo de pods. É o que o resto do sistema usa para chamar seu app."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: Kubernetes é o orquestrador", text: "Deployment mantém réplicas e atualiza sem parar. Service dá endereço estável para pods que nascem e morrem. Health check filtra os doentes. É o padrão para orquestrar containers." }],
                 "code": [
                   {
                     "lang": "yaml",
@@ -10293,8 +10454,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Review é sobre o código, não sobre você", text: "O objetivo é melhorar o código, não provar quem sabe mais. Comente o problema e a sugestão, não a pessoa." },
                   { h: "O que olhar primeiro", text: "Lógica correta? Testes cobrem? Nomes claros? Erros tratados? Performance? Segurança? Na ordem: correção, testes, legibilidade, estilo." },
-                  { h: "Feedback específico", text: "'Isso está errado' não ajuda. 'Se o array estiver vazio, arr[0] é undefined e quebra' ajuda. Sugira o código, não só o problema." }
-                ],
+                  { h: "Feedback específico", text: "'Isso está errado' não ajuda. 'Se o array estiver vazio, arr[0] é undefined e quebra' ajuda. Sugira o código, não só o problema." },
+                
+                  { h: "Na prática: review é sobre o código, não sobre você", text: "Comente o problema e sugira o código. Feedback específico (\"se arr estiver vazio, arr[0] é undefined\") ajuda; \"está errado\" não ajuda. Review bom melhora o código e o autor." }],
                 code: [
                   { lang: "javascript", code: "// Review bom:\n// ❌ 'Isso está errado'\n// ✅ 'Se arr estiver vazio, arr[0] é undefined.\n//     Adicione: if (!arr.length) return null;'\n\nfunction primeiro(arr) {\n  if (!arr.length) return null;\n  return arr[0];\n}" }
                 ],
@@ -10366,8 +10528,9 @@ const CURRICULUM = [
                   {
                     "h": "Feedback que constrói",
                     "text": "Aponte o problema e sugira a solução. \"Esse if pode ser invertido para ler melhor\" é melhor que \"ruim\". Elogie o que está bom: review não é só caça a erros — é onde o conhecimento do time se multiplica."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: review eficaz é curto e frequente", text: "PR pequeno, resposta rápida, comentários que sugerem código. Review é conversa, não julgamento. Métricas de review mostram se ele ajuda ou atrapalha." }],
                 "code": [
                   {
                     "lang": "markdown",
@@ -10444,8 +10607,9 @@ const CURRICULUM = [
                   {
                     "h": "Checklist",
                     "text": "Checklist de review: lógica correta? testes? segurança? performance? legibilidade? Se um item falha, o PR não está pronto. Checklist evita esquecer o óbvio."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: cultura de review é sem ego", text: "PR de 400 linhas é revisado em 1 hora; de 2000, em 3 dias. Métricas de tamanho e tempo mostram se o review ajuda. Sem ego, o autor aceita a crítica." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -10522,8 +10686,9 @@ const CURRICULUM = [
                   {
                     "h": "Não mude comportamento",
                     "text": "Refatorar não é adicionar feature. Se o teste muda, você mudou comportamento — e isso é outra tarefa. Refatoração preserva o comportamento."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: refatorar é passo pequeno + teste", text: "Extrair função, rodar testes, repetir. Passo grande esconde o erro. Refatoração preserva comportamento — se o teste muda, você mudou comportamento." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -10597,8 +10762,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "Escopo: menos é mais", text: "Um projeto final bom é pequeno e completo, não gigante e inacabado. Defina o que entra e o que fica de fora antes de codar." },
                   { h: "Arquitetura: Clean ou Hexagonal", text: "Use o que aprendeu: entidades no centro, casos de uso, adaptadores na borda. A arquitetura deve servir ao problema, não ao currículo." },
-                  { h: "Entrega: código + testes + pipeline", text: "O TCC se entrega com testes passando, pipeline verde, Docker funcionando e README explicando decisões. Código sem teste não é entrega." }
-                ],
+                  { h: "Entrega: código + testes + pipeline", text: "O TCC se entrega com testes passando, pipeline verde, Docker funcionando e README explicando decisões. Código sem teste não é entrega." },
+                
+                  { h: "Na prática: projeto final é escopo + entrega", text: "Defina escopo, arquitetura e critérios de aceite antes de codar. Entregue em incrementos, com testes. O TCC é a prova de que você sabe fazer, não só de que sabe teoria." }],
                 code: [
                   { lang: "markdown", code: "# Projeto Final — README\n\n## Arquitetura\nClean Architecture: entidades, casos de uso, adaptadores.\n\n## Como rodar\n```bash\ndocker compose up\n```\n\n## Testes\n```bash\nnpm test\n```" }
                 ],
@@ -10661,8 +10827,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "A jornada: do zero ao avançado", text: "Semestre 1: lógica e JavaScript. Semestre 2: estruturas e algoritmos. Semestre 3: POO e testes. Semestre 4: banco e APIs. Semestre 5: concorrência e resiliência. Semestre 6: arquitetura e entrega." },
                   { h: "O que importa de verdade", text: "Ler código, escrever testes, pensar em casos de borda, medir antes de otimizar. Ferramentas mudam; princípios não." },
-                  { h: "Próximo nível", text: "Continue: TypeScript, frameworks, sistemas distribuídos reais, e projetos pessoais. A faculdade termina; o aprendizado não." }
-                ],
+                  { h: "Próximo nível", text: "Continue: TypeScript, frameworks, sistemas distribuídos reais, e projetos pessoais. A faculdade termina; o aprendizado não." },
+                
+                  { h: "Na prática: revisão espaçada fixa o conhecimento", text: "Revisar em intervalos crescentes (1 dia, 1 semana, 1 mês) fixa o aprendizado. A revisão do fim do semestre é o momento de consolidar os 6 semestres em uma página." }],
                 code: [
                   { lang: "javascript", code: "// Checklist final:\n// [x] Lógica, variáveis, loops, funções\n// [x] Estruturas de dados e Big-O\n// [x] POO, SOLID, testes e TDD\n// [x] SQL, HTTP/REST, autenticação\n// [x] Assincronismo, filas, cache, resiliência\n// [x] Clean/Hexagonal, CI/CD, Docker" }
                 ],
@@ -10725,8 +10892,9 @@ const CURRICULUM = [
                 theory: [
                   { h: "README é a porta de entrada", text: "O primeiro arquivo que qualquer pessoa lê. Deve dizer: o que é, como rodar, como testar, como contribuir. Sem README, o projeto é um enigma." },
                   { h: "Semver: versão com significado", text: "MAJOR.MINOR.PATCH: major quebra compatibilidade, minor adiciona recurso, patch corrige bug. Versão sem significado é número aleatório." },
-                  { h: "Código legado: o próximo dev é você", text: "Escreva código que o você do futuro entenda. Nomes claros, testes, comentários só no porquê. Legado é código que alguém tem que manter — geralmente você." }
-                ],
+                  { h: "Código legado: o próximo dev é você", text: "Escreva código que o você do futuro entenda. Nomes claros, testes, comentários só no porquê. Legado é código que alguém tem que manter — geralmente você." },
+                
+                  { h: "Na prática: legado é código que alguém vai ler", text: "Documente decisões, versionamento e README. Código legado não é código velho — é código sem contexto. Quem documenta, economiza o trabalho de quem vem depois." }],
                 code: [
                   { lang: "markdown", code: "# Meu Projeto\n\n## O que é\nAPI de pedidos com Clean Architecture.\n\n## Como rodar\n```bash\ndocker compose up\n```\n\n## Versão\n1.2.0 — ver CHANGELOG.md" }
                 ],
@@ -10798,8 +10966,9 @@ const CURRICULUM = [
                   {
                     "h": "A pirâmide",
                     "text": "Base larga de unitários (rápidos, muitos), meio de integração (menos), topo de E2E (poucos, críticos). Inverter a pirâmide — muitos E2E e poucos unitários — deixa o feedback lento e os bugs difíceis de localizar."
-                  }
-                ],
+                  },
+                
+                  { h: "Na prática: E2E testa o caminho do usuário", text: "Teste E2E simula o usuário: abrir, clicar, preencher, verificar. É o mais próximo da realidade — e o mais lento e frágil. Use poucos, nos fluxos críticos." }],
                 "code": [
                   {
                     "lang": "javascript",
@@ -10922,17 +11091,19 @@ function migrateLegacy() {
   currentUserId = uid;
 }
 
-const state = { completed: new Set(), answers: {}, notes: {}, checks: {} };
+const state = { completed: new Set(), answers: {}, notes: {}, checks: {}, objectives: {} };
 function loadUserState() {
   state.completed = new Set(LS.get(userKey('completed'), []));
   state.answers = LS.get(userKey('answers'), {});
   state.notes = LS.get(userKey('notes'), {});
   state.checks = LS.get(userKey('checks'), {});
+  state.objectives = LS.get(userKey('objectives'), {});
 }
 function saveCompleted() { LS.set(userKey('completed'), [...state.completed]); }
 function saveAnswers() { LS.set(userKey('answers'), state.answers); }
 function saveNotes() { LS.set(userKey('notes'), state.notes); }
 function saveChecks() { LS.set(userKey('checks'), state.checks); }
+function saveObjectives() { LS.set(userKey('objectives'), state.objectives); }
 
 function doLogin(id) {
   const u = getUsers().find(x => x.id === id);
@@ -11003,6 +11174,16 @@ function lessonStatus(lesson) {
   const hasNote = !!(state.notes[lesson.id] && state.notes[lesson.id].trim());
   const hasAnswer = lesson.exercises && lesson.exercises.some(ex => (state.answers[ex.id] || '').trim());
   return (hasNote || hasAnswer) ? 'in-progress' : 'not-started';
+}
+/* Regras de avanço: a próxima aula só pode ser concluída depois da anterior,
+   e concluir exige responder todos os exercícios. */
+function lessonLocked(id) {
+  const idx = allLessons().findIndex(x => x.lesson.id === id);
+  if (idx <= 0) return false;
+  return !state.completed.has(allLessons()[idx - 1].lesson.id);
+}
+function unansweredExercises(lesson) {
+  return (lesson.exercises || []).filter(ex => !(state.answers[ex.id] || '').trim());
 }
 function semProgress(sem) {
   const lessons = [];
@@ -11153,12 +11334,14 @@ function semesterHTML(id) {
       } else {
         for (const l of mod.lessons) {
           const st = lessonStatus(l);
+          const locked = lessonLocked(l.id);
           const chip = st === 'completed' ? '<span class="chip ok">Concluída</span>'
+                     : locked ? '<span class="chip">🔒 Bloqueada</span>'
                      : st === 'in-progress' ? '<span class="chip warn">Em andamento</span>'
                      : '<span class="chip">Não iniciada</span>';
-          html += '<div class="lesson-row ' + (st === 'completed' ? 'done' : '') + '" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();goLesson(\'' + l.id + '\')}" onclick="goLesson(\'' + l.id + '\')">' +
-            '<div class="num">' + (st === 'completed' ? '✓' : '›') + '</div>' +
-            '<div class="meta"><b>' + esc(l.title) + '</b><span>' + esc(l.duration) + ' · ' + (l.exercises ? l.exercises.length : 0) + ' exercícios</span></div>' + chip + '</div>';
+          html += '<div class="lesson-row ' + (st === 'completed' ? 'done' : '') + (locked ? ' locked' : '') + '" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();goLesson(\'' + l.id + '\')}" onclick="goLesson(\'' + l.id + '\')">' +
+            '<div class="num">' + (st === 'completed' ? '✓' : locked ? '🔒' : '›') + '</div>' +
+            '<div class="meta"><b>' + esc(l.title) + '</b><span>' + esc(l.duration) + ' · ' + (l.exercises ? l.exercises.length : 0) + ' exercícios' + (locked ? ' · conclua a aula anterior' : '') + '</span></div>' + chip + '</div>';
         }
       }
     }
@@ -11180,15 +11363,22 @@ function lessonHTML(id) {
   const prev = idx > 0 ? allLessons()[idx - 1] : null;
   const next = idx < allLessons().length - 1 ? allLessons()[idx + 1] : null;
   const done = state.completed.has(id);
+  const locked = lessonLocked(id);
+  const missing = unansweredExercises(lesson);
+  const objChecked = state.objectives[id] || [];
+  const objTotal = (lesson.objectives || []).length;
+  const objDone = (lesson.objectives || []).filter((_, i) => objChecked.includes(i)).length;
+  const prog = overallProgress();
+
   let html = '<p class="crumb"><a href="#" onclick="goDashboard();return false">Dashboard</a> / ' +
     '<a href="#" onclick="goSemester(\'' + sem.id + '\');return false">' + esc(sem.short) + '</a> / ' + esc(disc.title) + '</p>' +
     '<p class="eyebrow">' + esc(mod.title) + '</p><h1 class="page">' + esc(lesson.title) + '</h1>' +
-    '<p class="muted small">' + esc(lesson.duration) + ' · ' + (lesson.exercises ? lesson.exercises.length : 0) + ' exercícios</p>';
+    '<p class="muted small">' + esc(lesson.duration) + ' · ' + (lesson.exercises ? lesson.exercises.length : 0) + ' exercícios · Aula ' + (idx + 1) + ' de ' + allLessons().length + '</p>';
 
-  if (lesson.objectives && lesson.objectives.length) {
-    html += '<div class="card"><h2 style="margin-top:0">Objetivos</h2><ul style="margin:0;padding-left:20px">' +
-      lesson.objectives.map(o => '<li>' + esc(o) + '</li>').join('') + '</ul></div>';
-  }
+  if (completeMsg) html += '<div class="callout info"><h4>ℹ️ ' + esc(completeMsg) + '</h4></div>';
+  if (locked) html += '<div class="callout"><h4>🔒 Aula bloqueada</h4><p>Conclua a aula anterior para desbloquear esta. As aulas seguem uma ordem — cada uma prepara a próxima.</p></div>';
+
+  html += '<div class="lesson-layout"><div class="lesson-main">';
 
   for (const block of (lesson.theory || [])) {
     html += '<h2>' + esc(block.h) + '</h2><p>' + esc(block.text) + '</p>';
@@ -11207,7 +11397,8 @@ function lessonHTML(id) {
   }
 
   if (lesson.exercises && lesson.exercises.length) {
-    html += '<h2>Exercícios práticos</h2>';
+    html += '<h2>Exercícios práticos</h2>' +
+      '<p class="muted small">Responda todos os exercícios para poder concluir a aula. Use as dicas progressivas se travar.</p>';
     for (const ex of lesson.exercises) {
       html += '<div class="ex"><p class="tag">' + esc(ex.type === 'debug' ? 'Debugging' : ex.type === 'concept' ? 'Conceito' : 'Código') + '</p>' +
         '<h3>' + esc(ex.title) + '</h3><p>' + esc(ex.statement) + '</p>' +
@@ -11224,18 +11415,54 @@ function lessonHTML(id) {
     }
   }
 
+  if (lesson.objectives && lesson.objectives.length) {
+    html += '<div class="card summary-box"><h2 style="margin-top:0">📋 Resumo da aula</h2>' +
+      '<p class="small muted">O que você deve saber ao final:</p><ul style="margin:0;padding-left:20px">' +
+      lesson.objectives.map(o => '<li>' + esc(o) + '</li>').join('') + '</ul>' +
+      (lesson.pitfalls && lesson.pitfalls.length ? '<p class="small muted" style="margin-top:12px">Armadilhas a evitar:</p><ul style="margin:0;padding-left:20px">' +
+      lesson.pitfalls.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + '</div>';
+  }
+
   html += '<div class="card"><h2 style="margin-top:0">📓 Caderno de anotações</h2>' +
     '<p class="small muted">Salvo automaticamente neste navegador.</p>' +
     '<textarea class="notes" placeholder="Escreva suas anotações desta aula..." oninput="saveNote(\'' + id + '\', this.value)">' + esc(state.notes[id] || '') + '</textarea>' +
     '<p class="saved-note" id="saved-' + id + '">' + (state.notes[id] ? '✓ Anotações salvas' : '') + '</p></div>';
 
   html += '<button class="btn ' + (done ? 'done' : '') + '" onclick="toggleComplete(\'' + id + '\')">' +
-    (done ? '✓ Aula concluída — desfazer' : 'Marcar aula como concluída') + '</button>';
+    (done ? '✓ Aula concluída — desfazer' : 'Marcar aula como concluída') + '</button>' +
+    (missing.length && !done ? '<p class="small muted" style="margin-top:8px">Faltam ' + missing.length + ' exercício(s) sem resposta.</p>' : '');
 
   html += '<div class="pager">' +
     (prev ? '<button class="btn ghost" onclick="goLesson(\'' + prev.lesson.id + '\')">← ' + esc(prev.lesson.title) + '</button>' : '<span></span>') +
     (next ? '<button class="btn ghost" onclick="goLesson(\'' + next.lesson.id + '\')">' + esc(next.lesson.title) + ' →</button>' : '<span></span>') +
     '</div>';
+
+  html += '</div><aside class="lesson-side">';
+  if (lesson.objectives && lesson.objectives.length) {
+    html += '<div class="card side-card"><h2 style="margin-top:0">🎯 Objetivos da aula</h2>' +
+      '<p class="small muted">' + objDone + '/' + objTotal + ' marcados</p>';
+    lesson.objectives.forEach((o, i) => {
+      html += '<div class="check-item"><input type="checkbox" id="obj-' + id + '-' + i + '" ' +
+        (objChecked.includes(i) ? 'checked' : '') + ' onchange="toggleObjective(\'' + id + '\', ' + i + ', this.checked)">' +
+        '<label for="obj-' + id + '-' + i + '">' + esc(o) + '</label></div>';
+    });
+    html += '</div>';
+  }
+  html += '<div class="card side-card"><h2 style="margin-top:0">📊 Seu progresso</h2>' +
+    '<p class="small muted">Aula ' + (idx + 1) + ' de ' + allLessons().length + ' · ' + prog.done + '/' + prog.total + ' concluídas</p>' +
+    '<div class="bar progress-big"><i style="width:' + prog.pct + '%"></i></div>' +
+    '<p class="small muted" style="margin-top:8px">' + prog.pct + '% do curso</p></div>';
+  if (next) {
+    const nextLocked = lessonLocked(next.lesson.id);
+    html += '<div class="card side-card next-card"><h2 style="margin-top:0">➡️ Próxima aula</h2>' +
+      '<h3 style="margin:0 0 6px">' + esc(next.lesson.title) + '</h3>' +
+      '<p class="small muted">' + esc(next.lesson.duration) + ' · ' + esc(next.mod.title) + '</p>' +
+      (nextLocked
+        ? '<p class="small muted">🔒 Conclua esta aula para desbloquear.</p>'
+        : '<button class="btn small" onclick="goLesson(\'' + next.lesson.id + '\')">Abrir próxima aula</button>') +
+      '</div>';
+  }
+  html += '</aside></div>';
   return html;
 }
 
@@ -11312,9 +11539,30 @@ function doSearch() {
 }
 
 /* ============================ Ações ============================ */
+let completeMsg = '';
 function toggleComplete(id) {
-  if (state.completed.has(id)) state.completed.delete(id); else state.completed.add(id);
-  saveCompleted(); render();
+  completeMsg = '';
+  if (state.completed.has(id)) { state.completed.delete(id); saveCompleted(); render(); return; }
+  const found = findLesson(id);
+  if (found && lessonLocked(id)) {
+    completeMsg = '🔒 Conclua a aula anterior antes de concluir esta — as aulas são sequenciais.';
+    render(); return;
+  }
+  if (found) {
+    const missing = unansweredExercises(found.lesson);
+    if (missing.length) {
+      completeMsg = '✍️ Responda todos os exercícios antes de concluir — faltam ' + missing.length + ' resposta(s).';
+      render(); return;
+    }
+  }
+  state.completed.add(id); saveCompleted(); render();
+}
+function toggleObjective(lessonId, idx, checked) {
+  const arr = state.objectives[lessonId] || [];
+  if (checked && !arr.includes(idx)) arr.push(idx);
+  if (!checked) { const i = arr.indexOf(idx); if (i > -1) arr.splice(i, 1); }
+  state.objectives[lessonId] = arr;
+  saveObjectives(); render();
 }
 function saveAnswer(exId, value) { state.answers[exId] = value; saveAnswers(); }
 function saveNote(lessonId, value) {
